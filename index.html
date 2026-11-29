@@ -1,0 +1,1885 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SuperAwesome.dk — Netværket</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-main: #0b0e13;
+      --bg-surface: #12161f;
+      --bg-surface-hover: #171c27;
+      --bg-input: #0e1219;
+      --border: #1e2533;
+      --border-light: #2a3447;
+      --accent: #22c55e;
+      --accent-hover: #16a34a;
+      --accent-dim: rgba(34, 197, 94, 0.14);
+      --accent-border: rgba(34, 197, 94, 0.35);
+      --text-main: #f8fafc;
+      --text-muted: #8b95a5;
+      --text-dim: #5c6677;
+      --offline: #64748b;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-main);
+      color: var(--text-main);
+      min-height: 100vh;
+      line-height: 1.5;
+      overflow-x: hidden;
+    }
+
+    .hero-wrapper {
+      position: relative;
+      background:
+        radial-gradient(circle at 80% 15%, rgba(34, 197, 94, 0.08) 0%, transparent 45%),
+        radial-gradient(circle at 20% 30%, rgba(56, 189, 248, 0.05) 0%, transparent 40%),
+        linear-gradient(180deg, #0d121a 0%, var(--bg-main) 100%);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Navbar */
+    .navbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 72px;
+      gap: 16px;
+      flex-wrap: wrap;
+      padding: 12px 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+    }
+
+    .nav-left {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: var(--text-main);
+      font-weight: 800;
+      font-size: 1.2rem;
+      letter-spacing: -0.02em;
+    }
+
+    .brand span {
+      color: var(--accent);
+    }
+
+    .brand-api-favicon {
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      object-fit: cover;
+      image-rendering: pixelated;
+      border: 1px solid var(--border-light);
+      background: var(--bg-surface);
+      box-shadow: 0 0 16px rgba(34, 197, 94, 0.25);
+      display: none;
+    }
+
+    .brand-api-favicon.loaded {
+      display: inline-block;
+    }
+
+    /* Sektion-navigation (#Servere / #Spillere) i toppen */
+    .nav-sections {
+      display: inline-flex;
+      align-items: center;
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      padding: 4px;
+      border-radius: 11px;
+      gap: 4px;
+    }
+
+    .nav-sec-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      text-decoration: none;
+      color: var(--text-muted);
+      font-size: 0.88rem;
+      font-weight: 700;
+      padding: 7px 14px;
+      border-radius: 8px;
+      transition: all 0.18s ease;
+    }
+
+    .nav-sec-link:hover {
+      color: var(--text-main);
+      background: rgba(255, 255, 255, 0.03);
+    }
+
+    .nav-sec-link.active {
+      background: var(--accent-dim);
+      color: #4ade80;
+      border: 1px solid var(--accent-border);
+    }
+
+    .nav-sec-badge {
+      background: rgba(255, 255, 255, 0.08);
+      color: inherit;
+      font-size: 0.74rem;
+      padding: 1px 7px;
+      border-radius: 6px;
+      font-weight: 700;
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .ip-pill {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      padding: 8px 14px;
+      border-radius: 10px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.85rem;
+      color: var(--text-main);
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .ip-pill:hover {
+      border-color: var(--border-light);
+      background: var(--bg-surface-hover);
+    }
+
+    .ip-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 8px var(--accent);
+    }
+
+    .icon-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .icon-btn:hover {
+      color: var(--text-main);
+      border-color: var(--border-light);
+      background: var(--bg-surface-hover);
+    }
+
+    /* Hero section */
+    .hero {
+      padding: 44px 0 40px;
+    }
+
+    .hero-eyebrow {
+      font-size: 0.75rem;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 10px;
+    }
+
+    .hero-title {
+      font-size: clamp(2.1rem, 4vw, 3rem);
+      font-weight: 900;
+      letter-spacing: -0.03em;
+      margin-bottom: 12px;
+      line-height: 1.1;
+    }
+
+    .hero-subtitle {
+      color: var(--text-muted);
+      font-size: 0.98rem;
+      max-width: 580px;
+      margin-bottom: 30px;
+    }
+
+    .code-badge {
+      display: inline-block;
+      background: rgba(34, 197, 94, 0.1);
+      border: 1px solid rgba(34, 197, 94, 0.25);
+      color: #4ade80;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.85em;
+      padding: 2px 8px;
+      border-radius: 6px;
+    }
+
+    /* Stats Cards (kun 2 kort: online nu + spillere online) */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 260px));
+      gap: 16px;
+    }
+
+    .stat-card {
+      background: rgba(18, 22, 31, 0.85);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px 20px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      backdrop-filter: blur(8px);
+      cursor: pointer;
+      transition: border-color 0.2s ease, transform 0.2s ease;
+    }
+
+    .stat-card:hover {
+      border-color: var(--border-light);
+      transform: translateY(-2px);
+    }
+
+    .stat-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 11px;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .stat-icon.green {
+      background: var(--accent-dim);
+      color: var(--accent);
+      border: 1px solid var(--accent-border);
+    }
+
+    .stat-icon.neutral {
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--text-muted);
+      border: 1px solid var(--border);
+    }
+
+    .stat-value {
+      font-size: 1.5rem;
+      font-weight: 800;
+      line-height: 1.1;
+      letter-spacing: -0.02em;
+    }
+
+    .stat-label {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    /* Main Content & Controls */
+    .main-section {
+      padding: 32px 0 64px;
+    }
+
+    .section-view {
+      display: none;
+    }
+
+    .section-view.active {
+      display: block;
+    }
+
+    .controls-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 18px;
+    }
+
+    .filter-tabs {
+      display: inline-flex;
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 5px;
+      gap: 4px;
+    }
+
+    .tab-btn {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: transparent;
+      border: none;
+      color: var(--text-muted);
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 600;
+      padding: 8px 14px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .tab-btn:hover {
+      color: var(--text-main);
+    }
+
+    .tab-btn.active {
+      background: var(--accent);
+      color: #052e16;
+      font-weight: 700;
+    }
+
+    .tab-count {
+      background: rgba(255, 255, 255, 0.08);
+      color: inherit;
+      font-size: 0.75rem;
+      padding: 2px 7px;
+      border-radius: 6px;
+      font-weight: 700;
+    }
+
+    .tab-btn.active .tab-count {
+      background: rgba(0, 0, 0, 0.2);
+      color: #052e16;
+    }
+
+    /* Search Bar */
+    .search-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex: 1;
+      max-width: 380px;
+      min-width: 260px;
+    }
+
+    .search-input-wrap {
+      position: relative;
+      flex: 1;
+    }
+
+    .search-input-wrap svg {
+      position: absolute;
+      left: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-dim);
+      pointer-events: none;
+    }
+
+    .search-input {
+      width: 100%;
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      color: var(--text-main);
+      font-family: inherit;
+      font-size: 0.9rem;
+      padding: 10px 14px 10px 40px;
+      border-radius: 11px;
+      outline: none;
+      transition: border-color 0.2s ease;
+    }
+
+    .search-input::placeholder {
+      color: var(--text-dim);
+    }
+
+    .search-input:focus {
+      border-color: var(--accent);
+    }
+
+    .search-btn {
+      background: var(--accent);
+      color: #052e16;
+      border: none;
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 0.9rem;
+      padding: 10px 18px;
+      border-radius: 11px;
+      cursor: pointer;
+      transition: background 0.18s ease;
+    }
+
+    .search-btn:hover {
+      background: var(--accent-hover);
+    }
+
+    /* Sort Bar */
+    .sort-bar {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 24px;
+      flex-wrap: wrap;
+    }
+
+    .sort-label {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin-right: 4px;
+    }
+
+    .sort-pill {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 600;
+      padding: 6px 14px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .sort-pill:hover {
+      color: var(--text-main);
+      border-color: var(--border-light);
+    }
+
+    .sort-pill.active {
+      background: var(--accent-dim);
+      border-color: var(--accent-border);
+      color: #4ade80;
+    }
+
+    /* Servers Grid */
+    .servers-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(355px, 1fr));
+      gap: 20px;
+    }
+
+    .server-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+      cursor: pointer;
+    }
+
+    .server-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--border-light);
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.35);
+    }
+
+    .card-banner {
+      height: 76px;
+      position: relative;
+      background-color: var(--banner-bg, #163042);
+      background-image:
+        linear-gradient(45deg, rgba(0, 0, 0, 0.16) 25%, transparent 25%),
+        linear-gradient(-45deg, rgba(0, 0, 0, 0.16) 25%, transparent 25%),
+        linear-gradient(45deg, transparent 75%, rgba(0, 0, 0, 0.16) 75%),
+        linear-gradient(-45deg, transparent 75%, rgba(0, 0, 0, 0.16) 75%);
+      background-size: 24px 24px;
+      background-position: 0 0, 0 12px, 12px -12px, -12px 0;
+    }
+
+    .status-badge {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      background: rgba(11, 14, 19, 0.78);
+      backdrop-filter: blur(6px);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .status-badge.online {
+      color: #4ade80;
+      border-color: rgba(34, 197, 94, 0.35);
+    }
+
+    .status-badge.offline {
+      color: #94a3b8;
+    }
+
+    .status-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+    }
+
+    .status-badge.online .status-dot {
+      background: var(--accent);
+      box-shadow: 0 0 8px var(--accent);
+    }
+
+    .status-badge.offline .status-dot {
+      background: var(--offline);
+    }
+
+    .card-body {
+      padding: 0 20px 18px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+
+    .card-header-row {
+      display: flex;
+      align-items: flex-end;
+      gap: 14px;
+      margin-top: -28px;
+      margin-bottom: 14px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .server-avatar {
+      width: 60px;
+      height: 60px;
+      border-radius: 14px;
+      background: var(--avatar-bg, #2563eb);
+      border: 3px solid var(--bg-surface);
+      display: grid;
+      place-items: center;
+      font-size: 1.25rem;
+      font-weight: 900;
+      color: #ffffff;
+      letter-spacing: -0.02em;
+      flex-shrink: 0;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
+      text-transform: uppercase;
+      overflow: hidden;
+    }
+
+    .server-avatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      image-rendering: pixelated;
+      display: block;
+    }
+
+    .server-title-wrap {
+      padding-bottom: 2px;
+      min-width: 0;
+    }
+
+    .server-name {
+      font-size: 1.1rem;
+      font-weight: 800;
+      color: var(--text-main);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .server-cmd {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    /* Minecraft MOTD Boks */
+    .motd-box {
+      background: #090c10;
+      border: 1px solid #1b2230;
+      border-radius: 10px;
+      padding: 9px 12px;
+      margin-bottom: 14px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.76rem;
+      line-height: 1.45;
+      min-height: 52px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .motd-line {
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      color: #aaaaaa;
+      text-shadow: 1px 1px 0px rgba(0, 0, 0, 0.85);
+    }
+
+    .motd-empty {
+      color: var(--text-dim);
+      font-style: italic;
+    }
+
+    .meta-tags {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .tag-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      padding: 4px 10px;
+      border-radius: 7px;
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: #cbd5e1;
+    }
+
+    .tag-pill img {
+      width: 15px;
+      height: 15px;
+      border-radius: 3px;
+    }
+
+    .tag-pill.cat {
+      color: #4ade80;
+      background: rgba(34, 197, 94, 0.08);
+      border-color: rgba(34, 197, 94, 0.2);
+      text-transform: capitalize;
+    }
+
+    .card-footer {
+      margin-top: auto;
+      padding-top: 14px;
+      border-top: 1px solid rgba(255, 255, 255, 0.05);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .player-stat {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .player-stat strong {
+      color: var(--text-main);
+      font-weight: 700;
+    }
+
+    .copy-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      color: var(--text-main);
+      font-family: inherit;
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 7px 12px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .copy-btn:hover {
+      border-color: var(--accent);
+      color: #4ade80;
+    }
+
+    /* Spillere Grid (#Spillere sektion) */
+    .players-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+      gap: 14px;
+    }
+
+    .player-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      transition: transform 0.18s ease, border-color 0.18s ease, background 0.18s ease;
+    }
+
+    .player-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--border-light);
+      background: var(--bg-surface-hover);
+    }
+
+    .player-card-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .player-head {
+      width: 42px;
+      height: 42px;
+      border-radius: 10px;
+      border: 1px solid var(--border-light);
+      background: var(--bg-input);
+      flex-shrink: 0;
+    }
+
+    .player-info {
+      min-width: 0;
+    }
+
+    .player-name-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .player-username {
+      font-weight: 700;
+      font-size: 0.95rem;
+      color: var(--text-main);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      cursor: pointer;
+    }
+
+    .player-username:hover {
+      color: #4ade80;
+    }
+
+    .player-server-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 3px;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      cursor: pointer;
+      transition: color 0.15s ease;
+    }
+
+    .player-server-link:hover {
+      color: var(--text-main);
+    }
+
+    .server-mini-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 6px var(--accent);
+      flex-shrink: 0;
+    }
+
+    .server-badge-btn {
+      background: var(--accent-dim);
+      border: 1px solid var(--accent-border);
+      color: #4ade80;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 6px 10px;
+      border-radius: 8px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.18s ease;
+      flex-shrink: 0;
+    }
+
+    .server-badge-btn:hover {
+      background: var(--accent);
+      color: #052e16;
+    }
+
+    /* Empty & Loading States */
+    .state-box {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 64px 24px;
+      text-align: center;
+    }
+
+    .state-icon {
+      width: 52px;
+      height: 52px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border);
+      display: grid;
+      place-items: center;
+      margin: 0 auto 16px;
+      color: var(--text-muted);
+    }
+
+    .state-title {
+      font-size: 1.15rem;
+      font-weight: 800;
+      margin-bottom: 6px;
+    }
+
+    .state-text {
+      color: var(--text-muted);
+      font-size: 0.9rem;
+    }
+
+    .spinner {
+      width: 26px;
+      height: 26px;
+      border: 3px solid rgba(34, 197, 94, 0.2);
+      border-top-color: var(--accent);
+      border-radius: 50%;
+      animation: spin 0.8s linear infinite;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(5, 7, 11, 0.78);
+      backdrop-filter: blur(6px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 100;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-light);
+      border-radius: 18px;
+      width: 100%;
+      max-width: 560px;
+      max-height: 85vh;
+      overflow-y: auto;
+      padding: 24px;
+      box-shadow: 0 24px 48px rgba(0, 0, 0, 0.5);
+    }
+
+    .modal-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 16px;
+    }
+
+    .modal-header-left {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .modal-avatar {
+      width: 52px;
+      height: 52px;
+      border-radius: 12px;
+      background: var(--bg-input);
+      border: 1px solid var(--border-light);
+      display: grid;
+      place-items: center;
+      font-weight: 900;
+      font-size: 1.1rem;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+
+    .modal-avatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      image-rendering: pixelated;
+    }
+
+    .modal-close {
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+    }
+
+    .modal-close:hover {
+      color: var(--text-main);
+    }
+
+    .players-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 12px;
+      max-height: 220px;
+      overflow-y: auto;
+    }
+
+    .player-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      padding: 5px 10px;
+      border-radius: 8px;
+      font-size: 0.8rem;
+      font-weight: 600;
+    }
+
+    .player-chip img {
+      width: 18px;
+      height: 18px;
+      border-radius: 4px;
+    }
+
+    .rank-tag {
+      font-size: 0.65rem;
+      font-weight: 800;
+      padding: 1px 5px;
+      border-radius: 4px;
+      text-transform: uppercase;
+    }
+
+    .rank-pro {
+      background: rgba(234, 179, 8, 0.18);
+      color: #facc15;
+    }
+
+    .rank-vip {
+      background: rgba(34, 197, 94, 0.18);
+      color: #4ade80;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      background: #14261c;
+      border: 1px solid var(--accent-border);
+      color: #4ade80;
+      padding: 12px 18px;
+      border-radius: 12px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.4);
+      transform: translateY(20px);
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.22s ease;
+      z-index: 200;
+    }
+
+    .toast.show {
+      transform: translateY(0);
+      opacity: 1;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="hero-wrapper">
+    <div class="container">
+      <!-- Topbar -->
+      <header class="navbar">
+        <div class="nav-left">
+          <a href="#servere" class="brand" onclick="switchSection('servere', event)">
+            <img id="sa-api-favicon" class="brand-api-favicon" alt="SuperAwesome Favicon" />
+            <div>Super<span>Awesome</span></div>
+          </a>
+
+          <!-- Navigation mellem #Servere og #Spillere -->
+          <nav class="nav-sections" aria-label="Sektioner">
+            <a href="#servere" id="nav-link-servere" class="nav-sec-link active" onclick="switchSection('servere', event)">
+              #Servere
+              <span class="nav-sec-badge" id="nav-badge-servers">0</span>
+            </a>
+            <a href="#spillere" id="nav-link-spillere" class="nav-sec-link" onclick="switchSection('spillere', event)">
+              #Spillere
+              <span class="nav-sec-badge" id="nav-badge-players">0</span>
+            </a>
+          </nav>
+        </div>
+
+        <div class="nav-actions">
+          <button class="ip-pill" onclick="copyText('superawesome.dk', 'Server IP kopieret: superawesome.dk')" title="Klik for at kopiere IP">
+            <span class="ip-dot"></span>
+            <span>superawesome.dk</span>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color: var(--text-muted)">
+              <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+              <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+            </svg>
+          </button>
+
+          <button class="icon-btn" onclick="refreshAll()" title="Opdater data">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path>
+              <path d="M3 3v5h5"></path>
+              <path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"></path>
+              <path d="M16 16h5v5"></path>
+            </svg>
+          </button>
+        </div>
+      </header>
+
+      <!-- Hero -->
+      <section class="hero">
+        <div class="hero-eyebrow">NETVÆRKET</div>
+        <h1 class="hero-title" id="hero-title">Find en server</h1>
+        <p class="hero-subtitle" id="hero-subtitle">
+          Join <span class="code-badge">superawesome.dk</span> og skriv <span class="code-badge">/server navn</span>, eller kopiér serverkommandoen direkte herfra.
+        </p>
+
+        <!-- Stats (kun Online nu og Spillere online) -->
+        <div class="stats-grid">
+          <div class="stat-card" onclick="switchSection('servere')">
+            <div class="stat-icon green">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
+              </svg>
+            </div>
+            <div>
+              <div class="stat-value" id="stat-online">-</div>
+              <div class="stat-label">online nu</div>
+            </div>
+          </div>
+
+          <div class="stat-card" onclick="switchSection('spillere')">
+            <div class="stat-icon neutral">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                <circle cx="9" cy="7" r="4"></circle>
+                <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+                <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+              </svg>
+            </div>
+            <div>
+              <div class="stat-value" id="stat-players">-</div>
+              <div class="stat-label">spillere online</div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <!-- Main Content -->
+  <main class="main-section">
+    <div class="container">
+
+      <!-- SEKTION 1: #Servere -->
+      <div id="section-servere" class="section-view active">
+        <div class="controls-top">
+          <div class="filter-tabs" role="tablist">
+            <button class="tab-btn active" data-filter="all" onclick="setFilter('all')">
+              Alle <span class="tab-count" id="count-all">0</span>
+            </button>
+            <button class="tab-btn" data-filter="online" onclick="setFilter('online')">
+              Online <span class="tab-count" id="count-online">0</span>
+            </button>
+            <button class="tab-btn" data-filter="offline" onclick="setFilter('offline')">
+              Sover <span class="tab-count" id="count-offline">0</span>
+            </button>
+          </div>
+
+          <div class="search-group">
+            <div class="search-input-wrap">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="11" cy="11" r="8"></circle>
+                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+              </svg>
+              <input type="text" id="search-input" class="search-input" placeholder="Søg på navn, ejer eller kategori..." oninput="renderServers()" />
+            </div>
+            <button class="search-btn" onclick="renderServers()">Søg</button>
+          </div>
+        </div>
+
+        <div class="sort-bar">
+          <span class="sort-label">Sortér:</span>
+          <button class="sort-pill active" data-sort="popular" onclick="setSort('popular')">Populære</button>
+          <button class="sort-pill" data-sort="category" onclick="setSort('category')">Kategori</button>
+          <button class="sort-pill" data-sort="alpha" onclick="setSort('alpha')">A–Å</button>
+        </div>
+
+        <div id="servers-container">
+          <div class="state-box">
+            <div class="state-icon"><div class="spinner"></div></div>
+            <div class="state-title">Henter servere...</div>
+            <div class="state-text">Forbinder til SuperAwesome API</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SEKTION 2: #Spillere -->
+      <div id="section-spillere" class="section-view">
+        <div class="controls-top">
+          <div class="filter-tabs" role="tablist">
+            <button class="tab-btn active" data-pfilter="all" onclick="setPlayerFilter('all')">
+              Alle <span class="tab-count" id="pcount-all">0</span>
+            </button>
+            <button class="tab-btn" data-pfilter="pro" onclick="setPlayerFilter('pro')">
+              PRO <span class="tab-count" id="pcount-pro">0</span>
+            </button>
+            <button class="tab-btn" data-pfilter="vip" onclick="setPlayerFilter('vip')">
+              VIP <span class="tab-count" id="pcount-vip">0</span>
+            </button>
+          </div>
+
+          <div class="search-group">
+            <div class="search-input-wrap">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="11" cy="11" r="8"></circle>
+                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+              </svg>
+              <input type="text" id="player-search-input" class="search-input" placeholder="Søg på spillernavn eller server..." oninput="renderPlayers()" />
+            </div>
+            <button class="search-btn" onclick="renderPlayers()">Søg</button>
+          </div>
+        </div>
+
+        <div class="sort-bar">
+          <span class="sort-label">Sortér:</span>
+          <button class="sort-pill active" data-psort="server" onclick="setPlayerSort('server')">Efter server</button>
+          <button class="sort-pill" data-psort="rank" onclick="setPlayerSort('rank')">Rank (PRO/VIP)</button>
+          <button class="sort-pill" data-psort="alpha" onclick="setPlayerSort('alpha')">A–Å</button>
+        </div>
+
+        <div id="players-container">
+          <div class="state-box">
+            <div class="state-icon"><div class="spinner"></div></div>
+            <div class="state-title">Henter spillere...</div>
+            <div class="state-text">Indlæser online spillere fra netværket</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- Modal -->
+  <div class="modal-backdrop" id="server-modal" onclick="closeModal()">
+    <div class="modal-card" onclick="event.stopPropagation()">
+      <div class="modal-top">
+        <div class="modal-header-left">
+          <div class="modal-avatar" id="modal-avatar">SA</div>
+          <div>
+            <h2 id="modal-title" style="font-size: 1.35rem; font-weight: 800;">Servernavn</h2>
+            <div id="modal-cmd" style="font-family: 'JetBrains Mono', monospace; font-size: 0.85rem; color: #4ade80; margin-top: 2px;">/server navn</div>
+          </div>
+        </div>
+        <button class="modal-close" onclick="closeModal()">✕</button>
+      </div>
+
+      <div class="motd-box" id="modal-motd" style="margin-bottom: 14px;"></div>
+
+      <p id="modal-desc" style="color: var(--text-muted); font-size: 0.88rem; margin-bottom: 16px; white-space: pre-line;"></p>
+
+      <div id="modal-meta" class="meta-tags" style="margin-bottom: 18px;"></div>
+
+      <div style="border-top: 1px solid var(--border); padding-top: 16px;">
+        <div style="font-size: 0.85rem; font-weight: 700; color: var(--text-main);" id="modal-players-title">Spillere online</div>
+        <div class="players-list" id="modal-players-list"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast">Kopieret!</div>
+
+  <script>
+    const SERVERS_API_URL = 'https://api.superawesome.dk/servers?size=200';
+    const INFO_API_URL = 'https://api.superawesome.dk/information';
+
+    let allServers = [];
+    let allOnlinePlayers = [];
+    let currentSection = 'servere';
+
+    // Server filter & sort
+    let currentFilter = 'all';
+    let currentSort = 'popular';
+
+    // Spiller filter & sort
+    let currentPlayerFilter = 'all';
+    let currentPlayerSort = 'server';
+
+    const CARD_THEMES = [
+      { banner: '#153243', avatar: '#2563eb' },
+      { banner: '#3b1c4a', avatar: '#9333ea' },
+      { banner: '#143d38', avatar: '#0d9488' },
+      { banner: '#183c28', avatar: '#16a34a' },
+      { banner: '#3f231c', avatar: '#ea580c' },
+      { banner: '#1e294b', avatar: '#4f46e5' }
+    ];
+
+    const MC_COLORS = {
+      '0': '#000000',
+      '1': '#0000AA',
+      '2': '#00AA00',
+      '3': '#00AAAA',
+      '4': '#AA0000',
+      '5': '#AA00AA',
+      '6': '#FFAA00',
+      '7': '#AAAAAA',
+      '8': '#555555',
+      '9': '#5555FF',
+      'a': '#55FF55',
+      'b': '#55FFFF',
+      'c': '#FF5555',
+      'd': '#FF55FF',
+      'e': '#FFFF55',
+      'f': '#FFFFFF'
+    };
+
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function cleanMcText(str) {
+      if (!str) return '';
+      return str
+        .replace(/&#[0-9a-fA-F]{6}/g, '')
+        .replace(/[§&]x([§&][0-9a-fA-F]){6}/gi, '')
+        .replace(/[§&][0-9a-fk-or]/gi, '')
+        .trim();
+    }
+
+    function parseMinecraftFormatting(rawText) {
+      if (!rawText) return '';
+
+      let text = String(rawText).replace(/[§&]x(?:[§&]([0-9a-fA-F])){6}/gi, (match) => {
+        const hex = match.replace(/[§&]x/i, '').replace(/[§&]/g, '');
+        return '&#' + hex;
+      });
+
+      let color = '#AAAAAA';
+      let bold = false;
+      let italic = false;
+      let underline = false;
+      let strikethrough = false;
+
+      let html = '';
+      let buffer = '';
+
+      function flush() {
+        if (!buffer) return;
+        const styles = [`color:${color}`];
+        if (bold) styles.push('font-weight:700');
+        if (italic) styles.push('font-style:italic');
+        const decorations = [];
+        if (underline) decorations.push('underline');
+        if (strikethrough) decorations.push('line-through');
+        if (decorations.length) styles.push(`text-decoration:${decorations.join(' ')}`);
+
+        html += `<span style="${styles.join(';')}">${escapeHtml(buffer)}</span>`;
+        buffer = '';
+      }
+
+      for (let i = 0; i < text.length; i++) {
+        if (text[i] === '&' && text[i + 1] === '#' && /^[0-9a-fA-F]{6}/.test(text.slice(i + 2, i + 8))) {
+          flush();
+          color = '#' + text.slice(i + 2, i + 8);
+          bold = false;
+          italic = false;
+          underline = false;
+          strikethrough = false;
+          i += 7;
+          continue;
+        }
+
+        if ((text[i] === '§' || text[i] === '&') && i + 1 < text.length) {
+          const code = text[i + 1].toLowerCase();
+          if (MC_COLORS[code]) {
+            flush();
+            color = MC_COLORS[code];
+            bold = false;
+            italic = false;
+            underline = false;
+            strikethrough = false;
+            i++;
+            continue;
+          } else if (code === 'l') {
+            flush();
+            bold = true;
+            i++;
+            continue;
+          } else if (code === 'o') {
+            flush();
+            italic = true;
+            i++;
+            continue;
+          } else if (code === 'n') {
+            flush();
+            underline = true;
+            i++;
+            continue;
+          } else if (code === 'm') {
+            flush();
+            strikethrough = true;
+            i++;
+            continue;
+          } else if (code === 'k') {
+            i++;
+            continue;
+          } else if (code === 'r') {
+            flush();
+            color = '#AAAAAA';
+            bold = false;
+            italic = false;
+            underline = false;
+            strikethrough = false;
+            i++;
+            continue;
+          }
+        }
+
+        buffer += text[i];
+      }
+
+      flush();
+      return html;
+    }
+
+    function normalizeFaviconSrc(raw) {
+      if (!raw || typeof raw !== 'string') return null;
+      const trimmed = raw.trim();
+      if (!trimmed || trimmed === 'null' || trimmed === 'undefined') return null;
+      if (trimmed.startsWith('data:image/') || trimmed.startsWith('http://') || trimmed.startsWith('https://')) {
+        return trimmed;
+      }
+      if (/^[A-Za-z0-9+/=]+$/.test(trimmed) && trimmed.length > 30) {
+        return `data:image/png;base64,${trimmed}`;
+      }
+      return null;
+    }
+
+    function getThemeForName(name) {
+      let hash = 0;
+      for (let i = 0; i < name.length; i++) {
+        hash = name.charCodeAt(i) + ((hash << 5) - hash);
+      }
+      return CARD_THEMES[Math.abs(hash) % CARD_THEMES.length];
+    }
+
+    // Skift mellem #servere og #spillere
+    function switchSection(section, event) {
+      if (event) event.preventDefault();
+      const target = section === 'spillere' ? 'spillere' : 'servere';
+      currentSection = target;
+
+      if (window.location.hash !== '#' + target) {
+        history.replaceState(null, '', '#' + target);
+      }
+
+      document.getElementById('nav-link-servere').classList.toggle('active', target === 'servere');
+      document.getElementById('nav-link-spillere').classList.toggle('active', target === 'spillere');
+
+      document.getElementById('section-servere').classList.toggle('active', target === 'servere');
+      document.getElementById('section-spillere').classList.toggle('active', target === 'spillere');
+
+      const heroTitle = document.getElementById('hero-title');
+      const heroSubtitle = document.getElementById('hero-subtitle');
+
+      if (target === 'spillere') {
+        heroTitle.textContent = 'Spillere online';
+        heroSubtitle.innerHTML = 'Se hvem der er online på <span class="code-badge">superawesome.dk</span> lige nu, og hvilken server de spiller på.';
+      } else {
+        heroTitle.textContent = 'Find en server';
+        heroSubtitle.innerHTML = 'Join <span class="code-badge">superawesome.dk</span> og skriv <span class="code-badge">/server navn</span>, eller kopiér serverkommandoen direkte herfra.';
+      }
+    }
+
+    window.addEventListener('hashchange', () => {
+      const hash = window.location.hash.replace('#', '').toLowerCase();
+      if (hash === 'spillere' || hash === 'servere') {
+        switchSection(hash);
+      }
+    });
+
+    async function fetchNetworkInfo() {
+      try {
+        const res = await fetch(INFO_API_URL);
+        if (!res.ok) return;
+        const info = await res.json();
+
+        const rawIcon = info.favicon || info.motdFavicon || info.icon || info.logo || info.image;
+        const src = normalizeFaviconSrc(rawIcon);
+
+        if (src) {
+          const imgEl = document.getElementById('sa-api-favicon');
+          imgEl.src = src;
+          imgEl.onload = () => imgEl.classList.add('loaded');
+
+          let link = document.querySelector("link[rel~='icon']");
+          if (!link) {
+            link = document.createElement('link');
+            link.rel = 'icon';
+            document.head.appendChild(link);
+          }
+          link.href = src;
+        }
+      } catch (e) {
+        console.warn('Kunne ikke hente network info:', e);
+      }
+    }
+
+    async function fetchServers() {
+      const container = document.getElementById('servers-container');
+      try {
+        const res = await fetch(SERVERS_API_URL);
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        const data = await res.json();
+        allServers = Array.isArray(data) ? data : (data.servers || []);
+
+        // Udtræk alle spillere fra playersData på tværs af online servere
+        const playersList = [];
+        allServers.forEach(server => {
+          const isOnline = (server.status || '').toLowerCase() === 'online';
+          if (isOnline && Array.isArray(server.playersData)) {
+            server.playersData.forEach(p => {
+              playersList.push({
+                username: p.username || 'Ukendt',
+                uuid: p.uuid || '',
+                vip: Boolean(p.vip),
+                pro: Boolean(p.pro),
+                serverName: server.name || 'Ukendt',
+                serverCategory: server.category || '',
+                serverPlayers: Number(server.players) || 0
+              });
+            });
+          }
+        });
+        allOnlinePlayers = playersList;
+
+        updateStats();
+        renderServers();
+        renderPlayers();
+      } catch (err) {
+        const errHtml = `
+          <div class="state-box">
+            <div class="state-icon">⚠️</div>
+            <div class="state-title">Kunne ikke hente data</div>
+            <div class="state-text">Tjek din forbindelse eller prøv igen om et øjeblik (${escapeHtml(err.message)}).</div>
+          </div>
+        `;
+        container.innerHTML = errHtml;
+        document.getElementById('players-container').innerHTML = errHtml;
+      }
+    }
+
+    function refreshAll() {
+      fetchNetworkInfo();
+      fetchServers();
+    }
+
+    function updateStats() {
+      const onlineServers = allServers.filter(s => (s.status || '').toLowerCase() === 'online');
+      const offlineServers = allServers.filter(s => (s.status || '').toLowerCase() !== 'online');
+      const totalPlayers = onlineServers.reduce((sum, s) => sum + (Number(s.players) || 0), 0);
+
+      document.getElementById('stat-online').textContent = onlineServers.length;
+      document.getElementById('stat-players').textContent = totalPlayers;
+
+      document.getElementById('nav-badge-servers').textContent = onlineServers.length;
+      document.getElementById('nav-badge-players').textContent = totalPlayers;
+
+      document.getElementById('count-all').textContent = allServers.length;
+      document.getElementById('count-online').textContent = onlineServers.length;
+      document.getElementById('count-offline').textContent = offlineServers.length;
+
+      // Spiller-tællere
+      const proCount = allOnlinePlayers.filter(p => p.pro).length;
+      const vipCount = allOnlinePlayers.filter(p => p.vip && !p.pro).length;
+      document.getElementById('pcount-all').textContent = allOnlinePlayers.length;
+      document.getElementById('pcount-pro').textContent = proCount;
+      document.getElementById('pcount-vip').textContent = vipCount;
+    }
+
+    // --- SERVERE LOGIK ---
+    function setFilter(filter) {
+      currentFilter = filter;
+      document.querySelectorAll('[data-filter]').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.filter === filter);
+      });
+      renderServers();
+    }
+
+    function setSort(sort) {
+      currentSort = sort;
+      document.querySelectorAll('[data-sort]').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.sort === sort);
+      });
+      renderServers();
+    }
+
+    function renderServers() {
+      const container = document.getElementById('servers-container');
+      const query = document.getElementById('search-input').value.trim().toLowerCase();
+
+      let filtered = allServers.filter(server => {
+        const isOnline = (server.status || '').toLowerCase() === 'online';
+        if (currentFilter === 'online' && !isOnline) return false;
+        if (currentFilter === 'offline' && isOnline) return false;
+
+        if (query) {
+          const name = (server.name || '').toLowerCase();
+          const owner = (server.serverOwnerName || '').toLowerCase();
+          const category = (server.category || '').toLowerCase();
+          const motd = `${cleanMcText(server.motdLine1)} ${cleanMcText(server.motdLine2)}`.toLowerCase();
+          return name.includes(query) || owner.includes(query) || category.includes(query) || motd.includes(query);
+        }
+        return true;
+      });
+
+      filtered.sort((a, b) => {
+        const aOnline = (a.status || '').toLowerCase() === 'online' ? 1 : 0;
+        const bOnline = (b.status || '').toLowerCase() === 'online' ? 1 : 0;
+
+        if (currentSort === 'popular') {
+          if (bOnline !== aOnline) return bOnline - aOnline;
+          const playerDiff = (Number(b.players) || 0) - (Number(a.players) || 0);
+          if (playerDiff !== 0) return playerDiff;
+          return (a.name || '').localeCompare(b.name || '', 'da');
+        }
+        if (currentSort === 'category') {
+          const catDiff = (a.category || 'zzz').localeCompare(b.category || 'zzz', 'da');
+          if (catDiff !== 0) return catDiff;
+          return (Number(b.players) || 0) - (Number(a.players) || 0);
+        }
+        return (a.name || '').localeCompare(b.name || '', 'da');
+      });
+
+      if (filtered.length === 0) {
+        container.innerHTML = `
+          <div class="state-box">
+            <div class="state-icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="11" cy="11" r="8"></circle>
+                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+              </svg>
+            </div>
+            <div class="state-title">Ingen servere fundet</div>
+            <div class="state-text">Prøv en anden søgning eller skift filter.</div>
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = `<div class="servers-grid">${filtered.map(createServerCard).join('')}</div>`;
+    }
+
+    function renderMotdHtml(server) {
+      const line1 = parseMinecraftFormatting(server.motdLine1);
+      const line2 = parseMinecraftFormatting(server.motdLine2);
+
+      if (!line1 && !line2) {
+        const fallback = cleanMcText(server.descriptionLong) || 'Ingen MOTD sat på denne server';
+        return `<div class="motd-line motd-empty">${escapeHtml(fallback)}</div>`;
+      }
+
+      return `
+        <div class="motd-line">${line1 || '&nbsp;'}</div>
+        <div class="motd-line">${line2 || '&nbsp;'}</div>
+      `;
+    }
+
+    function createServerCard(server) {
+      const name = server.name || 'Ukendt';
+      const initials = name.slice(0, 2).toUpperCase();
+      const isOnline = (server.status || '').toLowerCase() === 'online';
+      const theme = getThemeForName(name);
+      const owner = server.serverOwnerName || 'Ukendt';
+      const version = server.version || '1.8+';
+      const category = server.category || '';
+      const players = Number(server.players) || 0;
+      const maxPlayers = Number(server.maxPlayers) || 0;
+      const command = `/server ${name}`;
+
+      const faviconSrc = normalizeFaviconSrc(server.motdFavicon);
+      const avatarInner = faviconSrc
+        ? `<img src="${faviconSrc}" alt="${escapeHtml(name)} icon" onerror="this.remove(); this.parentElement.textContent='${escapeHtml(initials)}'" />`
+        : escapeHtml(initials);
+
+      return `
+        <article class="server-card" onclick="openServerModal('${escapeHtml(name)}')">
+          <div class="card-banner" style="--banner-bg: ${theme.banner}">
+            <span class="status-badge ${isOnline ? 'online' : 'offline'}">
+              <span class="status-dot"></span>
+              ${isOnline ? 'Online' : 'Offline'}
+            </span>
+          </div>
+
+          <div class="card-body">
+            <div class="card-header-row">
+              <div class="server-avatar" style="--avatar-bg: ${faviconSrc ? '#0e1219' : theme.avatar}">${avatarInner}</div>
+              <div class="server-title-wrap">
+                <h3 class="server-name">${escapeHtml(name)}</h3>
+                <div class="server-cmd">${escapeHtml(command)}</div>
+              </div>
+            </div>
+
+            <div class="motd-box">
+              ${renderMotdHtml(server)}
+            </div>
+
+            <div class="meta-tags">
+              <span class="tag-pill">${escapeHtml(version)}</span>
+              <span class="tag-pill">
+                <img src="https://mc-heads.net/avatar/${encodeURIComponent(owner)}/20" alt="${escapeHtml(owner)}" loading="lazy" />
+                ${escapeHtml(owner)}
+              </span>
+              ${category ? `<span class="tag-pill cat">${escapeHtml(category)}</span>` : ''}
+            </div>
+
+            <div class="card-footer">
+              <div class="player-stat">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                  <circle cx="9" cy="7" r="4"></circle>
+                </svg>
+                <span><strong>${players}</strong> / ${maxPlayers} spillere</span>
+              </div>
+
+              <button class="copy-btn" onclick="event.stopPropagation(); copyText('${escapeHtml(command)}', 'Kopierede: ${escapeHtml(command)}')">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                  <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                </svg>
+                Kopiér
+              </button>
+            </div>
+          </div>
+        </article>
+      `;
+    }
+
+    // --- SPILLERE LOGIK (#Spillere) ---
+    function setPlayerFilter(filter) {
+      currentPlayerFilter = filter;
+      document.querySelectorAll('[data-pfilter]').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.pfilter === filter);
+      });
+      renderPlayers();
+    }
+
+    function setPlayerSort(sort) {
+      currentPlayerSort = sort;
+      document.querySelectorAll('[data-psort]').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.psort === sort);
+      });
+      renderPlayers();
+    }
+
+    function renderPlayers() {
+      const container = document.getElementById('players-container');
+      const query = document.getElementById('player-search-input').value.trim().toLowerCase();
+
+      let filtered = allOnlinePlayers.filter(p => {
+        if (currentPlayerFilter === 'pro' && !p.pro) return false;
+        if (currentPlayerFilter === 'vip' && (!p.vip || p.pro)) return false;
+
+        if (query) {
+          return (
+            p.username.toLowerCase().includes(query) ||
+            p.serverName.toLowerCase().includes(query) ||
+            p.serverCategory.toLowerCase().includes(query)
+          );
+        }
+        return true;
+      });
+
+      filtered.sort((a, b) => {
+        if (currentPlayerSort === 'server') {
+          const srvDiff = b.serverPlayers - a.serverPlayers;
+          if (srvDiff !== 0) return srvDiff;
+          const nameDiff = a.serverName.localeCompare(b.serverName, 'da');
+          if (nameDiff !== 0) return nameDiff;
+          return a.username.localeCompare(b.username, 'da');
+        }
+        if (currentPlayerSort === 'rank') {
+          const scoreA = a.pro ? 2 : (a.vip ? 1 : 0);
+          const scoreB = b.pro ? 2 : (b.vip ? 1 : 0);
+          if (scoreB !== scoreA) return scoreB - scoreA;
+          return a.username.localeCompare(b.username, 'da');
+        }
+        return a.username.localeCompare(b.username, 'da');
+      });
+
+      if (filtered.length === 0) {
+        container.innerHTML = `
+          <div class="state-box">
+            <div class="state-icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="11" cy="11" r="8"></circle>
+                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+              </svg>
+            </div>
+            <div class="state-title">Ingen spillere fundet</div>
+            <div class="state-text">Prøv en anden søgning eller skift filter.</div>
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = `
+        <div class="players-grid">
+          ${filtered.map(p => {
+            const rankBadge = p.pro
+              ? '<span class="rank-tag rank-pro">PRO</span>'
+              : (p.vip ? '<span class="rank-tag rank-vip">VIP</span>' : '');
+            const joinCmd = `/server ${p.serverName}`;
+
+            return `
+              <div class="player-card">
+                <div class="player-card-left">
+                  <img class="player-head" src="https://mc-heads.net/avatar/${encodeURIComponent(p.username)}/48" alt="${escapeHtml(p.username)}" loading="lazy" />
+                  <div class="player-info">
+                    <div class="player-name-row">
+                      <span class="player-username" onclick="copyText('${escapeHtml(p.username)}', 'Kopierede navn: ${escapeHtml(p.username)}')" title="Klik for at kopiere spillernavn">${escapeHtml(p.username)}</span>
+                      ${rankBadge}
+                    </div>
+                    <div class="player-server-link" onclick="openServerModal('${escapeHtml(p.serverName)}')" title="Se info om serveren">
+                      <span class="server-mini-dot"></span>
+                      <span>Spiller på <strong>${escapeHtml(p.serverName)}</strong></span>
+                    </div>
+                  </div>
+                </div>
+
+                <button class="server-badge-btn" onclick="copyText('${escapeHtml(joinCmd)}', 'Kopierede: ${escapeHtml(joinCmd)}')" title="Kopiér ${escapeHtml(joinCmd)}">
+                  /server ${escapeHtml(p.serverName)}
+                </button>
+              </div>
+            `;
+          }).join('')}
+        </div>
+      `;
+    }
+
+    function openServerModal(serverName) {
+      const server = allServers.find(s => s.name === serverName);
+      if (!server) return;
+
+      const isOnline = (server.status || '').toLowerCase() === 'online';
+      const playersList = Array.isArray(server.playersData) ? server.playersData : [];
+      const faviconSrc = normalizeFaviconSrc(server.motdFavicon);
+      const initials = (server.name || 'SA').slice(0, 2).toUpperCase();
+
+      const modalAvatar = document.getElementById('modal-avatar');
+      if (faviconSrc) {
+        modalAvatar.innerHTML = `<img src="${faviconSrc}" alt="${escapeHtml(server.name)}" />`;
+      } else {
+        modalAvatar.textContent = initials;
+      }
+
+      document.getElementById('modal-title').textContent = server.name;
+      document.getElementById('modal-cmd').textContent = `/server ${server.name}`;
+      document.getElementById('modal-motd').innerHTML = renderMotdHtml(server);
+      document.getElementById('modal-desc').textContent = cleanMcText(server.descriptionLong) || '';
+
+      document.getElementById('modal-meta').innerHTML = `
+        <span class="tag-pill" style="color: ${isOnline ? '#4ade80' : '#94a3b8'}">${isOnline ? '● Online' : '● Offline'}</span>
+        <span class="tag-pill">Version: ${escapeHtml(server.version || '-')}</span>
+        <span class="tag-pill">Ejer: ${escapeHtml(server.serverOwnerName || '-')}</span>
+        ${server.category ? `<span class="tag-pill cat">${escapeHtml(server.category)}</span>` : ''}
+        <span class="tag-pill">Whitelist: ${String(server.whitelist) === 'true' ? 'Ja' : 'Nej'}</span>
+      `;
+
+      document.getElementById('modal-players-title').textContent = `Spillere online (${server.players || 0} / ${server.maxPlayers || 0})`;
+
+      const listEl = document.getElementById('modal-players-list');
+      if (playersList.length === 0) {
+        listEl.innerHTML = `<span style="color: var(--text-dim); font-size: 0.85rem;">Ingen spillere på serveren lige nu.</span>`;
+      } else {
+        listEl.innerHTML = playersList.map(p => `
+          <div class="player-chip">
+            <img src="https://mc-heads.net/avatar/${encodeURIComponent(p.username)}/24" alt="${escapeHtml(p.username)}" />
+            <span>${escapeHtml(p.username)}</span>
+            ${p.pro ? '<span class="rank-tag rank-pro">PRO</span>' : (p.vip ? '<span class="rank-tag rank-vip">VIP</span>' : '')}
+          </div>
+        `).join('');
+      }
+
+      document.getElementById('server-modal').classList.add('open');
+    }
+
+    function closeModal() {
+      document.getElementById('server-modal').classList.remove('open');
+    }
+
+    let toastTimeout;
+    function copyText(text, message) {
+      navigator.clipboard.writeText(text).then(() => {
+        const toast = document.getElementById('toast');
+        toast.textContent = message || 'Kopieret!';
+        toast.classList.add('show');
+        clearTimeout(toastTimeout);
+        toastTimeout = setTimeout(() => toast.classList.remove('show'), 2200);
+      });
+    }
+
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape') closeModal();
+    });
+
+    // Tjek om siden blev åbnet med #spillere i URL'en
+    if (window.location.hash.toLowerCase() === '#spillere') {
+      switchSection('spillere');
+    }
+
+    refreshAll();
+    setInterval(fetchServers, 60000);
+  </script>
+</body>
+</html>
