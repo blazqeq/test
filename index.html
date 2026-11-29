@@ -1189,21 +1189,7 @@
       gap: 10px;
     }
 
-    .composer-form-grid {
-      display: grid;
-      grid-template-columns: 1fr 200px;
-      gap: 12px;
-      margin-bottom: 12px;
-    }
-
-    @media (max-width: 680px) {
-      .composer-form-grid {
-        grid-template-columns: 1fr;
-      }
-    }
-
     .form-input,
-    .form-select,
     .form-textarea {
       width: 100%;
       background: var(--bg-input);
@@ -1217,8 +1203,11 @@
       transition: border-color 0.2s ease;
     }
 
+    .form-input {
+      margin-bottom: 12px;
+    }
+
     .form-input:focus,
-    .form-select:focus,
     .form-textarea:focus {
       border-color: var(--accent);
     }
@@ -1230,7 +1219,6 @@
     }
 
     .form-input:disabled,
-    .form-select:disabled,
     .form-textarea:disabled {
       opacity: 0.55;
       cursor: not-allowed;
@@ -1991,15 +1979,6 @@
             <button class="tab-btn active" data-sfilter="all" onclick="setSuggestionFilter('all')">
               Alle <span class="tab-count" id="scount-all">0</span>
             </button>
-            <button class="tab-btn" data-sfilter="Netværk" onclick="setSuggestionFilter('Netværk')">
-              Netværk
-            </button>
-            <button class="tab-btn" data-sfilter="Servere" onclick="setSuggestionFilter('Servere')">
-              Servere
-            </button>
-            <button class="tab-btn" data-sfilter="Discord" onclick="setSuggestionFilter('Discord')">
-              Discord
-            </button>
           </div>
 
           <div class="search-group">
@@ -2117,7 +2096,6 @@
     let currentSort = 'popular';
     let currentPlayerFilter = 'all';
     let currentPlayerSort = 'server';
-    let currentSuggestionFilter = 'all';
     let currentSuggestionSort = 'newest';
     let currentAdminFilter = 'pending';
 
@@ -2199,7 +2177,6 @@
         {
           id: 'sugg-1',
           title: 'Vis en hurtig server-statistik direkte i forslag',
-          category: 'Servere',
           description: 'Det ville være fedt hvis man kunne se hvilke servere der er mest populære når man kommer med forslag til nye gamemodes eller ændringer.',
           authorName: 'Magnus',
           authorAvatar: 'https://mc-heads.net/avatar/MHF_Steve/64',
@@ -2222,9 +2199,8 @@
         },
         {
           id: 'sugg-2',
-          title: 'Flere kategori-tags på nye bruger-servere',
-          category: 'Netværk',
-          description: 'Mulighed for at vælge op til 2 kategorier på ens server så spillere nemmere finder den rigtige type server.',
+          title: 'Flere muligheder når man opretter bruger-servere',
+          description: 'Mulighed for at tilpasse endnu flere indstillinger på ens server så spillere nemmere finder den rigtige type server.',
           authorName: 'Freja',
           authorAvatar: 'https://mc-heads.net/avatar/MHF_Alex/64',
           createdAt: 'I går',
@@ -2756,21 +2732,14 @@
           ` : ''}
 
           <form onsubmit="handleCreateSuggestion(event)">
-            <div class="composer-form-grid">
-              <input
-                type="text"
-                id="sugg-title-input"
-                class="form-input"
-                placeholder="Kort og tydelig overskrift på dit forslag..."
-                maxlength="110"
-                ${!isLoggedIn ? 'disabled' : 'required'}
-              />
-              <select id="sugg-category-select" class="form-select" ${!isLoggedIn ? 'disabled' : ''}>
-                <option value="Netværk">Netværk</option>
-                <option value="Servere">Servere</option>
-                <option value="Discord">Discord</option>
-              </select>
-            </div>
+            <input
+              type="text"
+              id="sugg-title-input"
+              class="form-input"
+              placeholder="Kort og tydelig overskrift på dit forslag..."
+              maxlength="110"
+              ${!isLoggedIn ? 'disabled' : 'required'}
+            />
 
             <textarea
               id="sugg-desc-input"
@@ -2801,11 +2770,9 @@
       }
 
       const titleEl = document.getElementById('sugg-title-input');
-      const catEl = document.getElementById('sugg-category-select');
       const descEl = document.getElementById('sugg-desc-input');
 
       const title = (titleEl.value || '').trim();
-      const category = catEl.value || 'Netværk';
       const description = (descEl.value || '').trim();
 
       if (!title || !description) return;
@@ -2816,7 +2783,6 @@
       allSuggestions.unshift({
         id: 'sugg-' + Date.now(),
         title,
-        category,
         description,
         authorName: actor.name,
         authorAvatar: actor.avatar,
@@ -2834,14 +2800,6 @@
       renderSuggestions();
       renderAdminPanel();
       showToast('Dit forslag er oprettet!');
-    }
-
-    function setSuggestionFilter(filter) {
-      currentSuggestionFilter = filter;
-      document.querySelectorAll('[data-sfilter]').forEach(btn => {
-        btn.classList.toggle('active', btn.dataset.sfilter === filter);
-      });
-      renderSuggestions();
     }
 
     function setSuggestionSort(sort) {
@@ -2979,9 +2937,6 @@
       const currentUserId = discordUser ? String(discordUser.id) : null;
 
       let filtered = allSuggestions.filter(s => {
-        if (currentSuggestionFilter !== 'all' && s.category !== currentSuggestionFilter) {
-          return false;
-        }
         if (query) {
           const inTitle = (s.title || '').toLowerCase().includes(query);
           const inDesc = (s.description || '').toLowerCase().includes(query);
@@ -3009,7 +2964,7 @@
           <div class="state-box">
             <div class="state-icon">💡</div>
             <div class="state-title">Ingen forslag fundet</div>
-            <div class="state-text">Prøv et andet filter eller opret det første forslag ovenfor.</div>
+            <div class="state-text">Prøv en anden søgning eller opret det første forslag ovenfor.</div>
           </div>
         `;
         return;
@@ -3034,7 +2989,6 @@
                   </div>
                   <div class="suggestion-badges">
                     ${getStatusBadgeHtml(s.status)}
-                    <span class="tag-pill cat">${escapeHtml(s.category || 'Netværk')}</span>
                   </div>
                 </div>
 
@@ -3142,8 +3096,7 @@
           return (
             (s.title || '').toLowerCase().includes(query) ||
             (s.description || '').toLowerCase().includes(query) ||
-            (s.authorName || '').toLowerCase().includes(query) ||
-            (s.category || '').toLowerCase().includes(query)
+            (s.authorName || '').toLowerCase().includes(query)
           );
         }
         return true;
@@ -3180,7 +3133,6 @@
                   </div>
                   <div class="suggestion-badges">
                     ${getStatusBadgeHtml(st)}
-                    <span class="tag-pill cat">${escapeHtml(s.category || 'Netværk')}</span>
                   </div>
                 </div>
 
