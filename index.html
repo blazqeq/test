@@ -155,6 +155,14 @@
       border: 1px solid var(--accent-border);
     }
 
+    .nav-sec-link.admin-link {
+      display: none;
+    }
+
+    .nav-sec-link.admin-link.visible {
+      display: inline-flex;
+    }
+
     .nav-sec-link.admin-link.active {
       background: rgba(234, 179, 8, 0.14);
       color: #facc15;
@@ -2075,6 +2083,7 @@
     const DISCORD_REDIRECT_URI = 'https://blazqeq.github.io/test';
     const DISCORD_AUTH_URL = 'https://discord.com/oauth2/authorize?client_id=1575580760658682060&response_type=code&redirect_uri=https%3A%2F%2Fblazqeq.github.io%2Ftest&scope=email+identify';
 
+    const ADMIN_DISCORD_ID = '834432253890527283';
     const SUGGESTIONS_STORAGE_KEY = 'sa_suggestions_v1';
 
     let discordUser = null;
@@ -2112,6 +2121,22 @@
       '8': '#555555', '9': '#5555FF', 'a': '#55FF55', 'b': '#55FFFF',
       'c': '#FF5555', 'd': '#FF55FF', 'e': '#FFFF55', 'f': '#FFFFFF'
     };
+
+    function isAdminUser() {
+      return Boolean(discordUser && String(discordUser.id) === ADMIN_DISCORD_ID);
+    }
+
+    function updateAdminVisibility() {
+      const canSeeAdmin = isAdminUser();
+      const adminLink = document.getElementById('nav-link-admin');
+      if (adminLink) {
+        adminLink.classList.toggle('visible', canSeeAdmin);
+      }
+
+      if (!canSeeAdmin && currentSection === 'admin') {
+        switchSection('servere');
+      }
+    }
 
     function loadSuggestions() {
       try {
@@ -2348,6 +2373,7 @@
         sessionStorage.setItem('sa_oauth_attempted', '1');
         const cleanUrl = window.location.pathname + (window.location.hash ? window.location.hash : '');
         history.replaceState(null, '', cleanUrl);
+        updateAdminVisibility();
         renderAuthArea();
         renderSuggestionsSection();
         renderAdminPanel();
@@ -2384,6 +2410,7 @@
           }
         } catch (err) {
           console.error('Discord OAuth2 fejl:', err);
+          updateAdminVisibility();
           renderAuthArea();
           renderSuggestionsSection();
           renderAdminPanel();
@@ -2406,6 +2433,7 @@
         if (ok) return;
       }
 
+      updateAdminVisibility();
       renderAuthArea();
       renderSuggestionsSection();
       renderAdminPanel();
@@ -2425,6 +2453,7 @@
           localStorage.removeItem('sa_discord_token');
           discordUser = null;
           linkedMinecraftAccounts = [];
+          updateAdminVisibility();
           renderAuthArea();
           renderSuggestionsSection();
           renderAdminPanel();
@@ -2432,12 +2461,14 @@
         }
         discordUser = await res.json();
         await fetchLinkedMinecraftAccounts(discordUser.id);
+        updateAdminVisibility();
         renderAuthArea();
         renderSuggestionsSection();
         renderAdminPanel();
         return true;
       } catch (e) {
         console.error('Kunne ikke hente Discord bruger:', e);
+        updateAdminVisibility();
         renderAuthArea();
         renderSuggestionsSection();
         renderAdminPanel();
@@ -2472,6 +2503,7 @@
       discordUser = null;
       linkedMinecraftAccounts = [];
       isUserMenuOpen = false;
+      updateAdminVisibility();
       renderAuthArea();
       renderSuggestionsSection();
       renderAdminPanel();
@@ -2607,7 +2639,14 @@
       let target = 'servere';
       if (section === 'spillere') target = 'spillere';
       else if (section === 'forslag') target = 'forslag';
-      else if (section === 'admin') target = 'admin';
+      else if (section === 'admin') {
+        if (!isAdminUser()) {
+          target = 'servere';
+          showToast('Kun admin har adgang til admin-sektionen');
+        } else {
+          target = 'admin';
+        }
+      }
 
       currentSection = target;
 
@@ -2778,6 +2817,7 @@
     }
 
     function setAdminFilter(filter) {
+      if (!isAdminUser()) return;
       currentAdminFilter = filter;
       armedDeleteId = null;
       document.querySelectorAll('[data-afilter]').forEach(btn => {
@@ -2787,6 +2827,7 @@
     }
 
     function setSuggestionStatus(suggestionId, nextStatus) {
+      if (!isAdminUser()) return;
       const sugg = allSuggestions.find(s => s.id === suggestionId);
       if (!sugg) return;
 
@@ -2801,6 +2842,7 @@
     }
 
     function handleDeleteSuggestionClick(suggestionId) {
+      if (!isAdminUser()) return;
       if (armedDeleteId === suggestionId) {
         clearTimeout(armedDeleteTimer);
         armedDeleteId = null;
@@ -3042,6 +3084,17 @@
       const container = document.getElementById('admin-suggestions-container');
       if (!container) return;
 
+      if (!isAdminUser()) {
+        container.innerHTML = `
+          <div class="state-box">
+            <div class="state-icon">🔒</div>
+            <div class="state-title">Ingen adgang</div>
+            <div class="state-text">Denne sektion er kun tilgængelig for admin.</div>
+          </div>
+        `;
+        return;
+      }
+
       const searchEl = document.getElementById('admin-search-input');
       const query = (searchEl ? searchEl.value : '').trim().toLowerCase();
 
@@ -3210,10 +3263,12 @@
     function refreshAll() {
       fetchNetworkInfo();
       fetchServers();
+      updateAdminVisibility();
       renderSuggestionsSection();
       renderAdminPanel();
       if (discordUser && discordUser.id) {
         fetchLinkedMinecraftAccounts(discordUser.id).then(() => {
+          updateAdminVisibility();
           renderAuthArea();
           renderSuggestionsSection();
           renderAdminPanel();
@@ -3586,6 +3641,7 @@
       switchSection('admin');
     }
 
+    updateAdminVisibility();
     renderAuthArea();
     renderSuggestionsSection();
     renderAdminPanel();
