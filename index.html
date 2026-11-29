@@ -311,8 +311,8 @@
 
     .user-pill-sub {
       font-size: 0.72rem;
-      font-weight: 500;
-      color: var(--text-muted);
+      font-weight: 600;
+      color: #4ade80;
     }
 
     .user-pill-chevron {
@@ -391,13 +391,10 @@
       text-overflow: ellipsis;
     }
 
-    .dropdown-discord-sub {
-      font-size: 0.8rem;
+    .dropdown-mc-sub {
+      font-size: 0.76rem;
       color: var(--text-muted);
       margin-top: 2px;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
     }
 
     .linked-accounts-section {
@@ -421,12 +418,18 @@
       gap: 10px;
       padding: 7px 8px;
       border-radius: 10px;
-      transition: background 0.15s ease;
+      transition: background 0.15s ease, border-color 0.15s ease;
       cursor: pointer;
+      border: 1px solid transparent;
     }
 
     .linked-account-item:hover {
       background: rgba(255, 255, 255, 0.04);
+    }
+
+    .linked-account-item.primary {
+      background: var(--accent-dim);
+      border-color: var(--accent-border);
     }
 
     .linked-account-left {
@@ -457,6 +460,17 @@
     .linked-account-status {
       font-size: 0.72rem;
       color: var(--text-muted);
+    }
+
+    .primary-pill {
+      font-size: 0.65rem;
+      font-weight: 800;
+      padding: 2px 6px;
+      border-radius: 5px;
+      background: rgba(34, 197, 94, 0.2);
+      color: #4ade80;
+      text-transform: uppercase;
+      flex-shrink: 0;
     }
 
     .dropdown-footer {
@@ -1290,6 +1304,7 @@
       height: 34px;
       border-radius: 9px;
       object-fit: cover;
+      image-rendering: pixelated;
       background: var(--bg-input);
       border: 1px solid var(--border-light);
     }
@@ -1505,6 +1520,7 @@
       height: 22px;
       border-radius: 6px;
       object-fit: cover;
+      image-rendering: pixelated;
     }
 
     .comment-author {
@@ -2085,9 +2101,11 @@
 
     const ADMIN_DISCORD_ID = '834432253890527283';
     const SUGGESTIONS_STORAGE_KEY = 'sa_suggestions_v1';
+    const PRIMARY_ACCOUNT_STORAGE_KEY = 'sa_primary_mc_account';
 
     let discordUser = null;
     let linkedMinecraftAccounts = [];
+    let selectedPrimaryUsername = localStorage.getItem(PRIMARY_ACCOUNT_STORAGE_KEY) || '';
     let isUserMenuOpen = false;
 
     let allServers = [];
@@ -2121,6 +2139,29 @@
       '8': '#555555', '9': '#5555FF', 'a': '#55FF55', 'b': '#55FFFF',
       'c': '#FF5555', 'd': '#FF55FF', 'e': '#FFFF55', 'f': '#FFFFFF'
     };
+
+    function getPrimaryMinecraftAccount() {
+      if (!Array.isArray(linkedMinecraftAccounts) || linkedMinecraftAccounts.length === 0) {
+        return null;
+      }
+      if (selectedPrimaryUsername) {
+        const match = linkedMinecraftAccounts.find(
+          acc => acc.username && acc.username.toLowerCase() === selectedPrimaryUsername.toLowerCase()
+        );
+        if (match) return match;
+      }
+      return linkedMinecraftAccounts[0];
+    }
+
+    function setPrimaryAccount(username) {
+      if (!username) return;
+      selectedPrimaryUsername = username;
+      localStorage.setItem(PRIMARY_ACCOUNT_STORAGE_KEY, username);
+      renderAuthArea();
+      renderSuggestionsSection();
+      renderAdminPanel();
+      showToast(`Primær konto valgt: ${username}`);
+    }
 
     function isAdminUser() {
       return Boolean(discordUser && String(discordUser.id) === ADMIN_DISCORD_ID);
@@ -2161,7 +2202,7 @@
           category: 'Servere',
           description: 'Det ville være fedt hvis man kunne se hvilke servere der er mest populære når man kommer med forslag til nye gamemodes eller ændringer.',
           authorName: 'Magnus',
-          authorAvatar: 'https://cdn.discordapp.com/embed/avatars/0.png',
+          authorAvatar: 'https://mc-heads.net/avatar/MHF_Steve/64',
           createdAt: 'I dag kl. 18:20',
           status: 'pending',
           votes: {
@@ -2173,7 +2214,7 @@
             {
               id: 'c-1',
               authorName: 'Kasper',
-              authorAvatar: 'https://cdn.discordapp.com/embed/avatars/1.png',
+              authorAvatar: 'https://mc-heads.net/avatar/MHF_Alex/64',
               text: 'Helt enig! Det giver et meget bedre overblik.',
               createdAt: 'Kl. 18:45'
             }
@@ -2185,7 +2226,7 @@
           category: 'Netværk',
           description: 'Mulighed for at vælge op til 2 kategorier på ens server så spillere nemmere finder den rigtige type server.',
           authorName: 'Freja',
-          authorAvatar: 'https://cdn.discordapp.com/embed/avatars/2.png',
+          authorAvatar: 'https://mc-heads.net/avatar/MHF_Alex/64',
           createdAt: 'I går',
           status: 'approved',
           votes: {
@@ -2339,26 +2380,17 @@
     }
 
     // --- DISCORD OAUTH2 & SUPERAWESOME LINKED PLAYERS ---
-    function getDiscordAvatarUrl(user) {
-      if (!user || !user.id) return 'https://cdn.discordapp.com/embed/avatars/0.png';
-      if (user.avatar) {
-        const ext = user.avatar.startsWith('a_') ? 'gif' : 'png';
-        return `https://cdn.discordapp.com/avatars/${user.id}/${user.avatar}.${ext}?size=128`;
-      }
-      const index = Number(BigInt(user.id) >> 22n) % 6;
-      return `https://cdn.discordapp.com/embed/avatars/${index}.png`;
-    }
-
     function getCurrentActorInfo() {
       if (!discordUser) return null;
-      const discordDisplayName = discordUser.global_name || discordUser.username || 'Discord-bruger';
-      const mcAccount = linkedMinecraftAccounts.length > 0 ? linkedMinecraftAccounts[0].username : null;
+      const primaryMc = getPrimaryMinecraftAccount();
+      const name = primaryMc ? primaryMc.username : 'Minecraft-spiller';
+      const avatar = primaryMc
+        ? `https://mc-heads.net/avatar/${encodeURIComponent(primaryMc.username)}/64`
+        : 'https://mc-heads.net/avatar/MHF_Steve/64';
       return {
         id: String(discordUser.id),
-        name: mcAccount ? `${mcAccount} (${discordDisplayName})` : discordDisplayName,
-        avatar: mcAccount
-          ? `https://mc-heads.net/avatar/${encodeURIComponent(mcAccount)}/64`
-          : getDiscordAvatarUrl(discordUser)
+        name,
+        avatar
       };
     }
 
@@ -2491,6 +2523,16 @@
         } else {
           linkedMinecraftAccounts = [];
         }
+
+        if (linkedMinecraftAccounts.length > 0) {
+          const exists = linkedMinecraftAccounts.some(
+            a => a.username.toLowerCase() === selectedPrimaryUsername.toLowerCase()
+          );
+          if (!exists) {
+            selectedPrimaryUsername = linkedMinecraftAccounts[0].username;
+            localStorage.setItem(PRIMARY_ACCOUNT_STORAGE_KEY, selectedPrimaryUsername);
+          }
+        }
       } catch (e) {
         console.warn('Kunne ikke hente linked Minecraft-konti:', e);
         linkedMinecraftAccounts = [];
@@ -2545,40 +2587,33 @@
         return;
       }
 
-      const discordDisplayName = discordUser.global_name || discordUser.username || 'Bruger';
-      const discordHandle = discordUser.username || discordDisplayName;
-      const discordAvatarUrl = getDiscordAvatarUrl(discordUser);
-
-      const hasLinked = linkedMinecraftAccounts.length > 0;
-      const primaryMc = hasLinked ? linkedMinecraftAccounts[0] : null;
-
+      const primaryMc = getPrimaryMinecraftAccount();
+      const pillTitle = primaryMc ? primaryMc.username : 'Ingen konto';
       const pillAvatar = primaryMc
         ? `https://mc-heads.net/avatar/${encodeURIComponent(primaryMc.username)}/64`
-        : discordAvatarUrl;
-      const pillTitle = primaryMc ? primaryMc.username : discordDisplayName;
-      const pillSub = primaryMc ? `Discord: ${discordHandle}` : discordHandle;
+        : 'https://mc-heads.net/avatar/MHF_Steve/64';
+      const pillSub = primaryMc ? 'Primær konto' : 'Tilknyt konto';
 
-      const headerAvatar = primaryMc
-        ? `https://mc-heads.net/avatar/${encodeURIComponent(primaryMc.username)}/88`
-        : discordAvatarUrl;
       const headerTitle = primaryMc ? primaryMc.username : 'Ingen Minecraft-konto';
-      const headerSub = `Discord: ${discordDisplayName}`;
+      const headerSub = primaryMc ? 'Valgt primær konto' : 'Ingen tilknyttet konto fundet';
 
       let multiAccountsHtml = '';
-      if (linkedMinecraftAccounts.length > 1) {
+      if (linkedMinecraftAccounts.length > 0) {
         multiAccountsHtml = `
           <div class="linked-accounts-section">
             <div class="linked-accounts-label">Tilknyttede konti (${linkedMinecraftAccounts.length})</div>
             ${linkedMinecraftAccounts.map(acc => {
-              const rankBadge = acc.pro
-                ? '<span class="rank-tag rank-pro">PRO</span>'
-                : (acc.vip ? '<span class="rank-tag rank-vip">VIP</span>' : '');
+              const isPrimary = primaryMc && acc.username.toLowerCase() === primaryMc.username.toLowerCase();
               const statusText = acc.currentServer
                 ? `Online på ${escapeHtml(acc.currentServer)}`
                 : (acc.online ? 'Online' : 'Offline');
 
               return `
-                <div class="linked-account-item" onclick="copyText('${escapeHtml(acc.username)}', 'Kopierede: ${escapeHtml(acc.username)}')">
+                <div
+                  class="linked-account-item ${isPrimary ? 'primary' : ''}"
+                  onclick="setPrimaryAccount('${escapeHtml(acc.username)}')"
+                  title="Klik for at vælge ${escapeHtml(acc.username)} som primær konto"
+                >
                   <div class="linked-account-left">
                     <img src="https://mc-heads.net/avatar/${encodeURIComponent(acc.username)}/48" alt="${escapeHtml(acc.username)}" />
                     <div style="min-width:0;">
@@ -2586,7 +2621,7 @@
                       <div class="linked-account-status">${statusText}</div>
                     </div>
                   </div>
-                  ${rankBadge}
+                  ${isPrimary ? '<span class="primary-pill">Primær</span>' : ''}
                 </div>
               `;
             }).join('')}
@@ -2597,7 +2632,7 @@
       authArea.innerHTML = `
         <div class="user-menu-wrap" id="user-menu-wrap">
           <button type="button" class="user-pill-btn ${isUserMenuOpen ? 'open' : ''}" id="user-pill-btn" onclick="toggleUserMenu(event)">
-            <img class="user-pill-avatar ${primaryMc ? 'mc-pixel' : ''}" src="${pillAvatar}" alt="${escapeHtml(pillTitle)}" />
+            <img class="user-pill-avatar mc-pixel" src="${pillAvatar}" alt="${escapeHtml(pillTitle)}" />
             <div class="user-pill-text">
               <span class="user-pill-name">${escapeHtml(pillTitle)}</span>
               <span class="user-pill-sub">${escapeHtml(pillSub)}</span>
@@ -2609,10 +2644,10 @@
 
           <div class="user-dropdown ${isUserMenuOpen ? 'open' : ''}" id="user-dropdown" onclick="event.stopPropagation()">
             <div class="dropdown-header">
-              <img class="dropdown-main-avatar ${primaryMc ? 'mc-pixel' : ''}" src="${headerAvatar}" alt="${escapeHtml(headerTitle)}" />
+              <img class="dropdown-main-avatar mc-pixel" src="${pillAvatar}" alt="${escapeHtml(headerTitle)}" />
               <div class="dropdown-header-info">
                 <div class="dropdown-mc-title">${escapeHtml(headerTitle)}</div>
-                <div class="dropdown-discord-sub">${escapeHtml(headerSub)}</div>
+                <div class="dropdown-mc-sub">${escapeHtml(headerSub)}</div>
               </div>
             </div>
 
@@ -2672,7 +2707,7 @@
         heroSubtitle.innerHTML = 'Se hvem der er online på <span class="code-badge">superawesome.dk</span> lige nu, og hvilken server de spiller på.';
       } else if (target === 'forslag') {
         heroTitle.textContent = 'Forslag til netværket';
-        heroSubtitle.innerHTML = 'Se forslag, stemmer og kommentarer. Log ind med <span class="code-badge">Discord</span> for at oprette forslag, stemme og kommentere.';
+        heroSubtitle.innerHTML = 'Se forslag, stemmer og kommentarer. Log ind for at oprette forslag, stemme og kommentere.';
       } else if (target === 'admin') {
         heroTitle.textContent = 'Admin — Forslag';
         heroSubtitle.innerHTML = 'Godkend, afvis eller slet forslag indsendt til <span class="code-badge">superawesome.dk</span>.';
@@ -2701,21 +2736,22 @@
       if (!wrap) return;
 
       const isLoggedIn = Boolean(discordUser);
+      const actor = getCurrentActorInfo();
 
       wrap.innerHTML = `
         <div class="suggestion-composer">
           <div class="composer-header">
             <div class="composer-title">Opret et nyt forslag</div>
-            ${!isLoggedIn ? `<span class="tag-pill">🔒 Kræver Discord-login</span>` : `<span class="tag-pill cat">Logget ind med Discord</span>`}
+            ${!isLoggedIn ? `<span class="tag-pill">🔒 Kræver login</span>` : `<span class="tag-pill cat">${escapeHtml(actor.name)}</span>`}
           </div>
 
           ${!isLoggedIn ? `
             <div class="lock-banner" style="margin-bottom: 14px;">
               <div class="lock-banner-left">
                 <span>🔒</span>
-                <span>Du skal være logget ind med <strong>Discord</strong> for at oprette forslag, stemme eller skrive kommentarer.</span>
+                <span>Du skal være logget ind for at oprette forslag, stemme eller skrive kommentarer.</span>
               </div>
-              <a href="${DISCORD_AUTH_URL}" class="discord-login-btn" style="padding: 7px 13px; font-size: 0.82rem;">Log ind med Discord</a>
+              <a href="${DISCORD_AUTH_URL}" class="discord-login-btn" style="padding: 7px 13px; font-size: 0.82rem;">Log ind</a>
             </div>
           ` : ''}
 
@@ -2746,7 +2782,7 @@
 
             <div class="composer-footer">
               <span style="font-size: 0.78rem; color: var(--text-dim);">
-                ${isLoggedIn ? `Oprettes som ${escapeHtml(getCurrentActorInfo().name)}` : 'Låst indtil Discord-login'}
+                ${isLoggedIn ? `Oprettes som ${escapeHtml(actor.name)}` : 'Låst indtil login'}
               </span>
               <button type="submit" class="submit-btn" ${!isLoggedIn ? 'disabled' : ''}>
                 Send forslag
@@ -2760,7 +2796,7 @@
     function handleCreateSuggestion(event) {
       event.preventDefault();
       if (!discordUser) {
-        showToast('Log ind med Discord for at oprette et forslag');
+        showToast('Log ind for at oprette et forslag');
         return;
       }
 
@@ -2865,7 +2901,7 @@
 
     function voteSuggestion(suggestionId, voteType) {
       if (!discordUser) {
-        showToast('Log ind med Discord for at stemme på forslag');
+        showToast('Log ind for at stemme på forslag');
         return;
       }
 
@@ -2891,7 +2927,7 @@
     function addSuggestionComment(event, suggestionId) {
       event.preventDefault();
       if (!discordUser) {
-        showToast('Log ind med Discord for at kommentere');
+        showToast('Log ind for at kommentere');
         return;
       }
 
@@ -2990,7 +3026,7 @@
               <article class="suggestion-card">
                 <div class="suggestion-top">
                   <div class="suggestion-author">
-                    <img src="${escapeHtml(s.authorAvatar || 'https://cdn.discordapp.com/embed/avatars/0.png')}" alt="${escapeHtml(s.authorName)}" />
+                    <img src="${escapeHtml(s.authorAvatar || 'https://mc-heads.net/avatar/MHF_Steve/64')}" alt="${escapeHtml(s.authorName)}" />
                     <div>
                       <div class="suggestion-author-name">${escapeHtml(s.authorName || 'Ukendt')}</div>
                       <div class="suggestion-meta">${escapeHtml(s.createdAt || '')}</div>
@@ -3010,7 +3046,7 @@
                     type="button"
                     class="vote-btn agree ${myVote === 'agree' ? 'active' : ''} ${!isLoggedIn ? 'locked' : ''}"
                     onclick="voteSuggestion('${escapeHtml(s.id)}', 'agree')"
-                    title="${isLoggedIn ? 'Stem enig' : 'Log ind med Discord for at stemme'}"
+                    title="${isLoggedIn ? 'Stem enig' : 'Log ind for at stemme'}"
                   >
                     <span>✓ Enig</span>
                     <span class="vote-count">${counts.agree}</span>
@@ -3020,7 +3056,7 @@
                     type="button"
                     class="vote-btn neutral ${myVote === 'neutral' ? 'active' : ''} ${!isLoggedIn ? 'locked' : ''}"
                     onclick="voteSuggestion('${escapeHtml(s.id)}', 'neutral')"
-                    title="${isLoggedIn ? 'Stem neutral' : 'Log ind med Discord for at stemme'}"
+                    title="${isLoggedIn ? 'Stem neutral' : 'Log ind for at stemme'}"
                   >
                     <span>• Neutral</span>
                     <span class="vote-count">${counts.neutral}</span>
@@ -3030,13 +3066,13 @@
                     type="button"
                     class="vote-btn disagree ${myVote === 'disagree' ? 'active' : ''} ${!isLoggedIn ? 'locked' : ''}"
                     onclick="voteSuggestion('${escapeHtml(s.id)}', 'disagree')"
-                    title="${isLoggedIn ? 'Stem uenig' : 'Log ind med Discord for at stemme'}"
+                    title="${isLoggedIn ? 'Stem uenig' : 'Log ind for at stemme'}"
                   >
                     <span>✕ Uenig</span>
                     <span class="vote-count">${counts.disagree}</span>
                   </button>
 
-                  ${!isLoggedIn ? `<span class="locked-note">🔒 Log ind med Discord for at stemme</span>` : ''}
+                  ${!isLoggedIn ? `<span class="locked-note">🔒 Log ind for at stemme</span>` : ''}
                 </div>
 
                 <div class="comments-section-title">Kommentarer (${comments.length})</div>
@@ -3048,7 +3084,7 @@
                       <div class="comment-item">
                         <div class="comment-top">
                           <div class="comment-author-wrap">
-                            <img src="${escapeHtml(c.authorAvatar || 'https://cdn.discordapp.com/embed/avatars/0.png')}" alt="${escapeHtml(c.authorName)}" />
+                            <img src="${escapeHtml(c.authorAvatar || 'https://mc-heads.net/avatar/MHF_Steve/64')}" alt="${escapeHtml(c.authorName)}" />
                             <span class="comment-author">${escapeHtml(c.authorName || 'Bruger')}</span>
                           </div>
                           <span class="comment-time">${escapeHtml(c.createdAt || '')}</span>
@@ -3064,7 +3100,7 @@
                     type="text"
                     id="comment-input-${escapeHtml(s.id)}"
                     class="comment-input"
-                    placeholder="${isLoggedIn ? 'Skriv en kommentar til dette forslag...' : '🔒 Log ind med Discord for at skrive en kommentar...'}"
+                    placeholder="${isLoggedIn ? 'Skriv en kommentar til dette forslag...' : '🔒 Log ind for at skrive en kommentar...'}"
                     maxlength="500"
                     ${!isLoggedIn ? 'disabled' : 'required'}
                   />
@@ -3136,7 +3172,7 @@
               <article class="suggestion-card">
                 <div class="suggestion-top">
                   <div class="suggestion-author">
-                    <img src="${escapeHtml(s.authorAvatar || 'https://cdn.discordapp.com/embed/avatars/0.png')}" alt="${escapeHtml(s.authorName)}" />
+                    <img src="${escapeHtml(s.authorAvatar || 'https://mc-heads.net/avatar/MHF_Steve/64')}" alt="${escapeHtml(s.authorName)}" />
                     <div>
                       <div class="suggestion-author-name">${escapeHtml(s.authorName || 'Ukendt')}</div>
                       <div class="suggestion-meta">${escapeHtml(s.createdAt || '')} • ${commentsCount} kommentarer</div>
