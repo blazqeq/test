@@ -19,6 +19,8 @@
       --accent-hover: #16a34a;
       --accent-dim: rgba(34, 197, 94, 0.14);
       --accent-border: rgba(34, 197, 94, 0.35);
+      --discord: #5865F2;
+      --discord-hover: #4752C4;
       --text-main: #f8fafc;
       --text-muted: #8b95a5;
       --text-dim: #5c6677;
@@ -105,7 +107,7 @@
       display: inline-block;
     }
 
-    /* Sektion-navigation (#Servere / #Spillere) i toppen */
+    /* Sektion-navigation (#Servere / #Spillere) */
     .nav-sections {
       display: inline-flex;
       align-items: center;
@@ -153,6 +155,7 @@
       display: flex;
       align-items: center;
       gap: 10px;
+      position: relative;
     }
 
     .ip-pill {
@@ -162,7 +165,7 @@
       background: var(--bg-surface);
       border: 1px solid var(--border);
       padding: 8px 14px;
-      border-radius: 10px;
+      border-radius: 12px;
       font-family: 'JetBrains Mono', monospace;
       font-size: 0.85rem;
       color: var(--text-main);
@@ -171,7 +174,7 @@
     }
 
     .ip-pill:hover {
-      border-color: var(--border-light);
+      border-color: var(--accent-border);
       background: var(--bg-surface-hover);
     }
 
@@ -184,9 +187,9 @@
     }
 
     .icon-btn {
-      width: 38px;
-      height: 38px;
-      border-radius: 10px;
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
       background: var(--bg-surface);
       border: 1px solid var(--border);
       color: var(--text-muted);
@@ -200,6 +203,261 @@
       color: var(--text-main);
       border-color: var(--border-light);
       background: var(--bg-surface-hover);
+    }
+
+    /* Discord Login & Profil Dropdown (matcher billedet) */
+    .discord-login-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-light);
+      color: var(--text-main);
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 700;
+      padding: 9px 15px;
+      border-radius: 12px;
+      text-decoration: none;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .discord-login-btn:hover {
+      background: var(--discord);
+      border-color: var(--discord);
+      color: #ffffff;
+      box-shadow: 0 0 18px rgba(88, 101, 242, 0.35);
+    }
+
+    .user-menu-wrap {
+      position: relative;
+    }
+
+    .user-pill-btn {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--bg-surface);
+      border: 1px solid var(--accent-border);
+      padding: 5px 12px 5px 6px;
+      border-radius: 12px;
+      cursor: pointer;
+      color: var(--text-main);
+      font-family: inherit;
+      text-align: left;
+      transition: all 0.18s ease;
+      box-shadow: 0 0 0 1px rgba(34, 197, 94, 0.08);
+    }
+
+    .user-pill-btn:hover,
+    .user-pill-btn.open {
+      background: var(--bg-surface-hover);
+      border-color: var(--accent);
+    }
+
+    .user-pill-avatar {
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      object-fit: cover;
+      background: var(--bg-input);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      flex-shrink: 0;
+    }
+
+    .user-pill-avatar.mc-pixel {
+      image-rendering: pixelated;
+    }
+
+    .user-pill-text {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.15;
+    }
+
+    .user-pill-name {
+      font-size: 0.85rem;
+      font-weight: 800;
+      color: var(--text-main);
+    }
+
+    .user-pill-sub {
+      font-size: 0.72rem;
+      font-weight: 500;
+      color: var(--text-muted);
+    }
+
+    .user-pill-chevron {
+      color: var(--text-muted);
+      transition: transform 0.2s ease;
+      margin-left: 2px;
+    }
+
+    .user-pill-btn.open .user-pill-chevron {
+      transform: rotate(180deg);
+    }
+
+    /* Dropdown-boks som på billedet */
+    .user-dropdown {
+      position: absolute;
+      top: calc(100% + 10px);
+      right: 0;
+      width: 310px;
+      background: #131822;
+      border: 1px solid var(--border-light);
+      border-radius: 16px;
+      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.65);
+      z-index: 150;
+      overflow: hidden;
+      display: none;
+      animation: dropFade 0.16s ease;
+    }
+
+    .user-dropdown.open {
+      display: block;
+    }
+
+    @keyframes dropFade {
+      from {
+        opacity: 0;
+        transform: translateY(-6px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .dropdown-header {
+      padding: 16px;
+      display: flex;
+      align-items: center;
+      gap: 13px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    .dropdown-main-avatar {
+      width: 44px;
+      height: 44px;
+      border-radius: 11px;
+      object-fit: cover;
+      background: var(--bg-input);
+      border: 1px solid var(--border-light);
+      flex-shrink: 0;
+    }
+
+    .dropdown-main-avatar.mc-pixel {
+      image-rendering: pixelated;
+    }
+
+    .dropdown-header-info {
+      min-width: 0;
+    }
+
+    .dropdown-mc-title {
+      font-size: 1rem;
+      font-weight: 800;
+      color: var(--text-main);
+      line-height: 1.2;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .dropdown-discord-sub {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* Liste hvis brugeren har flere linked Minecraft-konti */
+    .linked-accounts-section {
+      padding: 10px 12px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    .linked-accounts-label {
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-dim);
+      padding: 2px 6px 6px;
+    }
+
+    .linked-account-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 7px 8px;
+      border-radius: 10px;
+      transition: background 0.15s ease;
+      cursor: pointer;
+    }
+
+    .linked-account-item:hover {
+      background: rgba(255, 255, 255, 0.04);
+    }
+
+    .linked-account-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .linked-account-left img {
+      width: 28px;
+      height: 28px;
+      border-radius: 7px;
+      image-rendering: pixelated;
+      background: var(--bg-input);
+      flex-shrink: 0;
+    }
+
+    .linked-account-name {
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: var(--text-main);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .linked-account-status {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+    }
+
+    .dropdown-footer {
+      padding: 8px;
+    }
+
+    .logout-btn {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: transparent;
+      border: none;
+      color: var(--text-muted);
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 600;
+      padding: 10px 12px;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+
+    .logout-btn:hover {
+      background: rgba(239, 68, 68, 0.12);
+      color: #f87171;
     }
 
     /* Hero section */
@@ -242,7 +500,7 @@
       border-radius: 6px;
     }
 
-    /* Stats Cards (kun 2 kort: online nu + spillere online) */
+    /* Stats Cards */
     .stats-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(220px, 260px));
@@ -1038,7 +1296,6 @@
             <div>Super<span>Awesome</span></div>
           </a>
 
-          <!-- Navigation mellem #Servere og #Spillere -->
           <nav class="nav-sections" aria-label="Sektioner">
             <a href="#servere" id="nav-link-servere" class="nav-sec-link active" onclick="switchSection('servere', event)">
               #Servere
@@ -1069,6 +1326,9 @@
               <path d="M16 16h5v5"></path>
             </svg>
           </button>
+
+          <!-- Discord Login / Bruger Dropdown -->
+          <div id="auth-area"></div>
         </div>
       </header>
 
@@ -1080,7 +1340,7 @@
           Join <span class="code-badge">superawesome.dk</span> og skriv <span class="code-badge">/server navn</span>, eller kopiér serverkommandoen direkte herfra.
         </p>
 
-        <!-- Stats (kun Online nu og Spillere online) -->
+        <!-- Stats -->
         <div class="stats-grid">
           <div class="stat-card" onclick="switchSection('servere')">
             <div class="stat-icon green">
@@ -1239,15 +1499,22 @@
     const SERVERS_API_URL = 'https://api.superawesome.dk/servers?size=200';
     const INFO_API_URL = 'https://api.superawesome.dk/information';
 
+    // Discord OAuth2 konfiguration
+    const DISCORD_CLIENT_ID = '1575580760658682060';
+    const DISCORD_CLIENT_SECRET = 'i4XXE3SmeCOyQIn-fde_wkm4mWSoPYnT';
+    const DISCORD_REDIRECT_URI = 'https://blazqeq.github.io/test';
+    const DISCORD_AUTH_URL = 'https://discord.com/oauth2/authorize?client_id=1575580760658682060&response_type=code&redirect_uri=https%3A%2F%2Fblazqeq.github.io%2Ftest&scope=email+identify';
+
+    let discordUser = null;
+    let linkedMinecraftAccounts = [];
+    let isUserMenuOpen = false;
+
     let allServers = [];
     let allOnlinePlayers = [];
     let currentSection = 'servere';
 
-    // Server filter & sort
     let currentFilter = 'all';
     let currentSort = 'popular';
-
-    // Spiller filter & sort
     let currentPlayerFilter = 'all';
     let currentPlayerSort = 'server';
 
@@ -1261,22 +1528,10 @@
     ];
 
     const MC_COLORS = {
-      '0': '#000000',
-      '1': '#0000AA',
-      '2': '#00AA00',
-      '3': '#00AAAA',
-      '4': '#AA0000',
-      '5': '#AA00AA',
-      '6': '#FFAA00',
-      '7': '#AAAAAA',
-      '8': '#555555',
-      '9': '#5555FF',
-      'a': '#55FF55',
-      'b': '#55FFFF',
-      'c': '#FF5555',
-      'd': '#FF55FF',
-      'e': '#FFFF55',
-      'f': '#FFFFFF'
+      '0': '#000000', '1': '#0000AA', '2': '#00AA00', '3': '#00AAAA',
+      '4': '#AA0000', '5': '#AA00AA', '6': '#FFAA00', '7': '#AAAAAA',
+      '8': '#555555', '9': '#5555FF', 'a': '#55FF55', 'b': '#55FFFF',
+      'c': '#FF5555', 'd': '#FF55FF', 'e': '#FFFF55', 'f': '#FFFFFF'
     };
 
     function escapeHtml(str) {
@@ -1298,20 +1553,14 @@
 
     function parseMinecraftFormatting(rawText) {
       if (!rawText) return '';
-
       let text = String(rawText).replace(/[§&]x(?:[§&]([0-9a-fA-F])){6}/gi, (match) => {
         const hex = match.replace(/[§&]x/i, '').replace(/[§&]/g, '');
         return '&#' + hex;
       });
 
       let color = '#AAAAAA';
-      let bold = false;
-      let italic = false;
-      let underline = false;
-      let strikethrough = false;
-
-      let html = '';
-      let buffer = '';
+      let bold = false, italic = false, underline = false, strikethrough = false;
+      let html = '', buffer = '';
 
       function flush() {
         if (!buffer) return;
@@ -1322,7 +1571,6 @@
         if (underline) decorations.push('underline');
         if (strikethrough) decorations.push('line-through');
         if (decorations.length) styles.push(`text-decoration:${decorations.join(' ')}`);
-
         html += `<span style="${styles.join(';')}">${escapeHtml(buffer)}</span>`;
         buffer = '';
       }
@@ -1331,63 +1579,33 @@
         if (text[i] === '&' && text[i + 1] === '#' && /^[0-9a-fA-F]{6}/.test(text.slice(i + 2, i + 8))) {
           flush();
           color = '#' + text.slice(i + 2, i + 8);
-          bold = false;
-          italic = false;
-          underline = false;
-          strikethrough = false;
+          bold = italic = underline = strikethrough = false;
           i += 7;
           continue;
         }
-
         if ((text[i] === '§' || text[i] === '&') && i + 1 < text.length) {
           const code = text[i + 1].toLowerCase();
           if (MC_COLORS[code]) {
             flush();
             color = MC_COLORS[code];
-            bold = false;
-            italic = false;
-            underline = false;
-            strikethrough = false;
+            bold = italic = underline = strikethrough = false;
             i++;
             continue;
-          } else if (code === 'l') {
-            flush();
-            bold = true;
-            i++;
-            continue;
-          } else if (code === 'o') {
-            flush();
-            italic = true;
-            i++;
-            continue;
-          } else if (code === 'n') {
-            flush();
-            underline = true;
-            i++;
-            continue;
-          } else if (code === 'm') {
-            flush();
-            strikethrough = true;
-            i++;
-            continue;
-          } else if (code === 'k') {
-            i++;
-            continue;
-          } else if (code === 'r') {
+          } else if (code === 'l') { flush(); bold = true; i++; continue; }
+          else if (code === 'o') { flush(); italic = true; i++; continue; }
+          else if (code === 'n') { flush(); underline = true; i++; continue; }
+          else if (code === 'm') { flush(); strikethrough = true; i++; continue; }
+          else if (code === 'k') { i++; continue; }
+          else if (code === 'r') {
             flush();
             color = '#AAAAAA';
-            bold = false;
-            italic = false;
-            underline = false;
-            strikethrough = false;
+            bold = italic = underline = strikethrough = false;
             i++;
             continue;
           }
         }
-
         buffer += text[i];
       }
-
       flush();
       return html;
     }
@@ -1413,7 +1631,253 @@
       return CARD_THEMES[Math.abs(hash) % CARD_THEMES.length];
     }
 
-    // Skift mellem #servere og #spillere
+    // --- DISCORD OAUTH2 & SUPERAWESOME LINKED PLAYERS ---
+    function getDiscordAvatarUrl(user) {
+      if (!user || !user.id) return 'https://cdn.discordapp.com/embed/avatars/0.png';
+      if (user.avatar) {
+        const ext = user.avatar.startsWith('a_') ? 'gif' : 'png';
+        return `https://cdn.discordapp.com/avatars/${user.id}/${user.avatar}.${ext}?size=128`;
+      }
+      const index = Number(BigInt(user.id) >> 22n) % 6;
+      return `https://cdn.discordapp.com/embed/avatars/${index}.png`;
+    }
+
+    async function initDiscordAuth() {
+      const urlParams = new URLSearchParams(window.location.search);
+      const hashParams = new URLSearchParams(window.location.hash.replace(/^#/, ''));
+      const code = urlParams.get('code');
+      const hashAccessToken = hashParams.get('access_token');
+
+      // 1) Hvis Discord sendte en ?code= tilbage til /test
+      if (code) {
+        // Fjern ?code= fra URL'en med det samme så den ikke genbruges ved reload
+        const cleanUrl = window.location.pathname + (window.location.hash.startsWith('#s') ? window.location.hash : '');
+        history.replaceState(null, '', cleanUrl);
+
+        try {
+          const body = new URLSearchParams({
+            client_id: DISCORD_CLIENT_ID,
+            client_secret: DISCORD_CLIENT_SECRET,
+            grant_type: 'authorization_code',
+            code: code,
+            redirect_uri: DISCORD_REDIRECT_URI
+          });
+
+          const tokenRes = await fetch('https://discord.com/api/oauth2/token', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+            body: body.toString()
+          });
+
+          if (!tokenRes.ok) throw new Error('Token exchange fejlede (' + tokenRes.status + ')');
+          const tokenData = await tokenRes.json();
+          if (tokenData.access_token) {
+            localStorage.setItem('sa_discord_token', tokenData.access_token);
+            await loadDiscordUser(tokenData.access_token);
+            return;
+          }
+        } catch (err) {
+          console.error('Discord OAuth2 fejl:', err);
+          showToast('Discord login fejlede (CORS/kode udløbet) — prøv igen');
+        }
+      }
+
+      // 2) Hvis access_token er i hash (#access_token=...)
+      if (hashAccessToken) {
+        localStorage.setItem('sa_discord_token', hashAccessToken);
+        history.replaceState(null, '', window.location.pathname);
+        await loadDiscordUser(hashAccessToken);
+        return;
+      }
+
+      // 3) Tjek gemt session i localStorage
+      const savedToken = localStorage.getItem('sa_discord_token');
+      if (savedToken) {
+        await loadDiscordUser(savedToken);
+      } else {
+        renderAuthArea();
+      }
+    }
+
+    async function loadDiscordUser(accessToken) {
+      try {
+        const res = await fetch('https://discord.com/api/v10/users/@me', {
+          headers: { Authorization: `Bearer ${accessToken}` }
+        });
+        if (!res.ok) {
+          localStorage.removeItem('sa_discord_token');
+          discordUser = null;
+          linkedMinecraftAccounts = [];
+          renderAuthArea();
+          return;
+        }
+        discordUser = await res.json();
+        await fetchLinkedMinecraftAccounts(discordUser.id);
+        renderAuthArea();
+      } catch (e) {
+        console.error('Kunne ikke hente Discord bruger:', e);
+        renderAuthArea();
+      }
+    }
+
+    async function fetchLinkedMinecraftAccounts(discordId) {
+      try {
+        const res = await fetch(`https://api.superawesome.dk/players/${encodeURIComponent(discordId)}?type=discord`);
+        if (!res.ok) {
+          linkedMinecraftAccounts = [];
+          return;
+        }
+        const data = await res.json();
+        if (Array.isArray(data)) {
+          linkedMinecraftAccounts = data.filter(p => p && p.username);
+        } else if (data && data.username && !data.error) {
+          linkedMinecraftAccounts = [data];
+        } else {
+          linkedMinecraftAccounts = [];
+        }
+      } catch (e) {
+        console.warn('Kunne ikke hente linked Minecraft-konti:', e);
+        linkedMinecraftAccounts = [];
+      }
+    }
+
+    function logoutDiscord() {
+      localStorage.removeItem('sa_discord_token');
+      discordUser = null;
+      linkedMinecraftAccounts = [];
+      isUserMenuOpen = false;
+      renderAuthArea();
+      showToast('Du er nu logget ud');
+    }
+
+    function toggleUserMenu(event) {
+      if (event) event.stopPropagation();
+      isUserMenuOpen = !isUserMenuOpen;
+      const btn = document.getElementById('user-pill-btn');
+      const drop = document.getElementById('user-dropdown');
+      if (btn) btn.classList.toggle('open', isUserMenuOpen);
+      if (drop) drop.classList.toggle('open', isUserMenuOpen);
+    }
+
+    document.addEventListener('click', (e) => {
+      if (isUserMenuOpen && !e.target.closest('#user-menu-wrap')) {
+        isUserMenuOpen = false;
+        const btn = document.getElementById('user-pill-btn');
+        const drop = document.getElementById('user-dropdown');
+        if (btn) btn.classList.remove('open');
+        if (drop) drop.classList.remove('open');
+      }
+    });
+
+    function renderAuthArea() {
+      const authArea = document.getElementById('auth-area');
+      if (!authArea) return;
+
+      // Ikke logget ind -> vis Discord login-knap
+      if (!discordUser) {
+        authArea.innerHTML = `
+          <a href="${DISCORD_AUTH_URL}" class="discord-login-btn" title="Log ind med Discord">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994a.076.076 0 0 0-.041-.106 13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.061 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.028zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z"/>
+            </svg>
+            <span>Log ind</span>
+          </a>
+        `;
+        return;
+      }
+
+      const discordDisplayName = discordUser.global_name || discordUser.username || 'Bruger';
+      const discordHandle = discordUser.username || discordDisplayName;
+      const discordAvatarUrl = getDiscordAvatarUrl(discordUser);
+
+      const hasLinked = linkedMinecraftAccounts.length > 0;
+      const primaryMc = hasLinked ? linkedMinecraftAccounts[0] : null;
+
+      // Top-pillens avatar og titel (viser Minecraft-skin + navn hvis linked, ellers Discord)
+      const pillAvatar = primaryMc
+        ? `https://mc-heads.net/avatar/${encodeURIComponent(primaryMc.username)}/64`
+        : discordAvatarUrl;
+      const pillTitle = primaryMc ? primaryMc.username : discordDisplayName;
+      const pillSub = primaryMc ? `Discord: ${discordHandle}` : discordHandle;
+
+      // Dropdown-header (som på billedet: viser Minecraft-navn + skin eller "Ingen Minecraft-konto")
+      const headerAvatar = primaryMc
+        ? `https://mc-heads.net/avatar/${encodeURIComponent(primaryMc.username)}/88`
+        : discordAvatarUrl;
+      const headerTitle = primaryMc ? primaryMc.username : 'Ingen Minecraft-konto';
+      const headerSub = `Discord: ${discordDisplayName}`;
+
+      // Hvis flere end én Minecraft-konto er linked, vis liste over alle
+      let multiAccountsHtml = '';
+      if (linkedMinecraftAccounts.length > 1) {
+        multiAccountsHtml = `
+          <div class="linked-accounts-section">
+            <div class="linked-accounts-label">Tilknyttede konti (${linkedMinecraftAccounts.length})</div>
+            ${linkedMinecraftAccounts.map(acc => {
+              const rankBadge = acc.pro
+                ? '<span class="rank-tag rank-pro">PRO</span>'
+                : (acc.vip ? '<span class="rank-tag rank-vip">VIP</span>' : '');
+              const statusText = acc.currentServer
+                ? `Online på ${escapeHtml(acc.currentServer)}`
+                : (acc.online ? 'Online' : 'Offline');
+
+              return `
+                <div class="linked-account-item" onclick="copyText('${escapeHtml(acc.username)}', 'Kopierede: ${escapeHtml(acc.username)}')">
+                  <div class="linked-account-left">
+                    <img src="https://mc-heads.net/avatar/${encodeURIComponent(acc.username)}/48" alt="${escapeHtml(acc.username)}" />
+                    <div style="min-width:0;">
+                      <div class="linked-account-name">${escapeHtml(acc.username)}</div>
+                      <div class="linked-account-status">${statusText}</div>
+                    </div>
+                  </div>
+                  ${rankBadge}
+                </div>
+              `;
+            }).join('')}
+          </div>
+        `;
+      }
+
+      authArea.innerHTML = `
+        <div class="user-menu-wrap" id="user-menu-wrap">
+          <button type="button" class="user-pill-btn ${isUserMenuOpen ? 'open' : ''}" id="user-pill-btn" onclick="toggleUserMenu(event)">
+            <img class="user-pill-avatar ${primaryMc ? 'mc-pixel' : ''}" src="${pillAvatar}" alt="${escapeHtml(pillTitle)}" />
+            <div class="user-pill-text">
+              <span class="user-pill-name">${escapeHtml(pillTitle)}</span>
+              <span class="user-pill-sub">${escapeHtml(pillSub)}</span>
+            </div>
+            <svg class="user-pill-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="6 9 12 15 18 9"></polyline>
+            </svg>
+          </button>
+
+          <div class="user-dropdown ${isUserMenuOpen ? 'open' : ''}" id="user-dropdown" onclick="event.stopPropagation()">
+            <div class="dropdown-header">
+              <img class="dropdown-main-avatar ${primaryMc ? 'mc-pixel' : ''}" src="${headerAvatar}" alt="${escapeHtml(headerTitle)}" />
+              <div class="dropdown-header-info">
+                <div class="dropdown-mc-title">${escapeHtml(headerTitle)}</div>
+                <div class="dropdown-discord-sub">${escapeHtml(headerSub)}</div>
+              </div>
+            </div>
+
+            ${multiAccountsHtml}
+
+            <div class="dropdown-footer">
+              <button type="button" class="logout-btn" onclick="logoutDiscord()">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
+                  <polyline points="16 17 21 12 16 7"></polyline>
+                  <line x1="21" y1="12" x2="9" y2="12"></line>
+                </svg>
+                <span>Log ud</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    // --- SEKTION NAVIGATION ---
     function switchSection(section, event) {
       if (event) event.preventDefault();
       const target = section === 'spillere' ? 'spillere' : 'servere';
@@ -1483,7 +1947,6 @@
         const data = await res.json();
         allServers = Array.isArray(data) ? data : (data.servers || []);
 
-        // Udtræk alle spillere fra playersData på tværs af online servere
         const playersList = [];
         allServers.forEach(server => {
           const isOnline = (server.status || '').toLowerCase() === 'online';
@@ -1522,6 +1985,9 @@
     function refreshAll() {
       fetchNetworkInfo();
       fetchServers();
+      if (discordUser && discordUser.id) {
+        fetchLinkedMinecraftAccounts(discordUser.id).then(renderAuthArea);
+      }
     }
 
     function updateStats() {
@@ -1539,7 +2005,6 @@
       document.getElementById('count-online').textContent = onlineServers.length;
       document.getElementById('count-offline').textContent = offlineServers.length;
 
-      // Spiller-tællere
       const proCount = allOnlinePlayers.filter(p => p.pro).length;
       const vipCount = allOnlinePlayers.filter(p => p.vip && !p.pro).length;
       document.getElementById('pcount-all').textContent = allOnlinePlayers.length;
@@ -1547,7 +2012,7 @@
       document.getElementById('pcount-vip').textContent = vipCount;
     }
 
-    // --- SERVERE LOGIK ---
+    // --- SERVERE ---
     function setFilter(filter) {
       currentFilter = filter;
       document.querySelectorAll('[data-filter]').forEach(btn => {
@@ -1705,7 +2170,7 @@
       `;
     }
 
-    // --- SPILLERE LOGIK (#Spillere) ---
+    // --- SPILLERE ---
     function setPlayerFilter(filter) {
       currentPlayerFilter = filter;
       document.querySelectorAll('[data-pfilter]').forEach(btn => {
@@ -1859,25 +2324,33 @@
     }
 
     let toastTimeout;
+    function showToast(message) {
+      const toast = document.getElementById('toast');
+      toast.textContent = message || 'Kopieret!';
+      toast.classList.add('show');
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => toast.classList.remove('show'), 2500);
+    }
+
     function copyText(text, message) {
       navigator.clipboard.writeText(text).then(() => {
-        const toast = document.getElementById('toast');
-        toast.textContent = message || 'Kopieret!';
-        toast.classList.add('show');
-        clearTimeout(toastTimeout);
-        toastTimeout = setTimeout(() => toast.classList.remove('show'), 2200);
+        showToast(message || 'Kopieret!');
       });
     }
 
     document.addEventListener('keydown', e => {
-      if (e.key === 'Escape') closeModal();
+      if (e.key === 'Escape') {
+        closeModal();
+        if (isUserMenuOpen) toggleUserMenu();
+      }
     });
 
-    // Tjek om siden blev åbnet med #spillere i URL'en
     if (window.location.hash.toLowerCase() === '#spillere') {
       switchSection('spillere');
     }
 
+    renderAuthArea();
+    initDiscordAuth();
     refreshAll();
     setInterval(fetchServers, 60000);
   </script>
