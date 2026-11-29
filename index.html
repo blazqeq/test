@@ -28,6 +28,9 @@
       --neutral: #94a3b8;
       --neutral-dim: rgba(148, 163, 184, 0.14);
       --neutral-border: rgba(148, 163, 184, 0.45);
+      --pending: #eab308;
+      --pending-dim: rgba(234, 179, 8, 0.14);
+      --pending-border: rgba(234, 179, 8, 0.45);
       --discord: #5865F2;
       --discord-hover: #4752C4;
       --text-main: #f8fafc;
@@ -116,7 +119,7 @@
       display: inline-block;
     }
 
-    /* Sektion-navigation (Servere / Spillere / Forslag) */
+    /* Sektion-navigation (Servere / Spillere / Forslag / Admin) */
     .nav-sections {
       display: inline-flex;
       align-items: center;
@@ -125,6 +128,7 @@
       padding: 4px;
       border-radius: 11px;
       gap: 4px;
+      flex-wrap: wrap;
     }
 
     .nav-sec-link {
@@ -149,6 +153,12 @@
       background: var(--accent-dim);
       color: #4ade80;
       border: 1px solid var(--accent-border);
+    }
+
+    .nav-sec-link.admin-link.active {
+      background: rgba(234, 179, 8, 0.14);
+      color: #facc15;
+      border: 1px solid rgba(234, 179, 8, 0.4);
     }
 
     .nav-sec-badge {
@@ -492,7 +502,7 @@
     .hero-subtitle {
       color: var(--text-muted);
       font-size: 0.98rem;
-      max-width: 620px;
+      max-width: 640px;
       margin-bottom: 30px;
     }
 
@@ -595,6 +605,7 @@
       border-radius: 12px;
       padding: 5px;
       gap: 4px;
+      flex-wrap: wrap;
     }
 
     .tab-btn {
@@ -941,6 +952,24 @@
       text-transform: capitalize;
     }
 
+    .status-pill-pending {
+      color: #facc15;
+      background: var(--pending-dim);
+      border-color: var(--pending-border);
+    }
+
+    .status-pill-approved {
+      color: #4ade80;
+      background: var(--agree-dim);
+      border-color: var(--agree-border);
+    }
+
+    .status-pill-rejected {
+      color: #f87171;
+      background: var(--disagree-dim);
+      border-color: var(--disagree-border);
+    }
+
     .card-footer {
       margin-top: auto;
       padding-top: 14px;
@@ -1094,7 +1123,7 @@
       color: #052e16;
     }
 
-    /* FORSLAG SEKTION */
+    /* FORSLAG & ADMIN SEKTION */
     .suggestion-composer {
       background: var(--bg-surface);
       border: 1px solid var(--border);
@@ -1268,6 +1297,13 @@
       color: var(--text-muted);
     }
 
+    .suggestion-badges {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
     .suggestion-title {
       font-size: 1.15rem;
       font-weight: 800;
@@ -1346,6 +1382,78 @@
       padding: 1px 6px;
       border-radius: 5px;
       background: rgba(255, 255, 255, 0.06);
+    }
+
+    /* Admin handlingslinje */
+    .admin-actions-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 12px;
+      margin-top: 12px;
+    }
+
+    .admin-actions-label {
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: #facc15;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .admin-btn-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .admin-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-light);
+      color: var(--text-main);
+      font-family: inherit;
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 6px 12px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+
+    .admin-btn.approve:hover,
+    .admin-btn.approve.active {
+      background: var(--agree-dim);
+      border-color: var(--agree-border);
+      color: #4ade80;
+    }
+
+    .admin-btn.reject:hover,
+    .admin-btn.reject.active {
+      background: var(--disagree-dim);
+      border-color: var(--disagree-border);
+      color: #f87171;
+    }
+
+    .admin-btn.delete:hover {
+      background: rgba(239, 68, 68, 0.18);
+      border-color: #ef4444;
+      color: #fca5a5;
+    }
+
+    .admin-btn.confirm-delete {
+      background: #dc2626;
+      border-color: #ef4444;
+      color: #ffffff;
+      box-shadow: 0 0 14px rgba(239, 68, 68, 0.45);
     }
 
     /* Kommentarer */
@@ -1688,6 +1796,10 @@
               Forslag
               <span class="nav-sec-badge" id="nav-badge-suggestions">0</span>
             </a>
+            <a href="#admin" id="nav-link-admin" class="nav-sec-link admin-link" onclick="switchSection('admin', event)">
+              Admin
+              <span class="nav-sec-badge" id="nav-badge-admin">0</span>
+            </a>
           </nav>
         </div>
 
@@ -1888,6 +2000,39 @@
         <div id="suggestions-container"></div>
       </div>
 
+      <!-- SEKTION 4: Admin -->
+      <div id="section-admin" class="section-view">
+        <div class="controls-top">
+          <div class="filter-tabs" role="tablist">
+            <button class="tab-btn active" data-afilter="pending" onclick="setAdminFilter('pending')">
+              Afventer <span class="tab-count" id="acount-pending">0</span>
+            </button>
+            <button class="tab-btn" data-afilter="approved" onclick="setAdminFilter('approved')">
+              Godkendt <span class="tab-count" id="acount-approved">0</span>
+            </button>
+            <button class="tab-btn" data-afilter="rejected" onclick="setAdminFilter('rejected')">
+              Afvist <span class="tab-count" id="acount-rejected">0</span>
+            </button>
+            <button class="tab-btn" data-afilter="all" onclick="setAdminFilter('all')">
+              Alle <span class="tab-count" id="acount-all">0</span>
+            </button>
+          </div>
+
+          <div class="search-group">
+            <div class="search-input-wrap">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="11" cy="11" r="8"></circle>
+                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+              </svg>
+              <input type="text" id="admin-search-input" class="search-input" placeholder="Søg i forslag eller forfatter..." oninput="renderAdminPanel()" />
+            </div>
+            <button class="search-btn" onclick="renderAdminPanel()">Søg</button>
+          </div>
+        </div>
+
+        <div id="admin-suggestions-container"></div>
+      </div>
+
     </div>
   </main>
 
@@ -1947,6 +2092,10 @@
     let currentPlayerSort = 'server';
     let currentSuggestionFilter = 'all';
     let currentSuggestionSort = 'newest';
+    let currentAdminFilter = 'pending';
+
+    let armedDeleteId = null;
+    let armedDeleteTimer = null;
 
     const CARD_THEMES = [
       { banner: '#153243', avatar: '#2563eb' },
@@ -1969,7 +2118,12 @@
         const raw = localStorage.getItem(SUGGESTIONS_STORAGE_KEY);
         if (raw) {
           const parsed = JSON.parse(raw);
-          if (Array.isArray(parsed)) return parsed;
+          if (Array.isArray(parsed)) {
+            return parsed.map(s => ({
+              ...s,
+              status: s.status || 'pending'
+            }));
+          }
         }
       } catch (e) {
         console.warn('Kunne ikke læse forslag fra localStorage:', e);
@@ -1984,6 +2138,7 @@
           authorName: 'Magnus',
           authorAvatar: 'https://cdn.discordapp.com/embed/avatars/0.png',
           createdAt: 'I dag kl. 18:20',
+          status: 'pending',
           votes: {
             'demo-1': 'agree',
             'demo-2': 'agree',
@@ -2007,6 +2162,7 @@
           authorName: 'Freja',
           authorAvatar: 'https://cdn.discordapp.com/embed/avatars/2.png',
           createdAt: 'I går',
+          status: 'approved',
           votes: {
             'demo-1': 'agree',
             'demo-2': 'disagree'
@@ -2022,14 +2178,42 @@
       } catch (e) {
         console.warn('Kunne ikke gemme forslag:', e);
       }
-      updateSuggestionBadge();
+      updateSuggestionBadges();
     }
 
-    function updateSuggestionBadge() {
+    function updateSuggestionBadges() {
       const badge = document.getElementById('nav-badge-suggestions');
       const countAll = document.getElementById('scount-all');
       if (badge) badge.textContent = allSuggestions.length;
       if (countAll) countAll.textContent = allSuggestions.length;
+
+      const pending = allSuggestions.filter(s => (s.status || 'pending') === 'pending').length;
+      const approved = allSuggestions.filter(s => s.status === 'approved').length;
+      const rejected = allSuggestions.filter(s => s.status === 'rejected').length;
+
+      const navAdminBadge = document.getElementById('nav-badge-admin');
+      if (navAdminBadge) navAdminBadge.textContent = pending;
+
+      const aPending = document.getElementById('acount-pending');
+      const aApproved = document.getElementById('acount-approved');
+      const aRejected = document.getElementById('acount-rejected');
+      const aAll = document.getElementById('acount-all');
+
+      if (aPending) aPending.textContent = pending;
+      if (aApproved) aApproved.textContent = approved;
+      if (aRejected) aRejected.textContent = rejected;
+      if (aAll) aAll.textContent = allSuggestions.length;
+    }
+
+    function getStatusBadgeHtml(status) {
+      const st = status || 'pending';
+      if (st === 'approved') {
+        return `<span class="tag-pill status-pill-approved">✓ Godkendt</span>`;
+      }
+      if (st === 'rejected') {
+        return `<span class="tag-pill status-pill-rejected">✕ Afvist</span>`;
+      }
+      return `<span class="tag-pill status-pill-pending">⏳ Afventer</span>`;
     }
 
     function escapeHtml(str) {
@@ -2162,16 +2346,17 @@
 
       if (oauthError) {
         sessionStorage.setItem('sa_oauth_attempted', '1');
-        const cleanUrl = window.location.pathname + (window.location.hash.startsWith('#s') || window.location.hash === '#forslag' ? window.location.hash : '');
+        const cleanUrl = window.location.pathname + (window.location.hash ? window.location.hash : '');
         history.replaceState(null, '', cleanUrl);
         renderAuthArea();
         renderSuggestionsSection();
+        renderAdminPanel();
         return;
       }
 
       if (code) {
         sessionStorage.setItem('sa_oauth_attempted', '1');
-        const cleanUrl = window.location.pathname + (window.location.hash.startsWith('#s') || window.location.hash === '#forslag' ? window.location.hash : '');
+        const cleanUrl = window.location.pathname + (window.location.hash ? window.location.hash : '');
         history.replaceState(null, '', cleanUrl);
 
         try {
@@ -2201,6 +2386,7 @@
           console.error('Discord OAuth2 fejl:', err);
           renderAuthArea();
           renderSuggestionsSection();
+          renderAdminPanel();
           showToast('Kunne ikke fuldføre login automatisk i browseren — klik Log ind');
           return;
         }
@@ -2222,6 +2408,7 @@
 
       renderAuthArea();
       renderSuggestionsSection();
+      renderAdminPanel();
       const alreadyAttempted = sessionStorage.getItem('sa_oauth_attempted');
       if (!alreadyAttempted) {
         sessionStorage.setItem('sa_oauth_attempted', '1');
@@ -2240,17 +2427,20 @@
           linkedMinecraftAccounts = [];
           renderAuthArea();
           renderSuggestionsSection();
+          renderAdminPanel();
           return false;
         }
         discordUser = await res.json();
         await fetchLinkedMinecraftAccounts(discordUser.id);
         renderAuthArea();
         renderSuggestionsSection();
+        renderAdminPanel();
         return true;
       } catch (e) {
         console.error('Kunne ikke hente Discord bruger:', e);
         renderAuthArea();
         renderSuggestionsSection();
+        renderAdminPanel();
         return false;
       }
     }
@@ -2284,6 +2474,7 @@
       isUserMenuOpen = false;
       renderAuthArea();
       renderSuggestionsSection();
+      renderAdminPanel();
       showToast('Du er nu logget ud');
     }
 
@@ -2416,6 +2607,7 @@
       let target = 'servere';
       if (section === 'spillere') target = 'spillere';
       else if (section === 'forslag') target = 'forslag';
+      else if (section === 'admin') target = 'admin';
 
       currentSection = target;
 
@@ -2426,10 +2618,12 @@
       document.getElementById('nav-link-servere').classList.toggle('active', target === 'servere');
       document.getElementById('nav-link-spillere').classList.toggle('active', target === 'spillere');
       document.getElementById('nav-link-forslag').classList.toggle('active', target === 'forslag');
+      document.getElementById('nav-link-admin').classList.toggle('active', target === 'admin');
 
       document.getElementById('section-servere').classList.toggle('active', target === 'servere');
       document.getElementById('section-spillere').classList.toggle('active', target === 'spillere');
       document.getElementById('section-forslag').classList.toggle('active', target === 'forslag');
+      document.getElementById('section-admin').classList.toggle('active', target === 'admin');
 
       const heroTitle = document.getElementById('hero-title');
       const heroSubtitle = document.getElementById('hero-subtitle');
@@ -2440,6 +2634,9 @@
       } else if (target === 'forslag') {
         heroTitle.textContent = 'Forslag til netværket';
         heroSubtitle.innerHTML = 'Se forslag, stemmer og kommentarer. Log ind med <span class="code-badge">Discord</span> for at oprette forslag, stemme og kommentere.';
+      } else if (target === 'admin') {
+        heroTitle.textContent = 'Admin — Forslag';
+        heroSubtitle.innerHTML = 'Godkend, afvis eller slet forslag indsendt til <span class="code-badge">superawesome.dk</span>.';
       } else {
         heroTitle.textContent = 'Find en server';
         heroSubtitle.innerHTML = 'Join <span class="code-badge">superawesome.dk</span> og skriv <span class="code-badge">/server navn</span>, eller kopiér serverkommandoen direkte herfra.';
@@ -2448,14 +2645,14 @@
 
     window.addEventListener('hashchange', () => {
       const hash = window.location.hash.replace('#', '').toLowerCase();
-      if (hash === 'spillere' || hash === 'servere' || hash === 'forslag') {
+      if (hash === 'spillere' || hash === 'servere' || hash === 'forslag' || hash === 'admin') {
         switchSection(hash);
       }
     });
 
-    // --- FORSLAG LOGIK ---
+    // --- FORSLAG & ADMIN LOGIK ---
     function renderSuggestionsSection() {
-      updateSuggestionBadge();
+      updateSuggestionBadges();
       renderSuggestionComposer();
       renderSuggestions();
     }
@@ -2549,6 +2746,7 @@
         authorName: actor.name,
         authorAvatar: actor.avatar,
         createdAt: `I dag kl. ${nowTime}`,
+        status: 'pending',
         votes: {
           [actor.id]: 'agree'
         },
@@ -2559,6 +2757,7 @@
       titleEl.value = '';
       descEl.value = '';
       renderSuggestions();
+      renderAdminPanel();
       showToast('Dit forslag er oprettet!');
     }
 
@@ -2576,6 +2775,50 @@
         btn.classList.toggle('active', btn.dataset.ssort === sort);
       });
       renderSuggestions();
+    }
+
+    function setAdminFilter(filter) {
+      currentAdminFilter = filter;
+      armedDeleteId = null;
+      document.querySelectorAll('[data-afilter]').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.afilter === filter);
+      });
+      renderAdminPanel();
+    }
+
+    function setSuggestionStatus(suggestionId, nextStatus) {
+      const sugg = allSuggestions.find(s => s.id === suggestionId);
+      if (!sugg) return;
+
+      sugg.status = nextStatus;
+      saveSuggestions();
+      renderSuggestions();
+      renderAdminPanel();
+
+      if (nextStatus === 'approved') showToast('Forslag godkendt!');
+      else if (nextStatus === 'rejected') showToast('Forslag afvist');
+      else showToast('Status sat til afventer');
+    }
+
+    function handleDeleteSuggestionClick(suggestionId) {
+      if (armedDeleteId === suggestionId) {
+        clearTimeout(armedDeleteTimer);
+        armedDeleteId = null;
+        allSuggestions = allSuggestions.filter(s => s.id !== suggestionId);
+        saveSuggestions();
+        renderSuggestions();
+        renderAdminPanel();
+        showToast('Forslaget blev slettet');
+      } else {
+        armedDeleteId = suggestionId;
+        clearTimeout(armedDeleteTimer);
+        armedDeleteTimer = setTimeout(() => {
+          armedDeleteId = null;
+          renderAdminPanel();
+        }, 4000);
+        renderAdminPanel();
+        showToast('Klik "Bekræft slet?" igen for at slette');
+      }
     }
 
     function voteSuggestion(suggestionId, voteType) {
@@ -2600,6 +2843,7 @@
 
       saveSuggestions();
       renderSuggestions();
+      renderAdminPanel();
     }
 
     function addSuggestionComment(event, suggestionId) {
@@ -2634,6 +2878,7 @@
 
       saveSuggestions();
       renderSuggestions();
+      renderAdminPanel();
       showToast('Kommentar tilføjet!');
     }
 
@@ -2709,7 +2954,10 @@
                       <div class="suggestion-meta">${escapeHtml(s.createdAt || '')}</div>
                     </div>
                   </div>
-                  <span class="tag-pill cat">${escapeHtml(s.category || 'Netværk')}</span>
+                  <div class="suggestion-badges">
+                    ${getStatusBadgeHtml(s.status)}
+                    <span class="tag-pill cat">${escapeHtml(s.category || 'Netværk')}</span>
+                  </div>
                 </div>
 
                 <h3 class="suggestion-title">${escapeHtml(s.title)}</h3>
@@ -2782,6 +3030,106 @@
                     Kommentér
                   </button>
                 </form>
+              </article>
+            `;
+          }).join('')}
+        </div>
+      `;
+    }
+
+    function renderAdminPanel() {
+      updateSuggestionBadges();
+      const container = document.getElementById('admin-suggestions-container');
+      if (!container) return;
+
+      const searchEl = document.getElementById('admin-search-input');
+      const query = (searchEl ? searchEl.value : '').trim().toLowerCase();
+
+      const filtered = allSuggestions.filter(s => {
+        const st = s.status || 'pending';
+        if (currentAdminFilter !== 'all' && st !== currentAdminFilter) return false;
+
+        if (query) {
+          return (
+            (s.title || '').toLowerCase().includes(query) ||
+            (s.description || '').toLowerCase().includes(query) ||
+            (s.authorName || '').toLowerCase().includes(query) ||
+            (s.category || '').toLowerCase().includes(query)
+          );
+        }
+        return true;
+      });
+
+      if (filtered.length === 0) {
+        container.innerHTML = `
+          <div class="state-box">
+            <div class="state-icon">🛡️</div>
+            <div class="state-title">Ingen forslag i denne visning</div>
+            <div class="state-text">Skift status-filter eller søgeord for at se flere forslag.</div>
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = `
+        <div class="suggestions-list">
+          ${filtered.map(s => {
+            const counts = getVoteCounts(s.votes);
+            const st = s.status || 'pending';
+            const isConfirmingDelete = armedDeleteId === s.id;
+            const commentsCount = Array.isArray(s.comments) ? s.comments.length : 0;
+
+            return `
+              <article class="suggestion-card">
+                <div class="suggestion-top">
+                  <div class="suggestion-author">
+                    <img src="${escapeHtml(s.authorAvatar || 'https://cdn.discordapp.com/embed/avatars/0.png')}" alt="${escapeHtml(s.authorName)}" />
+                    <div>
+                      <div class="suggestion-author-name">${escapeHtml(s.authorName || 'Ukendt')}</div>
+                      <div class="suggestion-meta">${escapeHtml(s.createdAt || '')} • ${commentsCount} kommentarer</div>
+                    </div>
+                  </div>
+                  <div class="suggestion-badges">
+                    ${getStatusBadgeHtml(st)}
+                    <span class="tag-pill cat">${escapeHtml(s.category || 'Netværk')}</span>
+                  </div>
+                </div>
+
+                <h3 class="suggestion-title">${escapeHtml(s.title)}</h3>
+                <p class="suggestion-desc" style="margin-bottom: 10px;">${escapeHtml(s.description)}</p>
+
+                <div class="meta-tags" style="margin-bottom: 6px;">
+                  <span class="tag-pill" style="color:#4ade80;">✓ Enig: ${counts.agree}</span>
+                  <span class="tag-pill" style="color:#cbd5e1;">• Neutral: ${counts.neutral}</span>
+                  <span class="tag-pill" style="color:#f87171;">✕ Uenig: ${counts.disagree}</span>
+                </div>
+
+                <div class="admin-actions-bar">
+                  <span class="admin-actions-label">Admin-styring</span>
+                  <div class="admin-btn-group">
+                    <button
+                      type="button"
+                      class="admin-btn approve ${st === 'approved' ? 'active' : ''}"
+                      onclick="setSuggestionStatus('${escapeHtml(s.id)}', 'approved')"
+                    >
+                      ✓ Godkend
+                    </button>
+                    <button
+                      type="button"
+                      class="admin-btn reject ${st === 'rejected' ? 'active' : ''}"
+                      onclick="setSuggestionStatus('${escapeHtml(s.id)}', 'rejected')"
+                    >
+                      ✕ Afvis
+                    </button>
+                    <button
+                      type="button"
+                      class="admin-btn delete ${isConfirmingDelete ? 'confirm-delete' : ''}"
+                      onclick="handleDeleteSuggestionClick('${escapeHtml(s.id)}')"
+                    >
+                      ${isConfirmingDelete ? '⚠ Bekræft slet?' : '🗑 Slet'}
+                    </button>
+                  </div>
+                </div>
               </article>
             `;
           }).join('')}
@@ -2863,10 +3211,12 @@
       fetchNetworkInfo();
       fetchServers();
       renderSuggestionsSection();
+      renderAdminPanel();
       if (discordUser && discordUser.id) {
         fetchLinkedMinecraftAccounts(discordUser.id).then(() => {
           renderAuthArea();
           renderSuggestionsSection();
+          renderAdminPanel();
         });
       }
     }
@@ -2881,7 +3231,7 @@
 
       document.getElementById('nav-badge-servers').textContent = onlineServers.length;
       document.getElementById('nav-badge-players').textContent = totalPlayers;
-      updateSuggestionBadge();
+      updateSuggestionBadges();
 
       document.getElementById('count-all').textContent = allServers.length;
       document.getElementById('count-online').textContent = onlineServers.length;
@@ -3232,10 +3582,13 @@
       switchSection('spillere');
     } else if (initialHash === '#forslag') {
       switchSection('forslag');
+    } else if (initialHash === '#admin') {
+      switchSection('admin');
     }
 
     renderAuthArea();
     renderSuggestionsSection();
+    renderAdminPanel();
     initDiscordAuth();
     refreshAll();
     setInterval(fetchServers, 60000);
