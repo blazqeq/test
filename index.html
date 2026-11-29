@@ -205,7 +205,7 @@
       background: var(--bg-surface-hover);
     }
 
-    /* Discord Login & Profil Dropdown (matcher billedet) */
+    /* Discord Login & Profil Dropdown */
     .discord-login-btn {
       display: inline-flex;
       align-items: center;
@@ -298,7 +298,6 @@
       transform: rotate(180deg);
     }
 
-    /* Dropdown-boks som på billedet */
     .user-dropdown {
       position: absolute;
       top: calc(100% + 10px);
@@ -374,7 +373,6 @@
       text-overflow: ellipsis;
     }
 
-    /* Liste hvis brugeren har flere linked Minecraft-konti */
     .linked-accounts-section {
       padding: 10px 12px;
       border-bottom: 1px solid rgba(255, 255, 255, 0.06);
@@ -1646,11 +1644,20 @@
       const urlParams = new URLSearchParams(window.location.search);
       const hashParams = new URLSearchParams(window.location.hash.replace(/^#/, ''));
       const code = urlParams.get('code');
+      const oauthError = urlParams.get('error');
       const hashAccessToken = hashParams.get('access_token');
+
+      if (oauthError) {
+        sessionStorage.setItem('sa_oauth_attempted', '1');
+        const cleanUrl = window.location.pathname + (window.location.hash.startsWith('#s') ? window.location.hash : '');
+        history.replaceState(null, '', cleanUrl);
+        renderAuthArea();
+        return;
+      }
 
       // 1) Hvis Discord sendte en ?code= tilbage til /test
       if (code) {
-        // Fjern ?code= fra URL'en med det samme så den ikke genbruges ved reload
+        sessionStorage.setItem('sa_oauth_attempted', '1');
         const cleanUrl = window.location.pathname + (window.location.hash.startsWith('#s') ? window.location.hash : '');
         history.replaceState(null, '', cleanUrl);
 
@@ -1673,18 +1680,22 @@
           const tokenData = await tokenRes.json();
           if (tokenData.access_token) {
             localStorage.setItem('sa_discord_token', tokenData.access_token);
+            sessionStorage.removeItem('sa_oauth_attempted');
             await loadDiscordUser(tokenData.access_token);
             return;
           }
         } catch (err) {
           console.error('Discord OAuth2 fejl:', err);
-          showToast('Discord login fejlede (CORS/kode udløbet) — prøv igen');
+          renderAuthArea();
+          showToast('Kunne ikke fuldføre login automatisk i browseren — klik Log ind');
+          return;
         }
       }
 
       // 2) Hvis access_token er i hash (#access_token=...)
       if (hashAccessToken) {
         localStorage.setItem('sa_discord_token', hashAccessToken);
+        sessionStorage.removeItem('sa_oauth_attempted');
         history.replaceState(null, '', window.location.pathname);
         await loadDiscordUser(hashAccessToken);
         return;
@@ -1693,9 +1704,16 @@
       // 3) Tjek gemt session i localStorage
       const savedToken = localStorage.getItem('sa_discord_token');
       if (savedToken) {
-        await loadDiscordUser(savedToken);
-      } else {
-        renderAuthArea();
+        const ok = await loadDiscordUser(savedToken);
+        if (ok) return;
+      }
+
+      // 4) Automatisk redirect til Discord-login ved besøg (kun én gang pr. session for at undgå loop)
+      renderAuthArea();
+      const alreadyAttempted = sessionStorage.getItem('sa_oauth_attempted');
+      if (!alreadyAttempted) {
+        sessionStorage.setItem('sa_oauth_attempted', '1');
+        window.location.href = DISCORD_AUTH_URL;
       }
     }
 
@@ -1709,14 +1727,16 @@
           discordUser = null;
           linkedMinecraftAccounts = [];
           renderAuthArea();
-          return;
+          return false;
         }
         discordUser = await res.json();
         await fetchLinkedMinecraftAccounts(discordUser.id);
         renderAuthArea();
+        return true;
       } catch (e) {
         console.error('Kunne ikke hente Discord bruger:', e);
         renderAuthArea();
+        return false;
       }
     }
 
@@ -1743,6 +1763,7 @@
 
     function logoutDiscord() {
       localStorage.removeItem('sa_discord_token');
+      sessionStorage.setItem('sa_oauth_attempted', '1');
       discordUser = null;
       linkedMinecraftAccounts = [];
       isUserMenuOpen = false;
@@ -1773,7 +1794,6 @@
       const authArea = document.getElementById('auth-area');
       if (!authArea) return;
 
-      // Ikke logget ind -> vis Discord login-knap
       if (!discordUser) {
         authArea.innerHTML = `
           <a href="${DISCORD_AUTH_URL}" class="discord-login-btn" title="Log ind med Discord">
@@ -1793,21 +1813,18 @@
       const hasLinked = linkedMinecraftAccounts.length > 0;
       const primaryMc = hasLinked ? linkedMinecraftAccounts[0] : null;
 
-      // Top-pillens avatar og titel (viser Minecraft-skin + navn hvis linked, ellers Discord)
       const pillAvatar = primaryMc
         ? `https://mc-heads.net/avatar/${encodeURIComponent(primaryMc.username)}/64`
         : discordAvatarUrl;
       const pillTitle = primaryMc ? primaryMc.username : discordDisplayName;
       const pillSub = primaryMc ? `Discord: ${discordHandle}` : discordHandle;
 
-      // Dropdown-header (som på billedet: viser Minecraft-navn + skin eller "Ingen Minecraft-konto")
       const headerAvatar = primaryMc
         ? `https://mc-heads.net/avatar/${encodeURIComponent(primaryMc.username)}/88`
         : discordAvatarUrl;
       const headerTitle = primaryMc ? primaryMc.username : 'Ingen Minecraft-konto';
       const headerSub = `Discord: ${discordDisplayName}`;
 
-      // Hvis flere end én Minecraft-konto er linked, vis liste over alle
       let multiAccountsHtml = '';
       if (linkedMinecraftAccounts.length > 1) {
         multiAccountsHtml = `
