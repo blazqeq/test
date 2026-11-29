@@ -19,6 +19,15 @@
       --accent-hover: #16a34a;
       --accent-dim: rgba(34, 197, 94, 0.14);
       --accent-border: rgba(34, 197, 94, 0.35);
+      --agree: #22c55e;
+      --agree-dim: rgba(34, 197, 94, 0.14);
+      --agree-border: rgba(34, 197, 94, 0.45);
+      --disagree: #ef4444;
+      --disagree-dim: rgba(239, 68, 68, 0.14);
+      --disagree-border: rgba(239, 68, 68, 0.45);
+      --neutral: #94a3b8;
+      --neutral-dim: rgba(148, 163, 184, 0.14);
+      --neutral-border: rgba(148, 163, 184, 0.45);
       --discord: #5865F2;
       --discord-hover: #4752C4;
       --text-main: #f8fafc;
@@ -107,7 +116,7 @@
       display: inline-block;
     }
 
-    /* Sektion-navigation (#Servere / #Spillere) */
+    /* Sektion-navigation (Servere / Spillere / Forslag) */
     .nav-sections {
       display: inline-flex;
       align-items: center;
@@ -483,7 +492,7 @@
     .hero-subtitle {
       color: var(--text-muted);
       font-size: 0.98rem;
-      max-width: 580px;
+      max-width: 620px;
       margin-bottom: 30px;
     }
 
@@ -869,7 +878,6 @@
       color: var(--text-muted);
     }
 
-    /* Minecraft MOTD Boks */
     .motd-box {
       background: #090c10;
       border: 1px solid #1b2230;
@@ -977,7 +985,7 @@
       color: #4ade80;
     }
 
-    /* Spillere Grid (#Spillere sektion) */
+    /* Spillere Grid */
     .players-grid {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
@@ -1084,6 +1092,379 @@
     .server-badge-btn:hover {
       background: var(--accent);
       color: #052e16;
+    }
+
+    /* FORSLAG SEKTION */
+    .suggestion-composer {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px;
+      margin-bottom: 24px;
+    }
+
+    .composer-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+    }
+
+    .composer-title {
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: var(--text-main);
+    }
+
+    .lock-banner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+      background: rgba(88, 101, 242, 0.1);
+      border: 1px solid rgba(88, 101, 242, 0.35);
+      border-radius: 12px;
+      padding: 12px 16px;
+      color: #c7d2fe;
+      font-size: 0.86rem;
+    }
+
+    .lock-banner-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .composer-form-grid {
+      display: grid;
+      grid-template-columns: 1fr 200px;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    @media (max-width: 680px) {
+      .composer-form-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .form-input,
+    .form-select,
+    .form-textarea {
+      width: 100%;
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      color: var(--text-main);
+      font-family: inherit;
+      font-size: 0.9rem;
+      padding: 10px 14px;
+      border-radius: 10px;
+      outline: none;
+      transition: border-color 0.2s ease;
+    }
+
+    .form-input:focus,
+    .form-select:focus,
+    .form-textarea:focus {
+      border-color: var(--accent);
+    }
+
+    .form-textarea {
+      min-height: 86px;
+      resize: vertical;
+      margin-bottom: 12px;
+    }
+
+    .form-input:disabled,
+    .form-select:disabled,
+    .form-textarea:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
+    .composer-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .submit-btn {
+      background: var(--accent);
+      color: #052e16;
+      border: none;
+      font-family: inherit;
+      font-weight: 800;
+      font-size: 0.9rem;
+      padding: 10px 20px;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: background 0.18s ease, opacity 0.18s ease;
+    }
+
+    .submit-btn:hover:not(:disabled) {
+      background: var(--accent-hover);
+    }
+
+    .submit-btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .suggestions-list {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .suggestion-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px;
+      transition: border-color 0.2s ease;
+    }
+
+    .suggestion-card:hover {
+      border-color: var(--border-light);
+    }
+
+    .suggestion-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 14px;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+    }
+
+    .suggestion-author {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .suggestion-author img {
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      object-fit: cover;
+      background: var(--bg-input);
+      border: 1px solid var(--border-light);
+    }
+
+    .suggestion-author-name {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .suggestion-meta {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+    }
+
+    .suggestion-title {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--text-main);
+      margin-bottom: 6px;
+    }
+
+    .suggestion-desc {
+      color: #cbd5e1;
+      font-size: 0.92rem;
+      margin-bottom: 16px;
+      white-space: pre-line;
+    }
+
+    /* Stemmeknapper: Enig (grøn), Neutral (grå), Uenig (rød) */
+    .vote-row {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+      margin-bottom: 14px;
+    }
+
+    .vote-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 700;
+      padding: 7px 13px;
+      border-radius: 9px;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+
+    .vote-btn:hover:not(.locked) {
+      color: var(--text-main);
+      border-color: var(--border-light);
+    }
+
+    .vote-btn.agree.active,
+    .vote-btn.agree:hover:not(.locked) {
+      background: var(--agree-dim);
+      border-color: var(--agree-border);
+      color: #4ade80;
+    }
+
+    .vote-btn.neutral.active,
+    .vote-btn.neutral:hover:not(.locked) {
+      background: var(--neutral-dim);
+      border-color: var(--neutral-border);
+      color: #cbd5e1;
+    }
+
+    .vote-btn.disagree.active,
+    .vote-btn.disagree:hover:not(.locked) {
+      background: var(--disagree-dim);
+      border-color: var(--disagree-border);
+      color: #f87171;
+    }
+
+    .vote-btn.locked {
+      opacity: 0.65;
+      cursor: not-allowed;
+    }
+
+    .vote-count {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.78rem;
+      padding: 1px 6px;
+      border-radius: 5px;
+      background: rgba(255, 255, 255, 0.06);
+    }
+
+    /* Kommentarer */
+    .comments-section-title {
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-bottom: 10px;
+    }
+
+    .comments-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .comment-item {
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+    }
+
+    .comment-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 4px;
+    }
+
+    .comment-author-wrap {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .comment-author-wrap img {
+      width: 22px;
+      height: 22px;
+      border-radius: 6px;
+      object-fit: cover;
+    }
+
+    .comment-author {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .comment-time {
+      font-size: 0.72rem;
+      color: var(--text-dim);
+    }
+
+    .comment-text {
+      font-size: 0.86rem;
+      color: #cbd5e1;
+      white-space: pre-line;
+    }
+
+    .comment-form-row {
+      display: flex;
+      gap: 8px;
+    }
+
+    .comment-input {
+      flex: 1;
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      color: var(--text-main);
+      font-family: inherit;
+      font-size: 0.85rem;
+      padding: 9px 12px;
+      border-radius: 9px;
+      outline: none;
+    }
+
+    .comment-input:focus {
+      border-color: var(--accent);
+    }
+
+    .comment-input:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    .comment-send-btn {
+      background: var(--bg-surface-hover);
+      border: 1px solid var(--border-light);
+      color: var(--text-main);
+      font-family: inherit;
+      font-size: 0.84rem;
+      font-weight: 700;
+      padding: 0 14px;
+      border-radius: 9px;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+
+    .comment-send-btn:hover:not(:disabled) {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #052e16;
+    }
+
+    .comment-send-btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .locked-note {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin-top: 6px;
     }
 
     /* Empty & Loading States */
@@ -1296,12 +1677,16 @@
 
           <nav class="nav-sections" aria-label="Sektioner">
             <a href="#servere" id="nav-link-servere" class="nav-sec-link active" onclick="switchSection('servere', event)">
-              #Servere
+              Servere
               <span class="nav-sec-badge" id="nav-badge-servers">0</span>
             </a>
             <a href="#spillere" id="nav-link-spillere" class="nav-sec-link" onclick="switchSection('spillere', event)">
-              #Spillere
+              Spillere
               <span class="nav-sec-badge" id="nav-badge-players">0</span>
+            </a>
+            <a href="#forslag" id="nav-link-forslag" class="nav-sec-link" onclick="switchSection('forslag', event)">
+              Forslag
+              <span class="nav-sec-badge" id="nav-badge-suggestions">0</span>
             </a>
           </nav>
         </div>
@@ -1375,7 +1760,7 @@
   <main class="main-section">
     <div class="container">
 
-      <!-- SEKTION 1: #Servere -->
+      <!-- SEKTION 1: Servere -->
       <div id="section-servere" class="section-view active">
         <div class="controls-top">
           <div class="filter-tabs" role="tablist">
@@ -1418,7 +1803,7 @@
         </div>
       </div>
 
-      <!-- SEKTION 2: #Spillere -->
+      <!-- SEKTION 2: Spillere -->
       <div id="section-spillere" class="section-view">
         <div class="controls-top">
           <div class="filter-tabs" role="tablist">
@@ -1459,6 +1844,48 @@
             <div class="state-text">Indlæser online spillere fra netværket</div>
           </div>
         </div>
+      </div>
+
+      <!-- SEKTION 3: Forslag -->
+      <div id="section-forslag" class="section-view">
+        <div id="suggestion-composer-wrap"></div>
+
+        <div class="controls-top">
+          <div class="filter-tabs" role="tablist">
+            <button class="tab-btn active" data-sfilter="all" onclick="setSuggestionFilter('all')">
+              Alle <span class="tab-count" id="scount-all">0</span>
+            </button>
+            <button class="tab-btn" data-sfilter="Netværk" onclick="setSuggestionFilter('Netværk')">
+              Netværk
+            </button>
+            <button class="tab-btn" data-sfilter="Servere" onclick="setSuggestionFilter('Servere')">
+              Servere
+            </button>
+            <button class="tab-btn" data-sfilter="Discord" onclick="setSuggestionFilter('Discord')">
+              Discord
+            </button>
+          </div>
+
+          <div class="search-group">
+            <div class="search-input-wrap">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="11" cy="11" r="8"></circle>
+                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+              </svg>
+              <input type="text" id="suggestion-search-input" class="search-input" placeholder="Søg i forslag eller kommentarer..." oninput="renderSuggestions()" />
+            </div>
+            <button class="search-btn" onclick="renderSuggestions()">Søg</button>
+          </div>
+        </div>
+
+        <div class="sort-bar">
+          <span class="sort-label">Sortér:</span>
+          <button class="sort-pill active" data-ssort="newest" onclick="setSuggestionSort('newest')">Nyeste</button>
+          <button class="sort-pill" data-ssort="agreed" onclick="setSuggestionSort('agreed')">Mest enige</button>
+          <button class="sort-pill" data-ssort="comments" onclick="setSuggestionSort('comments')">Flest kommentarer</button>
+        </div>
+
+        <div id="suggestions-container"></div>
       </div>
 
     </div>
@@ -1503,18 +1930,23 @@
     const DISCORD_REDIRECT_URI = 'https://blazqeq.github.io/test';
     const DISCORD_AUTH_URL = 'https://discord.com/oauth2/authorize?client_id=1575580760658682060&response_type=code&redirect_uri=https%3A%2F%2Fblazqeq.github.io%2Ftest&scope=email+identify';
 
+    const SUGGESTIONS_STORAGE_KEY = 'sa_suggestions_v1';
+
     let discordUser = null;
     let linkedMinecraftAccounts = [];
     let isUserMenuOpen = false;
 
     let allServers = [];
     let allOnlinePlayers = [];
+    let allSuggestions = loadSuggestions();
     let currentSection = 'servere';
 
     let currentFilter = 'all';
     let currentSort = 'popular';
     let currentPlayerFilter = 'all';
     let currentPlayerSort = 'server';
+    let currentSuggestionFilter = 'all';
+    let currentSuggestionSort = 'newest';
 
     const CARD_THEMES = [
       { banner: '#153243', avatar: '#2563eb' },
@@ -1531,6 +1963,74 @@
       '8': '#555555', '9': '#5555FF', 'a': '#55FF55', 'b': '#55FFFF',
       'c': '#FF5555', 'd': '#FF55FF', 'e': '#FFFF55', 'f': '#FFFFFF'
     };
+
+    function loadSuggestions() {
+      try {
+        const raw = localStorage.getItem(SUGGESTIONS_STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (Array.isArray(parsed)) return parsed;
+        }
+      } catch (e) {
+        console.warn('Kunne ikke læse forslag fra localStorage:', e);
+      }
+
+      return [
+        {
+          id: 'sugg-1',
+          title: 'Vis en hurtig server-statistik direkte i forslag',
+          category: 'Servere',
+          description: 'Det ville være fedt hvis man kunne se hvilke servere der er mest populære når man kommer med forslag til nye gamemodes eller ændringer.',
+          authorName: 'Magnus',
+          authorAvatar: 'https://cdn.discordapp.com/embed/avatars/0.png',
+          createdAt: 'I dag kl. 18:20',
+          votes: {
+            'demo-1': 'agree',
+            'demo-2': 'agree',
+            'demo-3': 'neutral'
+          },
+          comments: [
+            {
+              id: 'c-1',
+              authorName: 'Kasper',
+              authorAvatar: 'https://cdn.discordapp.com/embed/avatars/1.png',
+              text: 'Helt enig! Det giver et meget bedre overblik.',
+              createdAt: 'Kl. 18:45'
+            }
+          ]
+        },
+        {
+          id: 'sugg-2',
+          title: 'Flere kategori-tags på nye bruger-servere',
+          category: 'Netværk',
+          description: 'Mulighed for at vælge op til 2 kategorier på ens server så spillere nemmere finder den rigtige type server.',
+          authorName: 'Freja',
+          authorAvatar: 'https://cdn.discordapp.com/embed/avatars/2.png',
+          createdAt: 'I går',
+          votes: {
+            'demo-1': 'agree',
+            'demo-2': 'disagree'
+          },
+          comments: []
+        }
+      ];
+    }
+
+    function saveSuggestions() {
+      try {
+        localStorage.setItem(SUGGESTIONS_STORAGE_KEY, JSON.stringify(allSuggestions));
+      } catch (e) {
+        console.warn('Kunne ikke gemme forslag:', e);
+      }
+      updateSuggestionBadge();
+    }
+
+    function updateSuggestionBadge() {
+      const badge = document.getElementById('nav-badge-suggestions');
+      const countAll = document.getElementById('scount-all');
+      if (badge) badge.textContent = allSuggestions.length;
+      if (countAll) countAll.textContent = allSuggestions.length;
+    }
 
     function escapeHtml(str) {
       return String(str || '')
@@ -1640,6 +2140,19 @@
       return `https://cdn.discordapp.com/embed/avatars/${index}.png`;
     }
 
+    function getCurrentActorInfo() {
+      if (!discordUser) return null;
+      const discordDisplayName = discordUser.global_name || discordUser.username || 'Discord-bruger';
+      const mcAccount = linkedMinecraftAccounts.length > 0 ? linkedMinecraftAccounts[0].username : null;
+      return {
+        id: String(discordUser.id),
+        name: mcAccount ? `${mcAccount} (${discordDisplayName})` : discordDisplayName,
+        avatar: mcAccount
+          ? `https://mc-heads.net/avatar/${encodeURIComponent(mcAccount)}/64`
+          : getDiscordAvatarUrl(discordUser)
+      };
+    }
+
     async function initDiscordAuth() {
       const urlParams = new URLSearchParams(window.location.search);
       const hashParams = new URLSearchParams(window.location.hash.replace(/^#/, ''));
@@ -1649,16 +2162,16 @@
 
       if (oauthError) {
         sessionStorage.setItem('sa_oauth_attempted', '1');
-        const cleanUrl = window.location.pathname + (window.location.hash.startsWith('#s') ? window.location.hash : '');
+        const cleanUrl = window.location.pathname + (window.location.hash.startsWith('#s') || window.location.hash === '#forslag' ? window.location.hash : '');
         history.replaceState(null, '', cleanUrl);
         renderAuthArea();
+        renderSuggestionsSection();
         return;
       }
 
-      // 1) Hvis Discord sendte en ?code= tilbage til /test
       if (code) {
         sessionStorage.setItem('sa_oauth_attempted', '1');
-        const cleanUrl = window.location.pathname + (window.location.hash.startsWith('#s') ? window.location.hash : '');
+        const cleanUrl = window.location.pathname + (window.location.hash.startsWith('#s') || window.location.hash === '#forslag' ? window.location.hash : '');
         history.replaceState(null, '', cleanUrl);
 
         try {
@@ -1687,12 +2200,12 @@
         } catch (err) {
           console.error('Discord OAuth2 fejl:', err);
           renderAuthArea();
+          renderSuggestionsSection();
           showToast('Kunne ikke fuldføre login automatisk i browseren — klik Log ind');
           return;
         }
       }
 
-      // 2) Hvis access_token er i hash (#access_token=...)
       if (hashAccessToken) {
         localStorage.setItem('sa_discord_token', hashAccessToken);
         sessionStorage.removeItem('sa_oauth_attempted');
@@ -1701,15 +2214,14 @@
         return;
       }
 
-      // 3) Tjek gemt session i localStorage
       const savedToken = localStorage.getItem('sa_discord_token');
       if (savedToken) {
         const ok = await loadDiscordUser(savedToken);
         if (ok) return;
       }
 
-      // 4) Automatisk redirect til Discord-login ved besøg (kun én gang pr. session for at undgå loop)
       renderAuthArea();
+      renderSuggestionsSection();
       const alreadyAttempted = sessionStorage.getItem('sa_oauth_attempted');
       if (!alreadyAttempted) {
         sessionStorage.setItem('sa_oauth_attempted', '1');
@@ -1727,15 +2239,18 @@
           discordUser = null;
           linkedMinecraftAccounts = [];
           renderAuthArea();
+          renderSuggestionsSection();
           return false;
         }
         discordUser = await res.json();
         await fetchLinkedMinecraftAccounts(discordUser.id);
         renderAuthArea();
+        renderSuggestionsSection();
         return true;
       } catch (e) {
         console.error('Kunne ikke hente Discord bruger:', e);
         renderAuthArea();
+        renderSuggestionsSection();
         return false;
       }
     }
@@ -1768,6 +2283,7 @@
       linkedMinecraftAccounts = [];
       isUserMenuOpen = false;
       renderAuthArea();
+      renderSuggestionsSection();
       showToast('Du er nu logget ud');
     }
 
@@ -1897,7 +2413,10 @@
     // --- SEKTION NAVIGATION ---
     function switchSection(section, event) {
       if (event) event.preventDefault();
-      const target = section === 'spillere' ? 'spillere' : 'servere';
+      let target = 'servere';
+      if (section === 'spillere') target = 'spillere';
+      else if (section === 'forslag') target = 'forslag';
+
       currentSection = target;
 
       if (window.location.hash !== '#' + target) {
@@ -1906,9 +2425,11 @@
 
       document.getElementById('nav-link-servere').classList.toggle('active', target === 'servere');
       document.getElementById('nav-link-spillere').classList.toggle('active', target === 'spillere');
+      document.getElementById('nav-link-forslag').classList.toggle('active', target === 'forslag');
 
       document.getElementById('section-servere').classList.toggle('active', target === 'servere');
       document.getElementById('section-spillere').classList.toggle('active', target === 'spillere');
+      document.getElementById('section-forslag').classList.toggle('active', target === 'forslag');
 
       const heroTitle = document.getElementById('hero-title');
       const heroSubtitle = document.getElementById('hero-subtitle');
@@ -1916,6 +2437,9 @@
       if (target === 'spillere') {
         heroTitle.textContent = 'Spillere online';
         heroSubtitle.innerHTML = 'Se hvem der er online på <span class="code-badge">superawesome.dk</span> lige nu, og hvilken server de spiller på.';
+      } else if (target === 'forslag') {
+        heroTitle.textContent = 'Forslag til netværket';
+        heroSubtitle.innerHTML = 'Se forslag, stemmer og kommentarer. Log ind med <span class="code-badge">Discord</span> for at oprette forslag, stemme og kommentere.';
       } else {
         heroTitle.textContent = 'Find en server';
         heroSubtitle.innerHTML = 'Join <span class="code-badge">superawesome.dk</span> og skriv <span class="code-badge">/server navn</span>, eller kopiér serverkommandoen direkte herfra.';
@@ -1924,10 +2448,346 @@
 
     window.addEventListener('hashchange', () => {
       const hash = window.location.hash.replace('#', '').toLowerCase();
-      if (hash === 'spillere' || hash === 'servere') {
+      if (hash === 'spillere' || hash === 'servere' || hash === 'forslag') {
         switchSection(hash);
       }
     });
+
+    // --- FORSLAG LOGIK ---
+    function renderSuggestionsSection() {
+      updateSuggestionBadge();
+      renderSuggestionComposer();
+      renderSuggestions();
+    }
+
+    function renderSuggestionComposer() {
+      const wrap = document.getElementById('suggestion-composer-wrap');
+      if (!wrap) return;
+
+      const isLoggedIn = Boolean(discordUser);
+
+      wrap.innerHTML = `
+        <div class="suggestion-composer">
+          <div class="composer-header">
+            <div class="composer-title">Opret et nyt forslag</div>
+            ${!isLoggedIn ? `<span class="tag-pill">🔒 Kræver Discord-login</span>` : `<span class="tag-pill cat">Logget ind med Discord</span>`}
+          </div>
+
+          ${!isLoggedIn ? `
+            <div class="lock-banner" style="margin-bottom: 14px;">
+              <div class="lock-banner-left">
+                <span>🔒</span>
+                <span>Du skal være logget ind med <strong>Discord</strong> for at oprette forslag, stemme eller skrive kommentarer.</span>
+              </div>
+              <a href="${DISCORD_AUTH_URL}" class="discord-login-btn" style="padding: 7px 13px; font-size: 0.82rem;">Log ind med Discord</a>
+            </div>
+          ` : ''}
+
+          <form onsubmit="handleCreateSuggestion(event)">
+            <div class="composer-form-grid">
+              <input
+                type="text"
+                id="sugg-title-input"
+                class="form-input"
+                placeholder="Kort og tydelig overskrift på dit forslag..."
+                maxlength="110"
+                ${!isLoggedIn ? 'disabled' : 'required'}
+              />
+              <select id="sugg-category-select" class="form-select" ${!isLoggedIn ? 'disabled' : ''}>
+                <option value="Netværk">Netværk</option>
+                <option value="Servere">Servere</option>
+                <option value="Discord">Discord</option>
+              </select>
+            </div>
+
+            <textarea
+              id="sugg-desc-input"
+              class="form-textarea"
+              placeholder="Beskriv dit forslag så tydeligt som muligt..."
+              maxlength="1200"
+              ${!isLoggedIn ? 'disabled' : 'required'}
+            ></textarea>
+
+            <div class="composer-footer">
+              <span style="font-size: 0.78rem; color: var(--text-dim);">
+                ${isLoggedIn ? `Oprettes som ${escapeHtml(getCurrentActorInfo().name)}` : 'Låst indtil Discord-login'}
+              </span>
+              <button type="submit" class="submit-btn" ${!isLoggedIn ? 'disabled' : ''}>
+                Send forslag
+              </button>
+            </div>
+          </form>
+        </div>
+      `;
+    }
+
+    function handleCreateSuggestion(event) {
+      event.preventDefault();
+      if (!discordUser) {
+        showToast('Log ind med Discord for at oprette et forslag');
+        return;
+      }
+
+      const titleEl = document.getElementById('sugg-title-input');
+      const catEl = document.getElementById('sugg-category-select');
+      const descEl = document.getElementById('sugg-desc-input');
+
+      const title = (titleEl.value || '').trim();
+      const category = catEl.value || 'Netværk';
+      const description = (descEl.value || '').trim();
+
+      if (!title || !description) return;
+
+      const actor = getCurrentActorInfo();
+      const nowTime = new Date().toLocaleTimeString('da-DK', { hour: '2-digit', minute: '2-digit' });
+
+      allSuggestions.unshift({
+        id: 'sugg-' + Date.now(),
+        title,
+        category,
+        description,
+        authorName: actor.name,
+        authorAvatar: actor.avatar,
+        createdAt: `I dag kl. ${nowTime}`,
+        votes: {
+          [actor.id]: 'agree'
+        },
+        comments: []
+      });
+
+      saveSuggestions();
+      titleEl.value = '';
+      descEl.value = '';
+      renderSuggestions();
+      showToast('Dit forslag er oprettet!');
+    }
+
+    function setSuggestionFilter(filter) {
+      currentSuggestionFilter = filter;
+      document.querySelectorAll('[data-sfilter]').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.sfilter === filter);
+      });
+      renderSuggestions();
+    }
+
+    function setSuggestionSort(sort) {
+      currentSuggestionSort = sort;
+      document.querySelectorAll('[data-ssort]').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.ssort === sort);
+      });
+      renderSuggestions();
+    }
+
+    function voteSuggestion(suggestionId, voteType) {
+      if (!discordUser) {
+        showToast('Log ind med Discord for at stemme på forslag');
+        return;
+      }
+
+      const sugg = allSuggestions.find(s => s.id === suggestionId);
+      if (!sugg) return;
+
+      if (!sugg.votes || typeof sugg.votes !== 'object') {
+        sugg.votes = {};
+      }
+
+      const userId = String(discordUser.id);
+      if (sugg.votes[userId] === voteType) {
+        delete sugg.votes[userId];
+      } else {
+        sugg.votes[userId] = voteType;
+      }
+
+      saveSuggestions();
+      renderSuggestions();
+    }
+
+    function addSuggestionComment(event, suggestionId) {
+      event.preventDefault();
+      if (!discordUser) {
+        showToast('Log ind med Discord for at kommentere');
+        return;
+      }
+
+      const input = document.getElementById(`comment-input-${suggestionId}`);
+      if (!input) return;
+      const text = input.value.trim();
+      if (!text) return;
+
+      const sugg = allSuggestions.find(s => s.id === suggestionId);
+      if (!sugg) return;
+
+      if (!Array.isArray(sugg.comments)) {
+        sugg.comments = [];
+      }
+
+      const actor = getCurrentActorInfo();
+      const nowTime = new Date().toLocaleTimeString('da-DK', { hour: '2-digit', minute: '2-digit' });
+
+      sugg.comments.push({
+        id: 'c-' + Date.now(),
+        authorName: actor.name,
+        authorAvatar: actor.avatar,
+        text,
+        createdAt: `Kl. ${nowTime}`
+      });
+
+      saveSuggestions();
+      renderSuggestions();
+      showToast('Kommentar tilføjet!');
+    }
+
+    function getVoteCounts(votesObj) {
+      const votes = votesObj && typeof votesObj === 'object' ? Object.values(votesObj) : [];
+      return {
+        agree: votes.filter(v => v === 'agree').length,
+        neutral: votes.filter(v => v === 'neutral').length,
+        disagree: votes.filter(v => v === 'disagree').length
+      };
+    }
+
+    function renderSuggestions() {
+      const container = document.getElementById('suggestions-container');
+      if (!container) return;
+
+      const searchInput = document.getElementById('suggestion-search-input');
+      const query = (searchInput ? searchInput.value : '').trim().toLowerCase();
+      const isLoggedIn = Boolean(discordUser);
+      const currentUserId = discordUser ? String(discordUser.id) : null;
+
+      let filtered = allSuggestions.filter(s => {
+        if (currentSuggestionFilter !== 'all' && s.category !== currentSuggestionFilter) {
+          return false;
+        }
+        if (query) {
+          const inTitle = (s.title || '').toLowerCase().includes(query);
+          const inDesc = (s.description || '').toLowerCase().includes(query);
+          const inAuthor = (s.authorName || '').toLowerCase().includes(query);
+          const inComments = Array.isArray(s.comments) && s.comments.some(
+            c => (c.text || '').toLowerCase().includes(query) || (c.authorName || '').toLowerCase().includes(query)
+          );
+          return inTitle || inDesc || inAuthor || inComments;
+        }
+        return true;
+      });
+
+      filtered.sort((a, b) => {
+        if (currentSuggestionSort === 'agreed') {
+          return getVoteCounts(b.votes).agree - getVoteCounts(a.votes).agree;
+        }
+        if (currentSuggestionSort === 'comments') {
+          return (b.comments ? b.comments.length : 0) - (a.comments ? a.comments.length : 0);
+        }
+        return 0;
+      });
+
+      if (filtered.length === 0) {
+        container.innerHTML = `
+          <div class="state-box">
+            <div class="state-icon">💡</div>
+            <div class="state-title">Ingen forslag fundet</div>
+            <div class="state-text">Prøv et andet filter eller opret det første forslag ovenfor.</div>
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = `
+        <div class="suggestions-list">
+          ${filtered.map(s => {
+            const counts = getVoteCounts(s.votes);
+            const myVote = currentUserId && s.votes ? s.votes[currentUserId] : null;
+            const comments = Array.isArray(s.comments) ? s.comments : [];
+
+            return `
+              <article class="suggestion-card">
+                <div class="suggestion-top">
+                  <div class="suggestion-author">
+                    <img src="${escapeHtml(s.authorAvatar || 'https://cdn.discordapp.com/embed/avatars/0.png')}" alt="${escapeHtml(s.authorName)}" />
+                    <div>
+                      <div class="suggestion-author-name">${escapeHtml(s.authorName || 'Ukendt')}</div>
+                      <div class="suggestion-meta">${escapeHtml(s.createdAt || '')}</div>
+                    </div>
+                  </div>
+                  <span class="tag-pill cat">${escapeHtml(s.category || 'Netværk')}</span>
+                </div>
+
+                <h3 class="suggestion-title">${escapeHtml(s.title)}</h3>
+                <p class="suggestion-desc">${escapeHtml(s.description)}</p>
+
+                <div class="vote-row">
+                  <button
+                    type="button"
+                    class="vote-btn agree ${myVote === 'agree' ? 'active' : ''} ${!isLoggedIn ? 'locked' : ''}"
+                    onclick="voteSuggestion('${escapeHtml(s.id)}', 'agree')"
+                    title="${isLoggedIn ? 'Stem enig' : 'Log ind med Discord for at stemme'}"
+                  >
+                    <span>✓ Enig</span>
+                    <span class="vote-count">${counts.agree}</span>
+                  </button>
+
+                  <button
+                    type="button"
+                    class="vote-btn neutral ${myVote === 'neutral' ? 'active' : ''} ${!isLoggedIn ? 'locked' : ''}"
+                    onclick="voteSuggestion('${escapeHtml(s.id)}', 'neutral')"
+                    title="${isLoggedIn ? 'Stem neutral' : 'Log ind med Discord for at stemme'}"
+                  >
+                    <span>• Neutral</span>
+                    <span class="vote-count">${counts.neutral}</span>
+                  </button>
+
+                  <button
+                    type="button"
+                    class="vote-btn disagree ${myVote === 'disagree' ? 'active' : ''} ${!isLoggedIn ? 'locked' : ''}"
+                    onclick="voteSuggestion('${escapeHtml(s.id)}', 'disagree')"
+                    title="${isLoggedIn ? 'Stem uenig' : 'Log ind med Discord for at stemme'}"
+                  >
+                    <span>✕ Uenig</span>
+                    <span class="vote-count">${counts.disagree}</span>
+                  </button>
+
+                  ${!isLoggedIn ? `<span class="locked-note">🔒 Log ind med Discord for at stemme</span>` : ''}
+                </div>
+
+                <div class="comments-section-title">Kommentarer (${comments.length})</div>
+
+                <div class="comments-list">
+                  ${comments.length === 0
+                    ? `<div style="font-size: 0.82rem; color: var(--text-dim);">Ingen kommentarer endnu.</div>`
+                    : comments.map(c => `
+                      <div class="comment-item">
+                        <div class="comment-top">
+                          <div class="comment-author-wrap">
+                            <img src="${escapeHtml(c.authorAvatar || 'https://cdn.discordapp.com/embed/avatars/0.png')}" alt="${escapeHtml(c.authorName)}" />
+                            <span class="comment-author">${escapeHtml(c.authorName || 'Bruger')}</span>
+                          </div>
+                          <span class="comment-time">${escapeHtml(c.createdAt || '')}</span>
+                        </div>
+                        <div class="comment-text">${escapeHtml(c.text)}</div>
+                      </div>
+                    `).join('')
+                  }
+                </div>
+
+                <form class="comment-form-row" onsubmit="addSuggestionComment(event, '${escapeHtml(s.id)}')">
+                  <input
+                    type="text"
+                    id="comment-input-${escapeHtml(s.id)}"
+                    class="comment-input"
+                    placeholder="${isLoggedIn ? 'Skriv en kommentar til dette forslag...' : '🔒 Log ind med Discord for at skrive en kommentar...'}"
+                    maxlength="500"
+                    ${!isLoggedIn ? 'disabled' : 'required'}
+                  />
+                  <button type="submit" class="comment-send-btn" ${!isLoggedIn ? 'disabled' : ''}>
+                    Kommentér
+                  </button>
+                </form>
+              </article>
+            `;
+          }).join('')}
+        </div>
+      `;
+    }
 
     async function fetchNetworkInfo() {
       try {
@@ -2002,8 +2862,12 @@
     function refreshAll() {
       fetchNetworkInfo();
       fetchServers();
+      renderSuggestionsSection();
       if (discordUser && discordUser.id) {
-        fetchLinkedMinecraftAccounts(discordUser.id).then(renderAuthArea);
+        fetchLinkedMinecraftAccounts(discordUser.id).then(() => {
+          renderAuthArea();
+          renderSuggestionsSection();
+        });
       }
     }
 
@@ -2017,6 +2881,7 @@
 
       document.getElementById('nav-badge-servers').textContent = onlineServers.length;
       document.getElementById('nav-badge-players').textContent = totalPlayers;
+      updateSuggestionBadge();
 
       document.getElementById('count-all').textContent = allServers.length;
       document.getElementById('count-online').textContent = onlineServers.length;
@@ -2362,11 +3227,15 @@
       }
     });
 
-    if (window.location.hash.toLowerCase() === '#spillere') {
+    const initialHash = window.location.hash.toLowerCase();
+    if (initialHash === '#spillere') {
       switchSection('spillere');
+    } else if (initialHash === '#forslag') {
+      switchSection('forslag');
     }
 
     renderAuthArea();
+    renderSuggestionsSection();
     initDiscordAuth();
     refreshAll();
     setInterval(fetchServers, 60000);
