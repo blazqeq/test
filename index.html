@@ -439,5 +439,131 @@
   tik();
 })();
 </script>
+<!-- ===== Login med Twitch ===== -->
+<style>
+  .login { display: flex; align-items: center; gap: 12px; margin-left: auto; min-width: 0; }
+  .login button { cursor: pointer; background: none; }
+  .login button.ind { background: var(--neon); color: var(--bg); }
+  .login img { width: 38px; height: 38px; border-radius: 50%; border: 2px solid var(--neon); }
+  .login b { font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 180px; }
+  .login-fejl { margin-top: 12px; text-align: center; color: #ff8d9b; }
+  @media (max-width: 700px) { .login b { max-width: 90px; } }
+</style>
+<script>
+(() => {
+  const CLIENT_ID = "57dijgorv9rygiyxumu9669vacmocl";
+  const REDIRECT = "https://blazqeq.github.io/test/";   // skal være præcis den samme som i Twitch-konsollen
+  const SCOPES = "";                                    // tom = kun navn og billede
+
+  const lager = {
+    hent(l, k) { try { return l().getItem(k); } catch { return null; } },
+    gem(l, k, v) { try { v === null ? l().removeItem(k) : l().setItem(k, v); } catch {} }
+  };
+  const lokal = () => localStorage, fane = () => sessionStorage;
+
+  const boks = document.createElement("div");
+  boks.className = "login";
+  document.getElementById("link").replaceWith(boks);   // erstatter "Åbn på Twitch"
+  const fejl = document.createElement("p");
+  fejl.className = "login-fejl";
+  fejl.setAttribute("role", "alert");
+  fejl.hidden = true;
+  document.querySelector("header").after(fejl);
+
+  function visFejl(t) { fejl.textContent = t; fejl.hidden = !t; }
+
+  function knap(tekst, klasse, klik) {
+    const b = document.createElement("button");
+    b.type = "button"; b.className = "btn " + klasse; b.textContent = tekst;
+    b.addEventListener("click", klik);
+    return b;
+  }
+
+  function visLoggetUd() { boks.replaceChildren(knap("Log ind med Twitch", "ind", logInd)); }
+
+  function visBruger(u) {
+    const navn = document.createElement("b");
+    navn.textContent = u.display_name;
+    const dele = [navn, knap("Log ud", "", logUd)];
+    if ((u.profile_image_url || "").startsWith("https://")) {
+      const img = document.createElement("img");
+      img.src = u.profile_image_url; img.alt = "";
+      dele.unshift(img);
+    }
+    boks.replaceChildren(...dele);
+  }
+
+  function logInd() {
+    if (!location.href.startsWith(REDIRECT)) {
+      visFejl("Login virker kun på " + REDIRECT);
+      return;
+    }
+    const state = crypto.randomUUID();   // beskytter mod falske logins
+    lager.gem(fane, "twitch_state", state);
+    location.href = "https://id.twitch.tv/oauth2/authorize?" + new URLSearchParams({
+      response_type: "token", client_id: CLIENT_ID, redirect_uri: REDIRECT, scope: SCOPES, state
+    });
+  }
+
+  function glem() { lager.gem(lokal, "twitch_token", null); visLoggetUd(); }
+
+  function logUd() {
+    const token = lager.hent(lokal, "twitch_token");
+    if (token) fetch("https://id.twitch.tv/oauth2/revoke", {
+      method: "POST", mode: "no-cors", keepalive: true,
+      body: new URLSearchParams({ client_id: CLIENT_ID, token })
+    }).catch(() => {});
+    visFejl("");
+    glem();
+  }
+
+  // Når Twitch sender brugeren tilbage, ligger svaret i adressen
+  function laesSvar() {
+    const svar = new URLSearchParams(location.hash.slice(1));
+    const afvist = new URLSearchParams(location.search);
+    const token = svar.get("access_token");
+    if (!token && !afvist.has("error")) return;
+    const forventet = lager.hent(fane, "twitch_state");
+    lager.gem(fane, "twitch_state", null);
+    history.replaceState(null, "", location.pathname);   // fjern token fra adresselinjen
+    if (!token) visFejl("Login blev afbrudt.");
+    else if (!forventet || svar.get("state") !== forventet) visFejl("Login kunne ikke bekræftes. Prøv igen.");
+    else lager.gem(lokal, "twitch_token", token);
+  }
+
+  async function tjek() {
+    const token = lager.hent(lokal, "twitch_token");
+    if (!token) { visLoggetUd(); return; }
+    try {
+      const r = await fetch("https://api.twitch.tv/helix/users", {
+        headers: { Authorization: "Bearer " + token, "Client-Id": CLIENT_ID }
+      });
+      if (r.status === 401) { glem(); visFejl("Dit login er udløbet. Log ind igen."); return; }
+      if (!r.ok) throw new Error(r.status);
+      visBruger((await r.json()).data[0]);
+    } catch {
+      if (!boks.querySelector("b")) {
+        visLoggetUd();
+        visFejl("Kunne ikke hente din Twitch-profil. Genindlæs siden.");
+      }
+    }
+  }
+
+  // Twitch kræver, at login tjekkes ved start og hver time
+  async function valider() {
+    const token = lager.hent(lokal, "twitch_token");
+    if (!token) return;
+    try {
+      const r = await fetch("https://id.twitch.tv/oauth2/validate", { headers: { Authorization: "OAuth " + token } });
+      if (r.status === 401) { glem(); visFejl("Dit login er udløbet. Log ind igen."); }
+    } catch {}
+  }
+
+  laesSvar();
+  tjek();
+  valider();
+  setInterval(valider, 3600000);
+})();
+</script>
 </body>
 </html>
