@@ -296,5 +296,148 @@
   setInterval(opdater, OPDATER_SEKUNDER * 1000);
   setInterval(visUptime, 1000);
 </script>
+<!-- ===== Nytår ===== -->
+<style>
+  .nyt-linje { margin-top: 22px; font: 400 15px var(--mono); color: var(--svag); font-variant-numeric: tabular-nums; }
+  .nyt-linje.snart { font-size: 26px; font-weight: 600; color: var(--neon); }
+  .nyt {
+    position: fixed; inset: 0; z-index: 20; display: grid; place-content: center; text-align: center;
+    background: rgba(4, 6, 9, .9); pointer-events: none; opacity: 0; transition: opacity .8s;
+  }
+  .nyt.vis { opacity: 1; }
+  .nyt canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .nyt p {
+    position: relative; font-weight: 900; line-height: .95; letter-spacing: -.035em; color: #fff;
+    text-shadow: 0 0 12px var(--neon), 0 0 44px var(--neon), 0 0 110px var(--neon);
+  }
+  .nyt .cifre { font-size: min(60vw, 72vh); animation: nyt-slag 1s ease-out both; }
+  .nyt .hilsen { font-size: clamp(56px, 14vw, 210px); animation: nyt-slag .7s ease-out both; }
+  @keyframes nyt-slag { from { transform: scale(1.7); opacity: 0; } 30% { transform: scale(1); opacity: 1; } }
+</style>
+<div class="nyt" id="nyt" aria-live="assertive"><canvas></canvas><p></p></div>
+<script>
+(() => {
+  const TIME = 3600000;
+  const test = new URLSearchParams(location.search).has("nytaar");   // prøv den: lokelundd.html?nytaar
+  const dk = new Date(Date.now() + TIME);                            // dansk vintertid
+  const iJanuar = dk.getUTCMonth() === 0;
+  const aar = dk.getUTCFullYear() + (iJanuar ? 0 : 1);
+  const midnat = test ? Date.now() + 15000 : Date.UTC(aar, 0, 1) - TIME;
+  if (!test && dk.getUTCMonth() !== 11 && !(iJanuar && dk.getUTCDate() === 1)) return;   // kun december og 1. januar
+
+  const lag = document.getElementById("nyt");
+  const tekst = lag.querySelector("p");
+  const linje = document.createElement("p");
+  linje.className = "nyt-linje";
+  document.getElementById("sub").after(linje);
+
+  let sidst = null, fyret = false;
+
+  function vis(t, klasse) {
+    tekst.textContent = t;
+    tekst.className = "";
+    void tekst.offsetWidth;   // genstarter animationen
+    tekst.className = klasse;
+    lag.classList.add("vis");
+  }
+
+  function tik() {
+    const rest = Math.ceil((midnat - Date.now()) / 1000);
+    if (rest === sidst && rest > 0) return;
+    sidst = rest;
+
+    if (rest > 0) {
+      const to = n => String(n).padStart(2, "0");
+      const d = Math.floor(rest / 86400);
+      linje.textContent = aar + " om " + (rest <= 60 ? rest :
+        (d ? d + "d " : "") + to(Math.floor(rest / 3600) % 24) + ":" + to(Math.floor(rest / 60) % 60) + ":" + to(rest % 60));
+      linje.classList.toggle("snart", rest <= 60);
+      if (rest <= 10) vis(rest, "cifre");
+      return;
+    }
+
+    linje.textContent = "Godt nytår " + aar;
+    linje.classList.remove("snart");
+    if (document.hidden) return;   // venter, til fanen er fremme
+    clearInterval(ur);
+    if (fyret || rest < -600) return;
+    fyret = true;
+    vis("Godt nytår", "hilsen");
+    fyrvaerkeri(30);
+  }
+
+  function fyrvaerkeri(sekunder) {
+    const c = lag.querySelector("canvas"), g = c.getContext("2d");
+    const farver = ["#2fb4ff", "#ffffff", "#ffd15c", "#ff5468", "#7dffb0", "#c08bff"];
+    const ro = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const raketter = [], gnister = [];
+    let B, H, naeste = 0, foer = performance.now();
+    const start = foer;
+    const maal = () => {
+      const s = Math.min(devicePixelRatio || 1, 2);
+      B = innerWidth; H = innerHeight;
+      c.width = B * s; c.height = H * s;
+      g.setTransform(s, 0, 0, s, 0, 0);
+    };
+    maal();
+    addEventListener("resize", maal);
+
+    function brag(r) {
+      const antal = 90, kraft = 150 + Math.random() * 170;
+      for (let i = 0; i < antal; i++) {
+        const v = Math.random() * Math.PI * 2, f = kraft * Math.sqrt(Math.random());
+        gnister.push({ x: r.x, y: r.y, vx: Math.cos(v) * f, vy: Math.sin(v) * f,
+          liv: 1, tab: .45 + Math.random() * .4, farve: Math.random() < .15 ? "#fff" : r.farve });
+      }
+    }
+
+    function tegn(nu) {
+      const dt = Math.min((nu - foer) / 1000, .05), t = (nu - start) / 1000;
+      foer = nu;
+      // Ton det gamle ud, så gnisterne får haler
+      g.globalCompositeOperation = "destination-out";
+      g.globalAlpha = 1;
+      g.fillStyle = "rgba(0,0,0," + (1 - Math.pow(.0005, dt)) + ")";
+      g.fillRect(0, 0, B, H);
+      g.globalCompositeOperation = "lighter";
+
+      if (t < sekunder - 4 && t > naeste) {
+        const salve = t < 1 || t > sekunder - 7 ? 3 : 1;
+        for (let i = 0; i < salve; i++) {
+          const top = H * (.12 + Math.random() * .35);
+          raketter.push({ x: B * (.1 + Math.random() * .8), y: H, top,
+            vy: -(H - top) / (.7 + Math.random() * .4), farve: farver[Math.floor(Math.random() * farver.length)] });
+        }
+        naeste = t + .25 + Math.random() * .55;
+      }
+      for (let i = raketter.length - 1; i >= 0; i--) {
+        const r = raketter[i];
+        r.y += r.vy * dt;
+        g.fillStyle = r.farve;
+        g.fillRect(r.x - 1.5, r.y, 3, 10);
+        if (r.y <= r.top) { brag(r); raketter.splice(i, 1); }
+      }
+      for (let i = gnister.length - 1; i >= 0; i--) {
+        const p = gnister[i];
+        p.liv -= p.tab * dt;
+        if (p.liv <= 0) { gnister.splice(i, 1); continue; }
+        const brems = Math.pow(.3, dt);
+        p.vx *= brems; p.vy = p.vy * brems + 90 * dt;
+        p.x += p.vx * dt; p.y += p.vy * dt;
+        g.globalAlpha = p.liv;
+        g.fillStyle = p.farve;
+        g.beginPath(); g.arc(p.x, p.y, 2.2, 0, 7); g.fill();
+      }
+      if (t < sekunder) requestAnimationFrame(tegn);
+      else { lag.classList.remove("vis"); removeEventListener("resize", maal); }
+    }
+    if (ro) setTimeout(() => lag.classList.remove("vis"), 8000);
+    else requestAnimationFrame(tegn);
+  }
+
+  const ur = setInterval(tik, 100);
+  tik();
+})();
+</script>
 </body>
 </html>
