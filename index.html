@@ -131,7 +131,7 @@
 <div class="wrap">
   <header>
     <div class="who"><img id="avatar" alt="" hidden><span id="logo"></span></div>
-    <nav id="menu"><a href="#hjem">Hjem</a><a href="#ideer">Idéer</a><a href="#clips">Clips</a></nav>
+    <nav id="menu"><a href="#hjem">Hjem</a><a href="#clips">Clips</a></nav>
     <a class="btn" id="link" target="_blank" rel="noopener">Åbn på Twitch</a>
   </header>
 
@@ -182,24 +182,9 @@
     <footer id="updated"></footer>
    </div>
 
-   <div class="side" id="side-ideer" hidden>
-    <h2 class="stor">Stream <em>idéer</em></h2>
-    <p class="under">Hvad skal næste stream handle om?</p>
-    <form class="kort" id="ideform">
-      <label class="skjult" for="idetekst">Din idé</label>
-      <input id="idetekst" maxlength="200" autocomplete="off" placeholder="Skriv din stream-idé">
-      <span class="antal" id="antal">0/200</span>
-      <fieldset id="kategorier"><legend class="skjult">Kategori</legend></fieldset>
-      <button class="send" id="send" type="submit"></button>
-      <p class="besked" id="idebesked" role="status"></p>
-    </form>
-    <h3>Top idéer</h3>
-    <ol id="ideliste"></ol>
-   </div>
-
    <div class="side" id="side-clips" hidden>
-    <h2 class="stor">Top <em>clips</em></h2>
-    <p class="under" id="clipunder">De bedste øjeblikke fra de seneste 30 dage</p>
+    <h2 class="stor">Alle <em>clips</em></h2>
+    <p class="under" id="clipunder">Henter clips</p>
     <div class="clips" id="clipliste"></div>
    </div>
   </main>
@@ -631,13 +616,12 @@
   setInterval(valider, 3600000);
 })();
 </script>
-<!-- ===== Faner, idéer og clips ===== -->
+<!-- ===== Faner og clips ===== -->
 <style>
   nav { display: flex; gap: 4px; margin: 0 auto; }
   nav a { font: 400 15px var(--mono); color: var(--svag); padding: 8px 15px; border: 1px solid transparent; border-radius: 10px; }
   nav a:hover { color: var(--tekst); }
   nav a[aria-current] { color: var(--neon); border-color: var(--neon); background: color-mix(in srgb, var(--neon) 12%, transparent); }
-  .skjult { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 
   .stor {
     text-align: center;  font-size: clamp(42px, 8vw, 92px); font-weight: 700; line-height: 1;
@@ -646,56 +630,12 @@
   .stor em { font-style: normal; display: inline-block; filter: blur(2.5px); }
   .under { text-align: center; color: var(--svag); font: 400 16px/1.5 var(--mono); margin: 14px 0 40px; }
 
-  #side-ideer > :not(.stor, .under) { max-width: 820px; margin-left: auto; margin-right: auto; }
-  .kort { background: var(--kort); border: 1px solid var(--kant); border-radius: 16px; padding: 24px; }
-  .kort input {
-    width: 100%; padding: 14px 16px; border-radius: 10px; border: 1px solid var(--kant);
-    background: var(--bg); color: var(--tekst); font: 400 17px var(--mono);
-  }
-  .kort input::placeholder { color: var(--svag); opacity: 1; }
-  .kort input:focus { outline: 2px solid var(--neon); }
-  .antal { display: block; color: var(--svag); font: 400 14px var(--mono); margin: 8px 0 14px; }
-  fieldset { border: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; min-width: 0; }
-  fieldset label { position: relative; cursor: pointer; }
-  fieldset input { position: absolute; inset: 0; opacity: 0; width: 100%; height: 100%; padding: 0; cursor: pointer; }
-  fieldset span { display: block; padding: 8px 14px; border: 1px solid var(--kant); border-radius: 9px; font: 400 15px var(--mono); color: var(--svag); }
-  fieldset input:checked + span { color: var(--neon); border-color: var(--neon); }
-  fieldset input:focus-visible + span { outline: 2px solid var(--neon); outline-offset: 3px; }
-  .send {
-    width: 100%; margin-top: 18px; padding: 14px; border: 0; border-radius: 10px; cursor: pointer;
-    background: var(--neon); color: var(--bg); font: 600 17px "Inter Tight", sans-serif;
-  }
-  .send.twitch { background: #8a3ffc; color: #fff; }
-  .send:hover { filter: brightness(1.12); }
-  .send:disabled { opacity: .5; cursor: default; }
-  .send:focus-visible, .stem:focus-visible, .slet:focus-visible, .clip:focus-visible { outline: 2px solid var(--tekst); outline-offset: 3px; }
-  .besked { color: var(--svag); font-size: 15px; }
-  .besked:not(:empty) { margin-top: 14px; }
-
-  h3 { font-size: 23px; font-weight: 700; margin: 42px 0 16px; }
-  #ideliste { list-style: none; padding: 0; display: grid; gap: 12px; }
-  #ideliste li { display: flex; align-items: center; gap: 16px; padding: 15px 16px; background: var(--kort); border: 1px solid var(--kant); border-radius: 14px; }
-  #ideliste li.tom { color: var(--svag); justify-content: center; padding: 28px; text-align: center; }
-  .stem {
-    flex: none; width: 58px; padding: 7px 0; border: 1px solid var(--kant); border-radius: 9px; cursor: pointer;
-    background: var(--bg); color: var(--svag); font: 600 17px/1.3 var(--mono);
-  }
-  .stem::before { content: ""; display: block; width: 9px; height: 9px; margin: 5px auto 0; border: solid currentColor; border-width: 2px 0 0 2px; transform: rotate(45deg); }
-  .stem:hover, .stem[aria-pressed="true"] { color: var(--neon); border-color: var(--neon); }
-  .ide { flex: 1; min-width: 0; }
-  .ide p { font-weight: 600; overflow-wrap: anywhere; line-height: 1.35; }
-  .ide small { display: flex; flex-wrap: wrap; align-items: center; gap: 3px 9px; margin-top: 5px; color: var(--svag); font: 400 14px var(--mono); }
-  .ide img { width: 18px; height: 18px; border-radius: 50%; }
-  .slet { background: none; border: 0; padding: 0; color: #ff8d9b; font: inherit; cursor: pointer; text-decoration: underline; }
-  .plads { font: 600 14px var(--mono); padding: 4px 9px; border-radius: 6px; background: #20272f; color: #d5dde4; }
-  li:nth-child(1) .plads { background: #453505; color: #ffd15c; }
-  li:nth-child(3) .plads { background: #43230d; color: #ffa566; }
-
   .clips { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr)); gap: 20px; }
   .clip {
-    display: block; text-align: left; padding: 0; cursor: pointer; overflow: hidden; color: inherit; font: inherit;
+    display: flex; flex-direction: column; justify-content: flex-start; text-align: left; padding: 0; cursor: pointer; overflow: hidden; color: inherit; font: inherit;
     background: var(--kort); border: 1px solid var(--kant); border-radius: 14px; transition: border-color .2s, transform .2s;
   }
+  .clip:focus-visible { outline: 2px solid var(--tekst); outline-offset: 3px; }
   .clip:hover { border-color: var(--neon); transform: translateY(-4px); }
   .billede { display: block; position: relative; aspect-ratio: 16 / 9; background: #000; }
   .billede img { width: 100%; height: 100%; object-fit: cover; display: block; }
@@ -703,7 +643,6 @@
   .clip b { display: block; padding: 14px 16px 4px; font-weight: 600; line-height: 1.35; overflow-wrap: anywhere; }
   .clip small { display: block; padding: 0 16px 18px; color: var(--svag); font: 400 14px/1.5 var(--mono); }
   .clips .tom { grid-column: 1 / -1; text-align: center; color: var(--svag); }
-  .clips .tom .send { max-width: 340px; display: block; margin: 18px auto 0; }
 
   dialog { margin: auto; width: min(1000px, 94vw); padding: 0; border: 1px solid var(--neon); border-radius: 14px; background: #000; color: var(--tekst); overflow: hidden; }
   dialog::backdrop { background: rgba(0, 0, 0, .85); }
@@ -716,20 +655,33 @@
     nav a { flex: 1; text-align: center; padding: 8px 4px; }
     .login { margin-left: auto; }
     .login b { display: none; }
-    .kort { padding: 16px; }
-    #ideliste li { gap: 12px; padding: 12px; }
   }
 </style>
 <dialog id="clipvindue" aria-label="Clip"><div></div><button type="button">Luk</button></dialog>
 <script>
 (() => {
-  // Adressen på din Cloudflare Worker, fx "https://lokelundd.ditnavn.workers.dev"
-  // Tom = testtilstand: idéer gemmes kun i din egen browser
-  const API = "";
-
   const CLIENT_ID = "57dijgorv9rygiyxumu9669vacmocl";
   const KANAL = "lokelundd";
-  const KATEGORIER = { spil: "🎮 Spil", challenge: "🏆 Challenge", content: "📺 Content", collab: "🤝 Collab", andet: "💡 Andet" };
+  // Opdateres automatisk af clips.yml i dit repo
+  const CLIPS_JSON = "https://raw.githubusercontent.com/blazqeq/test/HEAD/clips.json";
+
+  // Alle clips pr. 31.12.2026 kl. 20.05. Bruges, indtil clips.json findes.
+  const GEMTE = [
+    ["RespectfulCrispyIguanaKappaWealth-QwYvuwvHq5dYP5Uj", "første clip", "ls7play", 111, 30, "cfa33e3b-48bc-483b-a457-cfb921561367"],
+    ["AnnoyingAbstemiousGiraffeShadyLulu-Jj3fN3K7cA0LyXXM", "test", "littleumbrae", 22, 30, "d9703dc5-baa3-41f1-bb6a-a978272752dd"],
+    ["OptimisticLittleLyrebirdCorgiDerp-hBOxC6PscmIHCMmq", "Manu med Sushi", "manu_elias", 11, 7, "067367c0-7b17-4c4a-bd79-1dcdbc15c97a"],
+    ["TangibleShortToothBCouch-7Po9njZjAdamTP8m", "Interesting moment · StreamPulse Alert", "officialstreampulse", 10, 60, "4fa4ab60-8894-4068-bb04-8c0101d129c5"],
+    ["WiseTangibleClamUWot-rF2EDZjnidXUuHw4", "shotut", "hermanham71230", 5, 30, "1943dc94-b7ed-4778-9638-b1518a12128e"],
+    ["HedonisticHungryBibimbapNinjaGrumpy-h2Kr8YKjEABGGx1d", "dansemissen", "missvestegn", 4, 11, "a9ffbfb0-b7c9-4208-bda5-4c51b7095398"],
+    ["MoralPricklyGiraffeNerfBlueBlaster-VXo7FLA_o__phAH0", "\"Jeg kommer lige gående ind, det er lidt federe\"", "sly1234568910", 1, 16, "38208d95-4e0b-4c9a-b200-99327cc952b2"],
+    ["BoxyCooperativeWombatFunRun-pewIfuPxXBjp59u8", "tv2 spam", "bertram061025", 1, 30, "9ad3e989-5d97-4ee2-bc89-84478f97420a"],
+    ["BoxyCalmAirGuitarResidentSleeper-d2mS314QrMBjJci6", "dybt", "aubasito123", 1, 30, "08986d24-2989-4afd-a691-b1f5ea32a2af"],
+    ["EagerArtsyGalagoStinkyCheese-jQ1EObMuJe_yUmGv", "HÅBER IKKE VI SES | !info !psykiatrifonden !somenta", "littleumbrae", 1, 30, "76a5ecd5-7d6a-438b-9631-911324c1eee8"]
+  ].map(([id, title, creator_name, view_count, duration, billede]) => ({
+    id, title, creator_name, view_count, duration, url: "https://www.twitch.tv/" + KANAL + "/clip/" + id,
+    thumbnail_url: "https://static-cdn.jtvnw.net/twitch-video-assets/twitch-vap-video-assets-prod-us-west-2/" + billede + "/landscape/thumb/thumb-0000000000-1920x1080.jpg"
+  }));
+
   const $ = id => document.getElementById(id);
   const lav = (tag, klasse, tekst) => {
     const e = document.createElement(tag);
@@ -740,142 +692,40 @@
 
   // ---- Faner ----
   function visFane() {
-    const navn = ["ideer", "clips"].find(n => location.hash === "#" + n) || "hjem";
+    const navn = location.hash === "#clips" ? "clips" : "hjem";
     for (const s of document.querySelectorAll(".side")) s.hidden = s.id !== "side-" + navn;
     for (const a of document.querySelectorAll("#menu a"))
       a.hash === "#" + navn ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current");
-    if (navn === "ideer") hentIdeer();
     if (navn === "clips") hentClips();
   }
 
-  async function kald(sti, metode = "GET", data) {
-    const headers = {}, token = window.twitch.token();
-    if (token) headers.Authorization = "Bearer " + token;
-    if (data) headers["Content-Type"] = "application/json";
-    let r, svar;
-    try {
-      r = await fetch(API.replace(/\/$/, "") + sti, { method: metode, headers, body: data && JSON.stringify(data) });
-      svar = await r.json();
-    } catch { throw new Error("Kunne ikke få forbindelse. Prøv igen."); }
-    if (!r.ok) throw new Error(svar.fejl || "Der skete en fejl. Prøv igen.");
-    return svar;
-  }
-
-  // ---- Testtilstand uden server ----
-  const test = {
-    laes() { try { return JSON.parse(localStorage.getItem("test_ideer")) || []; } catch { return []; } },
-    gem(l) {
-      l.sort((a, b) => b.stemmer - a.stemmer || b.tid - a.tid);
-      try { localStorage.setItem("test_ideer", JSON.stringify(l)); } catch {}
-      return l;
-    }
-  };
-  const ideer = API ? {
-    hent: () => kald("/ideer"),
-    ny: (tekst, kategori) => kald("/ideer", "POST", { tekst, kategori }),
-    stem: id => kald("/ideer/" + id + "/stem", "POST"),
-    slet: id => kald("/ideer/" + id, "DELETE")
-  } : {
-    hent: async () => test.laes(),
-    ny: async (tekst, kategori) => test.gem([...test.laes(), { id: Date.now(), tekst, kategori, tid: Date.now(),
-      navn: window.twitch.bruger.display_name, billede: window.twitch.bruger.profile_image_url, stemmer: 1, stemt: true, maaSlette: true }]),
-    stem: async id => test.gem(test.laes().map(i => i.id === id ? { ...i, stemt: !i.stemt, stemmer: i.stemmer + (i.stemt ? -1 : 1) } : i)),
-    slet: async id => test.gem(test.laes().filter(i => i.id !== id))
-  };
-
-  // ---- Idéer ----
-  const besked = t => { $("idebesked").textContent = t; };
-  const testnote = API ? "" : "Testtilstand: idéer gemmes kun i din egen browser.";
-
-  for (const [k, navn] of Object.entries(KATEGORIER)) {
-    const l = lav("label"), i = lav("input");
-    i.type = "radio"; i.name = "kategori"; i.value = k; i.checked = k === "spil";
-    l.append(i, lav("span", "", navn));
-    $("kategorier").append(l);
-  }
-
-  function visIdeer(liste) {
-    $("ideliste").replaceChildren(...liste.map((i, nr) => {
-      const li = lav("li"), stem = lav("button", "stem", i.stemmer), ide = lav("div", "ide"), info = lav("small");
-      stem.type = "button";
-      stem.setAttribute("aria-pressed", i.stemt);
-      stem.setAttribute("aria-label", "Stem på " + i.tekst + ", " + i.stemmer + " stemmer");
-      stem.onclick = () => window.twitch.bruger ? koer(() => ideer.stem(i.id)) : besked("Log ind med Twitch for at stemme.");
-      info.append(lav("span", "", (KATEGORIER[i.kategori] || "").split(" ")[0]));
-      if ((i.billede || "").startsWith("https://")) { const b = lav("img"); b.src = i.billede; b.alt = ""; info.append(b); }
-      info.append(lav("span", "", i.navn), lav("span", "", new Date(i.tid).toLocaleDateString("da-DK")));
-      if (i.maaSlette && window.twitch.bruger) {
-        const s = lav("button", "slet", "Slet");
-        s.type = "button";
-        s.onclick = () => s.textContent === "Slet" ? s.textContent = "Slet helt?" : koer(() => ideer.slet(i.id));
-        info.append(s);
-      }
-      ide.append(lav("p", "", i.tekst), info);
-      li.append(stem, ide);
-      if (nr < 3) li.append(lav("span", "plads", "#" + (nr + 1)));
-      return li;
-    }));
-    if (!liste.length) $("ideliste").append(lav("li", "tom", "Ingen idéer endnu. Skriv den første!"));
-  }
-
-  let travl = false;
-  async function koer(handling, ok) {
-    if (travl) return;
-    travl = true; $("send").disabled = true;
-    try { visIdeer(await handling()); besked(ok || testnote); return true; }
-    catch (e) { besked(e.message); }
-    finally { travl = false; $("send").disabled = false; }
-  }
-  async function hentIdeer() {
-    try { visIdeer(await ideer.hent()); if (!$("idebesked").textContent) besked(testnote); }
-    catch (e) { besked(e.message); }
-  }
-
-  function visForm() {
-    const inde = !!window.twitch.bruger;
-    $("idetekst").disabled = $("kategorier").disabled = !inde;
-    $("send").textContent = inde ? "Send idé" : "Log ind med Twitch";
-    $("send").classList.toggle("twitch", !inde);
-  }
-  $("idetekst").oninput = e => { $("antal").textContent = e.target.value.length + "/200"; };
-  $("ideform").onsubmit = async e => {
-    e.preventDefault();
-    if (!window.twitch.bruger) { window.twitch.logInd(); return; }
-    const tekst = $("idetekst").value.trim();
-    if (tekst.length < 3) { besked("Skriv mindst 3 tegn."); return; }
-    const kategori = $("ideform").elements.kategori.value;
-    if (await koer(() => ideer.ny(tekst, kategori), "Din idé er sendt!")) {
-      $("idetekst").value = ""; $("antal").textContent = "0/200";
-    }
-  };
-
   // ---- Clips ----
-  async function direkteClips() {
+  // Er man logget ind, hentes alle clips direkte fra Twitch, side for side
+  async function fraTwitch() {
     const token = window.twitch.token();
-    if (!token) return { clips: null };
+    if (!token) return null;
     const helix = async sti => {
       const r = await fetch("https://api.twitch.tv/helix/" + sti, { headers: { Authorization: "Bearer " + token, "Client-Id": CLIENT_ID } });
-      if (r.status === 401) return null;
-      if (!r.ok) throw new Error("Kunne ikke hente clips fra Twitch.");
-      return (await r.json()).data;
+      if (!r.ok) throw new Error(r.status);
+      return r.json();
     };
-    const kanal = await helix("users?login=" + KANAL);
-    if (!kanal) return { clips: null };
-    const base = "clips?first=12&broadcaster_id=" + kanal[0].id;
-    const clips = await helix(base + "&started_at=" + new Date(Date.now() - 30 * 86400000).toISOString() + "&ended_at=" + new Date().toISOString());
-    if (!clips || clips.length) return { periode: "30dage", clips };
-    return { periode: "alle", clips: await helix(base) };
+    const kanal = (await helix("users?login=" + KANAL)).data[0].id;
+    const alle = new Map();
+    let efter = "";
+    for (let side = 0; side < 50; side++) {
+      const svar = await helix("clips?first=100&broadcaster_id=" + kanal + (efter && "&after=" + encodeURIComponent(efter)));
+      for (const c of svar.data) alle.set(c.id, c);
+      efter = svar.pagination?.cursor;
+      if (!efter) break;
+    }
+    return [...alle.values()].sort((a, b) => b.view_count - a.view_count);
   }
 
-  function tomClips(tekst, login) {
-    const d = lav("div", "tom");
-    d.append(lav("p", "", tekst));
-    if (login) {
-      const b = lav("button", "send twitch", "Log ind med Twitch");
-      b.type = "button"; b.onclick = window.twitch.logInd;
-      d.append(b);
-    }
-    $("clipliste").replaceChildren(d);
+  async function fraFil() {
+    const r = await fetch(CLIPS_JSON);
+    if (!r.ok) return null;
+    const liste = await r.json();
+    return Array.isArray(liste) ? liste : null;
   }
 
   function aabnClip(c) {
@@ -890,27 +740,35 @@
   $("clipvindue").onclose = () => $("clipvindue").firstElementChild.replaceChildren();   // stopper lyden
   $("clipvindue").onclick = e => { if (e.target === $("clipvindue") || e.target.tagName === "BUTTON") $("clipvindue").close(); };
 
+  function visClips(clips) {
+    $("clipunder").textContent = clips.length === 1 ? "1 clip" : clips.length.toLocaleString("da-DK") + " clips, mest sete først";
+    $("clipliste").replaceChildren(...clips.map(c => {
+      const k = lav("button", "clip"), b = lav("span", "billede"), img = lav("img"), sek = Math.round(c.duration);
+      k.type = "button"; k.onclick = () => aabnClip(c);
+      img.loading = "lazy"; img.alt = ""; img.src = c.thumbnail_url;
+      img.onerror = () => img.remove();
+      b.append(img, lav("span", "", Math.floor(sek / 60) + ":" + String(sek % 60).padStart(2, "0")));
+      k.append(b, lav("b", "", c.title), lav("small", "", "Klippet af " + c.creator_name + ", " + c.view_count.toLocaleString("da-DK") + (c.view_count === 1 ? " visning" : " visninger")));
+      return k;
+    }));
+    if (!clips.length) $("clipliste").append(lav("p", "tom", "Der er ingen clips endnu."));
+  }
+
+  let vist = false, nr = 0;
   async function hentClips() {
-    if (!$("clipliste").children.length) tomClips("Henter clips");
-    try {
-      const { clips, periode } = API ? await kald("/clips") : await direkteClips();
-      if (!clips) { window.twitch.bruger ? tomClips("Kunne ikke hente clips. Prøv at logge ind igen.") : tomClips("Log ind for at se de bedste clips.", true); return; }
-      if (!clips.length) { tomClips("Der er ingen clips endnu."); return; }
-      $("clipunder").textContent = periode === "alle" ? "De bedste øjeblikke gennem tiden" : "De bedste øjeblikke fra de seneste 30 dage";
-      $("clipliste").replaceChildren(...clips.map(c => {
-        const k = lav("button", "clip"), b = lav("span", "billede"), img = lav("img"), sek = Math.round(c.duration);
-        k.type = "button"; k.onclick = () => aabnClip(c);
-        img.src = c.thumbnail_url; img.alt = ""; img.loading = "lazy";
-        b.append(img, lav("span", "", Math.floor(sek / 60) + ":" + String(sek % 60).padStart(2, "0")));
-        k.append(b, lav("b", "", c.title), lav("small", "", "Klippet af " + c.creator_name + ", " + c.view_count.toLocaleString("da-DK") + (c.view_count === 1 ? " visning" : " visninger")));
-        return k;
-      }));
-    } catch (e) { tomClips(e.message); }
+    const min = ++nr;
+    if (!vist) { visClips(GEMTE); vist = true; }   // vis noget med det samme
+    for (const kilde of [fraTwitch, fraFil]) {
+      try {
+        const clips = await kilde();
+        if (min !== nr) return;
+        if (clips) { visClips(clips); return; }
+      } catch {}
+    }
   }
 
   addEventListener("hashchange", visFane);
-  addEventListener("twitch", () => { visForm(); visFane(); });
-  visForm();
+  addEventListener("twitch", visFane);
   visFane();
 })();
 </script>
