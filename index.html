@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>lokelundd</title>
+<meta name="description" content="Se om lokelundd er live på Twitch, og hvor mange der ser med.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;900&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --neon: #2fb4ff;          /* neonfarven: skift den her */
+    --bg: #07090c;
+    --kort: #0c1015;
+    --kant: #1f2731;
+    --tekst: #f3f7fa;
+    --svag: #8d9aa7;
+    --mono: "JetBrains Mono", ui-monospace, monospace;
+  }
+
+  * { box-sizing: border-box; margin: 0; }
+  body {
+    background: var(--bg); color: var(--tekst);
+    font: 400 17px/1.5 Archivo, system-ui, sans-serif;
+    min-height: 100vh;
+  }
+  /* Scanlinjer hen over siden */
+  body::after {
+    content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 5;
+    background: repeating-linear-gradient(transparent 0 2px, rgba(0, 0, 0, .16) 2px 4px);
+  }
+  a { color: inherit; text-decoration: none; }
+  a:focus-visible { outline: 2px solid var(--neon); outline-offset: 4px; }
+  [hidden] { display: none !important; }
+  .wrap { max-width: 1160px; margin: 0 auto; padding: 18px clamp(16px, 4vw, 40px) 36px; }
+
+  header {
+    display: flex; align-items: center; justify-content: space-between; gap: 14px;
+    background: var(--kort); border: 1px solid var(--kant); border-radius: 16px; padding: 10px 12px 10px 16px;
+  }
+  .who { display: flex; align-items: center; gap: 12px; font-weight: 900; text-transform: uppercase; }
+  .who img { width: 38px; height: 38px; border-radius: 10px; }
+  .btn {
+    font: 600 14px var(--mono); color: var(--neon); white-space: nowrap;
+    border: 1px solid var(--neon); border-radius: 10px; padding: 10px 16px;
+    transition: background .2s, color .2s, box-shadow .2s;
+  }
+  .btn:hover { background: var(--neon); color: var(--bg); box-shadow: 0 0 28px var(--neon); }
+
+  .hero { text-align: center; padding: clamp(36px, 6vw, 64px) 0 clamp(40px, 6vw, 64px); }
+  .status {
+    display: inline-flex; align-items: center; gap: 11px;
+    font: 600 15px var(--mono); text-transform: uppercase; color: var(--svag);
+    border: 1px solid var(--kant); border-radius: 999px; padding: 9px 20px;
+  }
+  .status::before { content: ""; width: 10px; height: 10px; border-radius: 50%; background: currentColor; }
+  .live .status { color: #ff5468; border-color: #ff5468; box-shadow: 0 0 22px rgba(255, 84, 104, .35); }
+  .live .status::before { animation: blink 1.4s ease-in-out infinite; }
+  @keyframes blink { 50% { opacity: .25; } }
+
+  /* Navnet er slukket, når han er offline, og tænder, når han er live */
+  h1 {
+    font-size: clamp(46px, 13.2vw, 172px); font-weight: 900; line-height: 1;
+    letter-spacing: -.035em; text-transform: uppercase; margin: clamp(30px, 5vw, 56px) 0 26px;
+    color: #56626e;
+  }
+  .live h1 {
+    color: #fff;
+    text-shadow: 0 0 10px var(--neon), 0 0 32px var(--neon), 0 0 80px var(--neon);
+    animation: taend 1.1s linear;
+  }
+  @keyframes taend {
+    0%, 12%, 22%, 46% { color: #56626e; text-shadow: none; }
+    8%, 17%, 40%, 60%, 100% { color: #fff; text-shadow: 0 0 10px var(--neon), 0 0 32px var(--neon), 0 0 80px var(--neon); }
+  }
+  .title { font-size: clamp(19px, 2.2vw, 25px); max-width: 34em; margin: 0 auto; overflow-wrap: anywhere; }
+  .sub {
+    display: inline-block; margin-top: 16px; padding: 5px 13px; border-radius: 6px;
+    font: 400 15px var(--mono); color: var(--neon); border: 1px solid var(--neon);
+  }
+  .sub:empty { display: none; }
+
+  dl { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+  dl div {
+    background: var(--kort); border: 1px solid var(--kant); border-radius: 14px; padding: 20px;
+    text-align: center; transition: border-color .2s, box-shadow .2s;
+  }
+  dl div:hover { border-color: var(--neon); box-shadow: 0 0 24px -6px var(--neon); }
+  dt { color: var(--svag); font-size: 15px; }
+  dd { font-size: clamp(27px, 3.4vw, 42px); font-weight: 900; line-height: 1.25; font-variant-numeric: tabular-nums; }
+  .live dl div:first-child dd { color: var(--neon); }
+
+  .stage { position: relative; z-index: 6; display: grid; grid-template-columns: 1fr 330px; gap: 14px; margin-top: 14px; }
+  .stage.nochat { grid-template-columns: 1fr; }
+  .player, .chat {
+    position: relative; overflow: hidden; background: #000;
+    border: 1px solid var(--kant); border-radius: 14px;
+  }
+  .player { aspect-ratio: 16 / 9; }
+  .player iframe, .chat iframe, .preview img { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+  .preview img { object-fit: cover; }
+  .preview span {
+    position: absolute; left: 16px; bottom: 16px; padding: 10px 16px; border-radius: 10px;
+    background: var(--neon); color: var(--bg); font: 600 14px var(--mono);
+  }
+
+  footer { text-align: center; color: var(--svag); font: 400 14px/1.6 var(--mono); margin-top: 34px; }
+
+  @media (max-width: 860px) {
+    dl { grid-template-columns: 1fr 1fr; gap: 10px; }
+    dl div { padding: 14px 8px; }
+    .stage { grid-template-columns: 1fr; }
+    .chat { height: 460px; }
+  }
+  @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="who"><img id="avatar" alt="" hidden><span id="logo"></span></div>
+    <a class="btn" id="link" target="_blank" rel="noopener">Åbn på Twitch</a>
+  </header>
+
+  <main>
+    <section class="hero">
+      <a class="status" id="status" target="_blank" rel="noopener"><span id="answer" role="status">Tjekker</span></a>
+      <h1 id="name"></h1>
+      <p class="title" id="title">Henter status fra Twitch</p>
+      <p class="sub" id="sub"></p>
+    </section>
+
+    <dl>
+      <div><dt>Seere lige nu</dt><dd id="viewers">–</dd></div>
+      <div><dt>Flest seere set her</dt><dd id="peak">–</dd></div>
+      <div><dt>Har været live i</dt><dd id="uptime">–</dd></div>
+      <div><dt>Følgere</dt><dd id="followers">–</dd></div>
+    </dl>
+
+    <section class="stage" id="stage" hidden>
+      <div class="player" id="player"></div>
+      <div class="chat" id="chat"></div>
+    </section>
+  </main>
+
+  <footer id="updated"></footer>
+</div>
+
+<script>
+  // ---- Indstillinger ----
+  const KANAL = "lokelundd";
+  const OPDATER_SEKUNDER = 60;
+
+  const API = "https://decapi.me/twitch/";
+  const TWITCH = "https://www.twitch.tv/" + KANAL;
+  const $ = id => document.getElementById(id);
+  const tal = n => n.toLocaleString("da-DK");
+
+  let peak = 0;
+  let liveSiden = null;   // tidspunkt (ms) hvor streamen startede
+  let stageKlar = false;
+
+  $("name").textContent = KANAL;
+  $("logo").textContent = KANAL;
+  $("link").href = $("status").href = TWITCH;
+
+  // Henter ren tekst fra API'et. Giver null, hvis noget går galt.
+  async function hent(hvad) {
+    try {
+      const r = await fetch(API + hvad + "/" + KANAL, { cache: "no-store", signal: AbortSignal.timeout(15000) });
+      const t = (await r.text()).trim();
+      return r.ok || /is offline/i.test(t) ? t : null;
+    } catch { return null; }
+  }
+
+  const somTal = t => t !== null && /^\d+$/.test(t) ? Number(t) : null;
+
+  // "1 hour, 5 minutes, 11 seconds" -> sekunder
+  function somSekunder(t) {
+    const enhed = { week: 604800, day: 86400, hour: 3600, minute: 60, second: 1 };
+    let sum = 0, fundet = false;
+    for (const m of (t || "").matchAll(/(\d+)\s+(week|day|hour|minute|second)s?/g)) {
+      sum += m[1] * enhed[m[2]];
+      fundet = true;
+    }
+    return fundet ? sum : null;
+  }
+
+  function visUptime() {
+    if (liveSiden === null) { $("uptime").textContent = "–"; return; }
+    const s = Math.max(0, Math.floor((Date.now() - liveSiden) / 1000));
+    const to = n => String(n).padStart(2, "0");
+    $("uptime").textContent = Math.floor(s / 3600) + ":" + to(Math.floor(s / 60) % 60) + ":" + to(s % 60);
+  }
+
+  function ramme(src, titel) {
+    const f = document.createElement("iframe");
+    f.src = src; f.title = titel; f.allowFullscreen = true;
+    f.allow = "autoplay; fullscreen";
+    return f;
+  }
+
+  function visStage() {
+    $("stage").hidden = false;
+    if (stageKlar) return;
+    stageKlar = true;
+    const host = location.hostname;
+    // Twitch tillader kun afspiller og chat på https-sider eller localhost
+    if (host && (location.protocol === "https:" || host === "localhost")) {
+      $("player").replaceChildren(ramme(
+        `https://player.twitch.tv/?channel=${KANAL}&parent=${host}&muted=true`, "Livestream"));
+      $("chat").replaceChildren(ramme(
+        `https://www.twitch.tv/embed/${KANAL}/chat?parent=${host}&darkpopout`, "Chat"));
+    } else {
+      const a = document.createElement("a");
+      a.className = "preview"; a.href = TWITCH; a.target = "_blank"; a.rel = "noopener";
+      const img = document.createElement("img");
+      img.alt = "";
+      img.src = `https://static-cdn.jtvnw.net/previews-ttv/live_user_${KANAL}-1280x720.jpg?t=${Date.now()}`;
+      const s = document.createElement("span");
+      s.textContent = "Se streamen på Twitch";
+      a.append(img, s);
+      $("player").replaceChildren(a);
+      $("chat").hidden = true;
+      $("stage").classList.add("nochat");
+    }
+  }
+
+  function skjulStage() {
+    $("stage").hidden = true;
+    $("player").replaceChildren();
+    $("chat").replaceChildren();
+    stageKlar = false;
+  }
+
+  async function opdater() {
+    const [seereTekst, oppeTekst, titel, spil, foelgereTekst] = await Promise.all(
+      ["viewercount", "uptime", "title", "game", "followcount"].map(hent));
+
+    const seere = somTal(seereTekst);
+    const oppe = somSekunder(oppeTekst);
+    const foelgere = somTal(foelgereTekst);
+    const erOffline = /is offline/i.test(seereTekst || "") || /is offline/i.test(oppeTekst || "");
+    const erLive = !erOffline && (seere !== null || oppe !== null);
+
+    if (foelgere !== null) $("followers").textContent = tal(foelgere);
+
+    // Fik vi intet brugbart svar, beholder vi det, der allerede står
+    if (!erLive && !erOffline) {
+      if ($("answer").textContent === "Tjekker") {
+        $("answer").textContent = "Ukendt";
+        $("title").textContent = "Kunne ikke hente status";
+        $("sub").textContent = "Siden prøver igen om lidt.";
+      }
+      $("updated").textContent = "Seneste opdatering mislykkedes. Prøver igen om " + OPDATER_SEKUNDER + " sekunder.";
+      return;
+    }
+
+    document.body.classList.toggle("live", erLive);
+    $("answer").textContent = erLive ? "Live nu" : "Offline";
+
+    if (erLive) {
+      if (seere !== null) peak = Math.max(peak, seere);
+      if (oppe !== null) liveSiden = Date.now() - oppe * 1000;
+      $("viewers").textContent = seere !== null ? tal(seere) : "–";
+      $("peak").textContent = peak ? tal(peak) : "–";
+      $("title").textContent = titel || "Live på Twitch";
+      $("sub").textContent = spil || "";
+      document.title = (seere !== null ? "(" + tal(seere) + ") " : "") + KANAL + " er live";
+      visStage();
+    } else {
+      liveSiden = null;
+      peak = 0;
+      $("viewers").textContent = "0";
+      $("peak").textContent = "–";
+      $("title").textContent = titel ? "Sidste stream: " + titel : "Ikke live lige nu";
+      $("sub").textContent = "";
+      document.title = KANAL + " er offline";
+      skjulStage();
+    }
+    visUptime();
+    $("updated").textContent = "Opdateret kl. " +
+      new Date().toLocaleTimeString("da-DK", { hour: "2-digit", minute: "2-digit" }) +
+      ". Opdaterer selv hvert " + OPDATER_SEKUNDER + ". sekund.";
+  }
+
+  hent("avatar").then(url => {
+    if (url && url.startsWith("https://static-cdn.jtvnw.net/")) {
+      $("avatar").src = url;
+      $("avatar").hidden = false;
+    }
+  });
+
+  opdater();
+  setInterval(opdater, OPDATER_SEKUNDER * 1000);
+  setInterval(visUptime, 1000);
+</script>
+</body>
+</html>
