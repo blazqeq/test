@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>jaxstyle clips</title>
+<title>Twitch clips</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -35,71 +35,150 @@
   :focus-visible { outline: 3px solid var(--tekst); outline-offset: 2px; }
   .ramme { max-width: 1500px; margin: 0 auto; padding-inline: clamp(16px, 3vw, 40px); }
 
+  button { transition: background-color .18s, color .18s, opacity .18s, transform .18s; }
+  button:active { transform: scale(.97); }
+
   /* ---- Top ---- */
-  header { background: var(--blaa); color: var(--paa-blaa); }
-  header :focus-visible { outline-color: var(--paa-blaa); }
-  .login { display: flex; justify-content: flex-end; align-items: center; gap: 12px; padding-top: 16px; min-height: 60px; }
-  .knap { min-height: 44px; padding: 0 18px; border: 0; border-radius: 8px; background: var(--tekst); color: var(--bund); font-weight: 600; }
+  header { position: relative; z-index: 3; background: var(--blaa); color: var(--paa-blaa); border-radius: 0 0 28px 28px; view-transition-name: top; }
+  .bjaelke { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding-top: 14px; min-height: 58px; }
+  .knap { min-height: 44px; padding: 0 20px; border: 0; border-radius: 22px; background: var(--tekst); color: var(--bund); font-weight: 600; }
   .knap:hover { opacity: .86; }
   header .knap { background: var(--paa-blaa); color: #fff; }
-  header .knap.stille { background: none; color: inherit; text-decoration: underline; text-underline-offset: 3px; padding-inline: 6px; }
-  .kanal { display: flex; align-items: center; gap: clamp(14px, 2vw, 28px); padding-block: 12px 32px; }
-  .kanal > img { width: clamp(64px, 10vw, 132px); aspect-ratio: 1; border-radius: 50%; flex: none; }
-  .kanal > div { min-width: 0; }
-  h1 { font-size: clamp(2.5rem, 9vw, 7rem); line-height: 1; letter-spacing: -.035em; font-weight: 700; }
-  #navn { display: flex; align-items: center; gap: .15em; max-width: 100%; padding: 0 .08em .08em 0; border: 0; background: none; color: inherit; font: inherit; letter-spacing: inherit; text-align: left; border-radius: 8px; }
-  #navn span { overflow-wrap: anywhere; text-decoration: underline; text-decoration-thickness: .05em; text-underline-offset: .12em; text-decoration-color: rgb(4 18 28 / .35); }
-  #navn:hover span { text-decoration-color: currentColor; }
-  #navn svg { width: .5em; height: .5em; flex: none; }
-  #under { margin-top: 8px; font-size: 1.05rem; font-weight: 500; }
+  header .stille { background: none; color: inherit; padding-inline: 14px; }
+  header .stille:hover { background: rgb(4 18 28 / .12); opacity: 1; }
+  .bjaelke .knap { display: inline-flex; align-items: center; gap: 8px; }
+  #hjemknap { margin-left: -14px; }
+  .kanal { display: flex; align-items: center; gap: clamp(14px, 2vw, 24px); padding-block: 6px 26px; }
+  .kanal > img { width: clamp(60px, 8vw, 96px); aspect-ratio: 1; border-radius: 50%; flex: none; }
+  .kanal > div { flex: 1; min-width: 0; }
+  h1 { font-size: clamp(2.1rem, 6vw, 4.4rem); line-height: 1; letter-spacing: -.035em; font-weight: 700; }
+  #navn { display: flex; align-items: center; gap: .2em; width: max-content; max-width: 100%; margin-left: -.18em; padding: .04em .2em .12em .18em; border: 0; background: none; color: inherit; font: inherit; letter-spacing: inherit; text-align: left; border-radius: .3em; }
+  #navn:hover { background: rgb(4 18 28 / .12); }
+  #navn span { overflow-wrap: anywhere; }
+  #navn svg { width: .48em; height: .48em; flex: none; }
+  #under { margin-top: 4px; font-weight: 500; }
+
+  /* ---- Forside ---- */
+  #hjem { max-width: 820px; margin-inline: auto; padding-block: clamp(36px, 10vh, 110px) clamp(48px, 12vh, 130px); text-align: center; }
+  #hjem h1 { font-size: clamp(2.4rem, 7vw, 5.2rem); text-wrap: balance; margin-bottom: clamp(22px, 4vh, 38px); }
+  .soegning { position: relative; text-align: left; }
+  .soegning form { display: flex; gap: 8px; padding: 8px; border-radius: 36px; background: var(--flade); color: var(--tekst); box-shadow: 0 14px 40px rgb(4 18 28 / .22); }
+  .soegning form:focus-within { box-shadow: 0 0 0 3px var(--paa-blaa), 0 14px 40px rgb(4 18 28 / .22); }
+  .soegning input { flex: 1; min-width: 0; min-height: 56px; padding: 0 20px; border: 0; background: none; font-size: clamp(1.05rem, 2.4vw, 1.3rem); outline: none; }
+  .soegning input::placeholder, #filter::placeholder { color: var(--svag); opacity: 1; }
+  .soegning form .knap { min-height: 56px; border-radius: 28px; padding-inline: clamp(18px, 3vw, 28px); background: var(--tekst); color: var(--bund); }
+  #hjemforslag { position: absolute; inset: calc(100% + 10px) 0 auto; max-height: min(440px, 52vh); overflow-y: auto; padding: 8px; border-radius: 24px; background: var(--flade); color: var(--tekst); box-shadow: 0 18px 50px rgb(4 18 28 / .35); animation: ind .2s ease-out; }
+  #hjemforslag :focus-visible { outline-color: var(--tekst); }
+  #forside h2 { font-size: 1.45rem; letter-spacing: -.015em; line-height: 1.2; margin-bottom: 14px; }
+  #forside section + section { margin-top: 44px; }
+  #senesteliste { display: flex; flex-wrap: wrap; gap: 10px; }
+  #senesteliste button { display: flex; align-items: center; gap: 10px; min-height: 52px; padding: 5px 20px 5px 6px; border: 0; border-radius: 26px; background: var(--flade); font-weight: 600; }
+  #senesteliste button:hover { background: var(--kant); }
+  #senesteliste img { width: 42px; height: 42px; border-radius: 50%; }
+  #senesteliste button:not(:has(img)) { padding-left: 20px; }
 
   /* ---- Værktøjslinje ---- */
-  .linje { position: sticky; top: 0; z-index: 2; background: var(--bund); border-bottom: 1px solid var(--kant); }
-  .linje .ramme { display: flex; flex-wrap: wrap; gap: 10px 14px; align-items: center; padding-block: 12px; }
-  .sorter { display: flex; gap: 4px; overflow-x: auto; }
-  .sorter button { min-height: 44px; padding: 0 14px; border: 0; border-radius: 8px; background: none; font-weight: 500; white-space: nowrap; }
-  .sorter button:hover { background: var(--flade); }
-  .sorter [aria-pressed=true] { background: var(--tekst); color: var(--bund); }
+  .linje { position: sticky; top: 0; z-index: 2; background: var(--bund); }
+  .linje .ramme { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; padding-block: 14px; }
+  .sorter { position: relative; display: flex; padding: 4px; border-radius: 26px; background: var(--flade); overflow-x: auto; scrollbar-width: none; }
+  .sorter::before { content: ""; position: absolute; top: 4px; bottom: 4px; left: 0; width: var(--b, 0); transform: translateX(var(--x, 0)); border-radius: 22px; background: var(--tekst); transition: transform .32s cubic-bezier(.3, 1.2, .4, 1), width .32s cubic-bezier(.3, 1.2, .4, 1); }
+  .sorter button { position: relative; min-height: 44px; padding: 0 16px; border: 0; border-radius: 22px; background: none; font-weight: 500; white-space: nowrap; }
+  .sorter button:hover { color: var(--svag); }
+  .sorter [aria-pressed=true], .sorter [aria-pressed=true]:hover { color: var(--bund); }
   .sorter button:focus-visible { outline-offset: -3px; }
-  .felt { min-height: 44px; padding: 0 12px; border: 1px solid var(--kant); border-radius: 8px; background: var(--flade); }
+  .felt { min-height: 52px; padding: 0 20px; border: 0; border-radius: 26px; background: var(--flade); }
   #filter { flex: 1 1 200px; min-width: 0; }
+  .linje .knap { min-height: 52px; border-radius: 26px; }
+
+  /* ---- Kalender ---- */
+  .periode { position: relative; }
+  #periode { display: flex; align-items: center; gap: 10px; font-weight: 500; white-space: nowrap; }
+  #periode:hover { background: var(--kant); }
+  #periode svg { width: 20px; height: 20px; flex: none; }
+  #kalender { position: absolute; top: calc(100% + 10px); left: 0; z-index: 5; display: flex; width: 570px; padding: 14px; gap: 16px; border-radius: 26px; background: var(--flade); box-shadow: 0 18px 50px rgb(4 18 28 / .35); animation: ind .2s ease-out; }
+  #kalender button { border: 0; background: none; border-radius: 21px; min-height: 42px; }
+  #kalender button:hover:not(:disabled) { background: var(--bund); }
+  #kalender button:disabled { opacity: .32; cursor: default; }
+  #kalender :focus-visible { outline-offset: -2px; }
+  #hurtig { display: flex; flex-direction: column; gap: 4px; flex: 0 0 158px; height: 426px; overflow-y: auto; scrollbar-width: thin; }
+  #kalender #hurtig button { flex: none; padding: 0 14px; font-weight: 500; background: var(--bund); }
+  #kalender #hurtig button:hover { background: var(--kant); }
+  #kalender #hurtig button[aria-pressed=true], #kalender .valgt, #kalender .valgt:hover:not(:disabled) { background: var(--tekst); color: var(--bund); }
+  #ark { flex: 1; min-width: 0; }
+  .maaned { display: flex; align-items: center; gap: 2px; margin-bottom: 8px; }
+  .maaned button { font-weight: 600; font-size: 1.08rem; padding: 0 12px; }
+  .maaned .pil { width: 42px; padding: 0; display: grid; place-items: center; }
+  .maaned .pil svg { width: 20px; height: 20px; }
+  .maaned { justify-content: center; }
+  .maaned .pil:first-child { margin-right: auto; }
+  .maaned .pil:last-child { margin-left: auto; }
+  .maaned .ned { display: flex; align-items: center; gap: 6px; }
+  .maaned .ned svg { width: 15px; height: 15px; }
+  #gitter { min-height: 290px; display: grid; align-content: start; row-gap: 3px; animation: tone .2s; }
+  #gitter.dage { grid-template-columns: repeat(7, 1fr); }
+  #gitter.store { grid-template-columns: repeat(3, 1fr); gap: 6px; }
+  #gitter.store button { min-height: 52px; font-weight: 500; }
+  #gitter span { text-align: center; font-size: .85rem; color: var(--svag); padding: 4px 0; }
+  #gitter.dage button { padding: 0; font-variant-numeric: tabular-nums; }
+  #gitter.dage .imellem { background: color-mix(in srgb, var(--blaa) 30%, transparent); border-radius: 0; }
+  #gitter.dage button { position: relative; }
+  #gitter.dage .start { border-radius: 21px 0 0 21px; }
+  #gitter.dage .slut { border-radius: 0 21px 21px 0; }
+  #gitter.dage .prik::after { content: ""; position: absolute; left: calc(50% - 2.5px); bottom: 4px; width: 5px; height: 5px; border-radius: 50%; background: var(--blaa); animation: tone .3s; }
+  #gitter.dage .idag:not(.valgt) { box-shadow: inset 0 0 0 2px var(--blaa); }
+  .bund { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 10px; }
+  .bund p { font-size: .95rem; color: var(--svag); line-height: 1.25; }
+  #kalender .bund .knap { background: var(--tekst); color: var(--bund); padding-inline: 20px; flex: none; min-height: 44px; }
+  #kalender .bund .knap:hover:not(:disabled) { background: var(--tekst); }
+  #helt { display: block; width: 100%; margin-top: 4px; font-weight: 500; text-decoration: underline; text-underline-offset: 3px; }
+
+  @keyframes ind { from { opacity: 0; transform: translateY(-8px) scale(.985); } }
+  @keyframes op { from { opacity: 0; transform: translateY(14px); } }
+  @keyframes tone { from { opacity: 0; } }
+  @keyframes puls { 50% { opacity: .5; } }
+  ::view-transition-group(*) { animation-duration: .32s; animation-timing-function: cubic-bezier(.3, .8, .3, 1); }
+  ::view-transition-old(top), ::view-transition-new(top) { height: 100%; object-fit: cover; object-position: top; }
 
   /* ---- Clips ---- */
-  main { padding-block: 22px 80px; }
+  main { padding-block: 14px 80px; }
   #status { color: var(--svag); min-height: 1.5em; margin-bottom: 16px; }
   #status.fejl { color: var(--fejl); }
-  #besked { max-width: 620px; margin-bottom: 32px; }
+  #besked { max-width: 620px; margin-block: 18px 32px; }
   #besked h2 { font-size: 1.6rem; line-height: 1.15; letter-spacing: -.01em; margin-bottom: 8px; }
   #besked p { margin-bottom: 14px; }
-  #besked code { display: block; padding: 10px 12px; margin-bottom: 14px; background: var(--flade); border: 1px solid var(--kant); border-radius: 8px; overflow-wrap: anywhere; user-select: all; }
-  #liste { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 290px), 1fr)); gap: 28px 20px; align-items: start; }
-  .clip { display: block; width: 100%; padding: 0; border: 0; background: none; text-align: left; border-radius: 10px; }
-  .billede { position: relative; display: block; aspect-ratio: 16/9; border-radius: 10px; overflow: hidden; background: #10212c; margin-bottom: 10px; }
-  .billede img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .25s; }
+  #besked code { display: block; padding: 10px 12px; margin-bottom: 14px; background: var(--flade); border: 1px solid var(--kant); border-radius: 14px; overflow-wrap: anywhere; user-select: all; }
+  .net { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 290px), 1fr)); gap: 28px 20px; align-items: start; }
+  .clip { display: block; width: 100%; padding: 0; border: 0; background: none; text-align: left; border-radius: 18px; animation: op .38s ease-out backwards; }
+  .clip:active { transform: scale(.985); }
+  .skelet { aspect-ratio: 16/9; border-radius: 18px; margin-bottom: 62px; background: var(--flade); animation: puls 1.3s ease-in-out infinite; }
+  .billede { position: relative; display: block; aspect-ratio: 16/9; border-radius: 18px; overflow: hidden; background: #10212c; margin-bottom: 10px; }
+  .billede img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .45s cubic-bezier(.2, .8, .3, 1); }
   .clip:hover img { transform: scale(1.04); }
   .billede::after { content: ""; position: absolute; inset: 0; margin: auto; width: 0; height: 0; border: solid transparent; border-width: 15px 0 15px 25px; border-left-color: #fff; opacity: 0; transition: opacity .15s; filter: drop-shadow(0 1px 6px rgb(0 0 0 / .7)); }
   .clip:hover .billede::after, .clip:focus-visible .billede::after, .uden .billede::after { opacity: 1; }
-  .tid { position: absolute; right: 8px; bottom: 8px; z-index: 1; padding: 2px 7px; border-radius: 5px; background: rgb(0 0 0 / .8); color: #fff; font-size: .85rem; font-variant-numeric: tabular-nums; }
+  .tid { position: absolute; right: 8px; bottom: 8px; z-index: 1; padding: 2px 9px; border-radius: 11px; background: rgb(0 0 0 / .8); color: #fff; font-size: .85rem; font-variant-numeric: tabular-nums; }
   .clip b { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; overflow-wrap: anywhere; font-weight: 600; font-size: 1.06rem; line-height: 1.25; }
   .clip small { display: block; margin-top: 4px; color: var(--svag); font-size: .92rem; }
   #mere { display: flex; justify-content: center; padding-top: 36px; min-height: 90px; }
-  @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+  @media (prefers-reduced-motion: reduce) { *, ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { transition: none !important; animation: none !important; } }
 
   /* ---- Vinduer ---- */
-  dialog { margin: auto; border: 0; border-radius: 14px; background: var(--flade); color: var(--tekst); padding: 0; }
+  dialog { margin: auto; border: 0; border-radius: 26px; background: var(--flade); color: var(--tekst); padding: 0; opacity: 0; transform: translateY(16px) scale(.98); transition: opacity .22s, transform .22s ease-out, display .22s allow-discrete, overlay .22s allow-discrete; }
+  dialog[open] { opacity: 1; transform: none; }
+  @starting-style { dialog[open] { opacity: 0; transform: translateY(16px) scale(.98); } }
   dialog::backdrop { background: rgb(4 14 20 / .78); }
   #soeg { width: min(560px, calc(100vw - 24px)); margin-top: 9vh; }
-  #soeg form { display: flex; gap: 8px; padding: 16px; border-bottom: 1px solid var(--kant); }
-  #soeg input { flex: 1; min-width: 0; min-height: 50px; font-size: 1.2rem; background: var(--bund); }
-  #soeg form .knap { min-height: 50px; }
+  #soeg form { display: flex; gap: 8px; padding: 14px 14px 6px; }
+  #soeg input { flex: 1; min-width: 0; min-height: 52px; font-size: 1.2rem; background: var(--bund); }
+  #soeg form .knap { min-height: 52px; border-radius: 26px; }
   #forslag { max-height: 56vh; overflow-y: auto; padding: 8px; }
-  #forslag p { padding: 12px; color: var(--svag); }
-  #forslag button { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 60px; padding: 8px 10px; border: 0; border-radius: 8px; background: none; text-align: left; }
-  #forslag button:hover, #forslag button:focus-visible { background: var(--bund); outline-offset: -3px; }
-  #forslag img { width: 44px; height: 44px; border-radius: 50%; flex: none; }
-  #forslag b { font-weight: 600; display: block; }
-  #forslag small { color: var(--svag); }
-  #forslag em { margin-left: auto; font-style: normal; font-weight: 600; font-size: .9rem; color: var(--fejl); }
+  .forslag p { padding: 12px; color: var(--svag); }
+  .forslag button { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 60px; padding: 8px 12px; border: 0; border-radius: 18px; background: none; text-align: left; }
+  .forslag button:hover, .forslag button:focus-visible { background: var(--bund); outline-offset: -3px; }
+  .forslag img { width: 44px; height: 44px; border-radius: 50%; flex: none; }
+  .forslag b { font-weight: 600; display: block; }
+  .forslag small { color: var(--svag); }
+  .forslag em { margin-left: auto; font-style: normal; font-weight: 600; font-size: .9rem; color: var(--fejl); }
 
   #afspil { width: min(1180px, calc(100vw - 24px), calc((100dvh - 190px) * 16 / 9)); min-width: min(330px, calc(100vw - 24px)); overflow: hidden; }
   #video { aspect-ratio: 16/9; background: #000; }
@@ -109,14 +188,16 @@
   .info h2 { font-size: 1.15rem; line-height: 1.25; overflow-wrap: anywhere; }
   .info p { color: var(--svag); font-size: .95rem; }
   .styr { display: flex; flex-wrap: wrap; gap: 6px; }
-  .styr > * { display: inline-flex; align-items: center; min-height: 44px; padding: 0 13px; border: 1px solid var(--kant); border-radius: 8px; background: none; color: inherit; text-decoration: none; font-weight: 500; }
-  .styr > :hover { background: var(--bund); }
+  .styr > * { display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; border: 0; border-radius: 22px; background: var(--bund); color: inherit; text-decoration: none; font-weight: 500; }
+  .styr > :hover { background: var(--kant); }
   .styr :disabled { opacity: .4; cursor: default; }
 
   @media (max-width: 640px) {
     .linje { position: static; }
     .sorter { width: 100%; }
-    #periode { flex: 1 1 100%; }
+    .periode, #periode { width: 100%; }
+    #kalender { width: 100%; flex-direction: column; }
+    #hurtig { flex: none; flex-direction: row; height: auto; overflow-x: auto; padding-bottom: 6px; }
   }
 </style>
 </head>
@@ -124,11 +205,24 @@
 
 <header>
   <div class="ramme">
-    <div class="login" id="login"></div>
-    <div class="kanal">
+    <div class="bjaelke">
+      <button class="knap stille" type="button" id="hjemknap"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11 12 4l8 7v9h-5v-6H9v6H4z"/></svg>Forside</button>
+      <div id="login"></div>
+    </div>
+    <div id="hjem" hidden>
+      <h1>Find clips fra alle på Twitch</h1>
+      <div class="soegning" role="search">
+        <form id="hjemform">
+          <input id="hjemfelt" placeholder="Søg efter en kanal" aria-label="Kanalnavn eller Twitch-link" autocomplete="off" autocapitalize="none" spellcheck="false">
+          <button class="knap">Vis clips</button>
+        </form>
+        <div id="hjemforslag" class="forslag" hidden></div>
+      </div>
+    </div>
+    <div class="kanal" id="kanaltop" hidden>
       <img id="billede" alt="" hidden>
       <div>
-        <h1><button id="navn" type="button" aria-haspopup="dialog" title="Skift kanal"><span>jaxstyle</span>
+        <h1><button id="navn" type="button" aria-haspopup="dialog" title="Skift kanal"><span></span>
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><circle cx="10" cy="10" r="6.5"/><path d="m15 15 6 6"/></svg></button></h1>
         <p id="under">Tryk på navnet for at finde en anden kanal</p>
       </div>
@@ -136,7 +230,7 @@
   </div>
 </header>
 
-<div class="linje" id="linje">
+<div class="linje" id="linje" hidden>
   <div class="ramme">
     <div class="sorter" id="sorter" role="group" aria-label="Sortér">
       <button type="button" data-sort="sete">Mest sete</button>
@@ -145,7 +239,18 @@
       <button type="button" data-sort="laengste">Længste</button>
       <button type="button" data-sort="korteste">Korteste</button>
     </div>
-    <select class="felt" id="periode" aria-label="Periode"></select>
+    <div class="periode" id="periodeboks">
+      <button class="felt" id="periode" type="button" aria-haspopup="dialog" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="3.5"/><path d="M3.5 10h17M8 2.8v4M16 2.8v4"/></svg><span>Altid</span></button>
+      <div id="kalender" role="dialog" aria-label="Vælg datoer" hidden>
+        <div id="hurtig"></div>
+        <div id="ark">
+          <div class="maaned" id="maaned"></div>
+          <div id="gitter"></div>
+          <button type="button" id="helt"></button>
+          <div class="bund"><p id="valgt" aria-live="polite"></p><button class="knap" type="button" id="brug">Vis clips</button></div>
+        </div>
+      </div>
+    </div>
     <input class="felt" id="filter" type="search" placeholder="Søg i titel, spil eller klipper" aria-label="Søg i clips">
     <button class="knap" id="tilfaeldig" type="button">Tilfældigt clip</button>
   </div>
@@ -154,7 +259,12 @@
 <main class="ramme">
   <div id="besked" hidden></div>
   <p id="status" role="status"></p>
-  <div id="liste"></div>
+  <div id="forside" hidden>
+    <section id="senestedel"><h2>Hop tilbage til</h2><div id="senesteliste"></div></section>
+    <section id="livedel" hidden><h2>Danske kanaler, der er live nu</h2><div class="net" id="live"></div></section>
+  </div>
+  <div class="net" id="liste"></div>
+  <div class="net" id="skelet" hidden></div>
   <div id="mere"><button class="knap" type="button" id="alle" hidden></button></div>
 </main>
 
@@ -163,7 +273,7 @@
     <input class="felt" id="soegefelt" placeholder="Kanalnavn eller Twitch-link" aria-label="Kanalnavn" autocomplete="off" autocapitalize="none" spellcheck="false">
     <button class="knap">Vis clips</button>
   </form>
-  <div id="forslag"></div>
+  <div id="forslag" class="forslag"></div>
 </dialog>
 
 <dialog id="afspil" aria-labelledby="titel">
@@ -183,11 +293,11 @@
 <script>
 (() => {
   // ===== Indstillinger =====
-  const START_KANAL = "jaxstyle";
+  const FORSLAG = "jaxstyle";                                // vises på forsiden, til man selv har besøgt en kanal
   const CLIENT_ID = "57dijgorv9rygiyxumu9669vacmocl";        // samme Twitch-app som på blazqeq.github.io/test
   const REDIRECT = location.origin + location.pathname;      // skal stå i Twitch-konsollen under "OAuth Redirect URLs"
 
-  // Vises, når man ikke er logget ind: [id, titel, klippet af, ca. visninger, sekunder]
+  // Vises på jaxstyle, når man ikke er logget ind: [id, titel, klippet af, ca. visninger, sekunder]
   const UDPLUK = [
     ["JazzyElegantVelociraptorEleGiggle-4-S1rqu-tnXyiSkg", "crazy behaviour", "cr4ck2", 35400, 59],
     ["TriangularFastCaribouPipeHype-yj5Bj-ovtBgocXr8", ":)", "babbi03", 29600, 28],
@@ -242,7 +352,7 @@
     token = null; loginFejl = besked || "";
     gem("localStorage", "twitch_token", null);
     visLogin();
-    aabnKanal(kanalIAdressen());
+    rute();
   }
 
   function logUd() {
@@ -257,7 +367,7 @@
     const svar = new URLSearchParams(location.hash.slice(1)), q = new URLSearchParams(location.search);
     const nyt = svar.get("access_token");
     if (!nyt && !q.has("error")) return;
-    const forventet = hent("sessionStorage", "twitch_state"), kanal = hent("sessionStorage", "clips_kanal") || START_KANAL;
+    const forventet = hent("sessionStorage", "twitch_state"), kanal = hent("sessionStorage", "clips_kanal") || "";
     gem("sessionStorage", "twitch_state", null);
     history.replaceState(null, "", adresse(kanal));      // fjerner token fra adresselinjen
     if (!nyt) loginFejl = "Login blev afbrudt.";
@@ -295,8 +405,8 @@
 
   // ===== Kanal =====
   const rens = t => (t.trim().replace(/^(https?:\/\/)?((www|m)\.)?twitch\.tv\//i, "").replace(/^@/, "").split(/[/?#\s]/)[0] || "").toLowerCase();
-  const kanalIAdressen = () => rens(new URLSearchParams(location.search).get("kanal") || "") || START_KANAL;
-  const adresse = k => location.pathname + (k === START_KANAL ? "" : "?kanal=" + encodeURIComponent(k));
+  const kanalIAdressen = () => rens(new URLSearchParams(location.search).get("kanal") || "") .trim();
+  const adresse = k => location.pathname + (k ? "?kanal=" + encodeURIComponent(k) : "");
 
   let kanal = null;                 // kanalen fra Twitch
   let S = null;                     // alt om den aktuelle visning
@@ -306,10 +416,74 @@
     login = rens(login);
     if (!login) return;
     $("soeg").close();
-    if (login !== kanalIAdressen()) history.pushState(null, "", adresse(login));
-    aabnKanal(login);
-    scrollTo(0, 0);
+    gaaTil(login);
   }
+
+  function gaaTil(login) {
+    if (login !== kanalIAdressen()) history.pushState(null, "", adresse(login));
+    glid(() => { rute(); scrollTo(0, 0); });
+  }
+
+  // Blød overgang mellem forside og kanal, hvis browseren kan
+  function glid(skift) {
+    if (!document.startViewTransition || matchMedia("(prefers-reduced-motion: reduce)").matches) { skift(); return; }
+    const t = document.startViewTransition(skift);
+    t.ready.catch(() => {}); t.finished.catch(() => {});
+  }
+
+  function rute() {
+    const login = kanalIAdressen();
+    $("hjem").hidden = $("forside").hidden = !!login;
+    $("kanaltop").hidden = !login;
+    $("hjemknap").style.visibility = login ? "" : "hidden";
+    lukKalender();
+    if (login) aabnKanal(login); else visForside();
+  }
+
+  // ===== Forside =====
+  async function visForside() {
+    const min = ++nr;
+    S?.stop.abort();
+    S = null; kanal = null;
+    document.title = "Twitch clips";
+    $("linje").hidden = $("alle").hidden = $("besked").hidden = true;
+    $("livedel").hidden = !$("live").children.length || !token;
+    $("liste").replaceChildren();
+    skelet(false); visStatus("");
+    nulstilHjem();
+    const l = seneste();
+    $("senestedel").firstElementChild.textContent = l.length ? "Hop tilbage til" : "Prøv med";
+    $("senesteliste").replaceChildren(...(l.length ? l : [{ login: FORSLAG, navn: FORSLAG }]).map(k => {
+      const b = knap(undefined, "", () => skiftKanal(k.login));
+      if ((k.billede || "").startsWith("https://")) { const i = lav("img"); i.src = k.billede; i.alt = ""; b.append(i); }
+      b.append(k.navn);
+      return b;
+    }));
+    if (!token) {
+      const dele = [lav("p", "", loginFejl || "Twitch giver kun clips til folk, der er logget ind.")];
+      if (location.protocol !== "file:") dele.push(knap("Log ind med Twitch", "knap", logInd));
+      visBesked("Log ind for at se clips", ...dele);
+      return;
+    }
+    if (matchMedia("(hover: hover)").matches) $("hjemfelt").focus({ preventScroll: true });
+    try {
+      const d = (await helix("streams?language=da&first=12")).data;
+      if (min !== nr) return;
+      $("live").replaceChildren(...d.map((k, i) => {
+        const b = knap(undefined, "clip", () => skiftKanal(k.user_login)), ramme = lav("span", "billede"), img = lav("img");
+        b.style.animationDelay = i * 25 + "ms";
+        img.alt = ""; img.loading = "lazy"; img.src = k.thumbnail_url.replace("{width}", "640").replace("{height}", "360");
+        img.onerror = () => img.remove();
+        ramme.append(img, lav("span", "tid", tal(k.viewer_count) + (k.viewer_count === 1 ? " seer" : " seere")));
+        b.append(ramme, lav("b", "", k.user_name), lav("small", "", k.game_name || "Live"));
+        return b;
+      }));
+      $("livedel").hidden = !d.length;
+    } catch {}      // forsiden virker fint uden listen
+  }
+
+  for (let i = 0; i < 12; i++) $("skelet").append(lav("div", "skelet"));
+  const skelet = paa => { $("skelet").hidden = !paa; };
 
   function visBesked(titel, ...dele) {
     $("besked").replaceChildren(lav("h2", "", titel), ...dele);
@@ -326,6 +500,7 @@
     $("billede").hidden = true;
     $("besked").hidden = true;
     $("filter").value = "";
+    skelet(!!token);
     $("liste").replaceChildren();
     $("alle").hidden = true;
     $("linje").hidden = true;
@@ -342,7 +517,7 @@
       kanal = u;
     } catch (e) {
       if (min !== nr || e.name === "AbortError") return;
-      visStatus("");
+      visStatus(""); skelet(false);
       if (e.message === "findes ikke") visBesked("Kanalen " + login + " findes ikke", knap("Søg efter en anden", "knap", aabnSoeg));
       else visBesked("Kunne ikke hente kanalen", lav("p", "", "Twitch svarede ikke. Tjek din forbindelse, og prøv igen."), knap("Prøv igen", "knap", () => aabnKanal(login)));
       return;
@@ -351,7 +526,7 @@
     $("navn").firstElementChild.textContent = kanal.display_name;
     if ((kanal.profile_image_url || "").startsWith("https://")) { $("billede").src = kanal.profile_image_url; $("billede").hidden = false; }
     huskKanal();
-    lavPerioder();
+    nulstilKalender();
     $("linje").hidden = false;
     nyVisning();
   }
@@ -367,7 +542,7 @@
         lav("p", "", "Twitch giver kun clips til folk, der er logget ind. Siden får ikke adgang til andet end din offentlige profil."),
         knap("Log ind med Twitch", "knap", logInd), lav("p"), hjaelp);
     }
-    if (login === START_KANAL) {
+    if (login === "jaxstyle") {
       visStatus("Et udpluk af de mest sete clips");
       tegnKort(UDPLUK);
     }
@@ -378,27 +553,189 @@
   // "Nyeste" og "Ældste" hentes derfor i små tidsrum, ét ad gangen.
   const LOFT = 900;
 
-  function lavPerioder() {
-    const valg = [["alt", "Altid"], ["1", "Seneste 24 timer"], ["7", "Seneste 7 dage"], ["30", "Seneste 30 dage"], ["365", "Seneste 12 måneder"]];
-    const foerste = Math.max(2016, new Date(kanal.created_at).getFullYear());
-    for (let aar = new Date().getFullYear(); aar >= foerste; aar--) valg.push(["aar" + aar, String(aar)]);
-    $("periode").replaceChildren(...valg.map(([v, t]) => new Option(t, v)));
-    $("periode").value = "alt";
+  // ===== Kalender =====
+  const HURTIG = [[0, "Altid"], [1, "Seneste 24 timer"], [7, "Seneste 7 dage"], [30, "Seneste 30 dage"]];
+  const MDR = Array.from({ length: 12 }, (_, m) => new Date(2024, m, 1).toLocaleDateString("da-DK", { month: "long" }));
+  const stort = t => t[0].toUpperCase() + t.slice(1);
+  const PIL = d => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${d}"/></svg>`;
+  let P = { dage: 0 };                            // den valgte periode: { dage } eller { a, b } (begge dage med)
+  let K = { aar: 0, md: 0, vis: "dage", a: null, b: null };
+  const iDag = () => { const d = new Date(); return new Date(d.getFullYear(), d.getMonth(), d.getDate()); };
+  const foersteAar = () => Math.max(2016, new Date(kanal.created_at).getFullYear());
+
+  function periodeTekst(a, b) {
+    if (+a === +b) return dato(a);
+    const sidsteIMd = +b === +new Date(b.getFullYear(), b.getMonth() + 1, 0) || +b === +iDag();
+    if (a.getFullYear() === b.getFullYear() && a.getDate() === 1 && sidsteIMd) {
+      if (a.getMonth() === b.getMonth()) return stort(MDR[a.getMonth()]) + " " + a.getFullYear();
+      if (a.getMonth() === 0 && (b.getMonth() === 11 || +b === +iDag())) return "Hele " + a.getFullYear();
+    }
+    return dato(a) + " til " + dato(b);
   }
+
+  function nulstilKalender() { P = { dage: 0 }; $("periode").lastChild.textContent = "Altid"; }
+
+  function vaelg(p) {
+    P = p;
+    $("periode").lastChild.textContent = p.a ? periodeTekst(p.a, p.b) : HURTIG.find(h => h[0] === p.dage)[1];
+    lukKalender(true);
+    nyVisning();
+  }
+
+  function aabnKalender() {
+    const d = P.b || iDag();
+    K = { aar: d.getFullYear(), md: d.getMonth(), vis: "dage", a: P.a || null, b: P.b || null };
+    $("kalender").hidden = false;
+    $("periode").setAttribute("aria-expanded", "true");
+    tegnKalender();
+    $("hurtig").querySelector("[aria-pressed=true]")?.scrollIntoView({ block: "nearest" });
+    ($("gitter").querySelector(".valgt") || $("hurtig").querySelector("[aria-pressed=true]"))?.focus();
+  }
+  function lukKalender(fokus) {
+    if ($("kalender").hidden) return;
+    $("kalender").hidden = true;
+    $("periode").setAttribute("aria-expanded", "false");
+    if (fokus) $("periode").focus();
+  }
+
+  function bladr(d) {
+    if (K.vis === "dage") { const m = new Date(K.aar, K.md + d, 1); K.aar = m.getFullYear(); K.md = m.getMonth(); }
+    else K.aar += d;
+    tegnKalender();
+  }
+
+  function tegnKalender() {
+    const nu = iDag(), aar0 = foersteAar(), g = $("gitter");
+    $("hurtig").replaceChildren(...HURTIG.map(([n, t]) => {
+      const b = knap(t, "", () => vaelg({ dage: n }));
+      b.setAttribute("aria-pressed", !P.a && P.dage === n);
+      return b;
+    }));
+    for (let a = nu.getFullYear(); a >= aar0; a--) {
+      const fra = new Date(a, 0, 1), til = a === nu.getFullYear() ? nu : new Date(a, 11, 31);
+      const b = knap(String(a), "", () => vaelg({ a: fra, b: til }));
+      b.setAttribute("aria-pressed", !!P.a && +P.a === +fra && +P.b === +til);
+      $("hurtig").append(b);
+    }
+
+    const pil = (d, navn, tegning, slut) => { const b = knap(undefined, "pil", () => { bladr(d); $("maaned").querySelectorAll(".pil")[d < 0 ? 0 : 1].focus(); }); b.innerHTML = PIL(tegning); b.setAttribute("aria-label", navn); b.disabled = slut; return b; };
+    const dage = K.vis === "dage", vis = v => () => { K.vis = v; tegnKalender(); };
+    const ned = (t, navn, v) => { const b = knap(undefined, "ned", vis(K.vis === v ? "dage" : v)); b.innerHTML = PIL("m5 9 7 7 7-7"); b.prepend(t); b.setAttribute("aria-label", navn + ", " + t); b.setAttribute("aria-expanded", K.vis === v); return b; };
+    const top = [
+      pil(-1, dage ? "Forrige måned" : "Forrige år", "m15 5-7 7 7 7", K.aar <= aar0 && (!dage || K.md === 0)),
+      ned(stort(MDR[K.md]), "Vælg måned", "maaneder"), ned(String(K.aar), "Vælg år", "aar"),
+      pil(1, dage ? "Næste måned" : "Næste år", "m9 5 7 7-7 7", K.aar >= nu.getFullYear() && (!dage || K.md >= nu.getMonth()))
+    ];
+    $("maaned").replaceChildren(...top);
+
+    g.className = dage ? "dage" : "store";
+    g.style.animation = "none"; g.offsetWidth; g.style.animation = "";      // blød toning ved hvert skift
+    if (K.vis === "aar") {
+      const l = [];
+      for (let a = nu.getFullYear(); a >= aar0; a--) l.push(knap(String(a), a === K.aar ? "valgt" : "", () => { K.aar = a; K.vis = "dage"; if (new Date(a, K.md, 1) > nu) K.md = nu.getMonth(); tegnKalender(); }));
+      g.replaceChildren(...l);
+    } else if (!dage) {
+      g.replaceChildren(...MDR.map((m, i) => {
+        const b = knap(stort(m), i === K.md ? "valgt" : "", () => { K.md = i; K.vis = "dage"; tegnKalender(); });
+        b.disabled = new Date(K.aar, i, 1) > nu;
+        return b;
+      }));
+    } else {
+      const ud = ["ma", "ti", "on", "to", "fr", "lø", "sø"].map(d => lav("span", "", d)), antal = new Date(K.aar, K.md + 1, 0).getDate();
+      for (let i = 1; i <= antal; i++) {
+        const d = new Date(K.aar, K.md, i), b = knap(String(i), "", () => klikDag(d));
+        b.dag = d; b.disabled = d > nu;
+        b.setAttribute("aria-label", d.toLocaleDateString("da-DK", { weekday: "long", day: "numeric", month: "long", year: "numeric" }));
+        if (+d === +nu) b.classList.add("idag");
+        if (i === 1) b.style.gridColumnStart = (d.getDay() + 6) % 7 + 1;
+        ud.push(b);
+      }
+      g.replaceChildren(...ud);
+      hentPrikker(K.aar, K.md);
+    }
+    $("helt").hidden = K.vis === "aar";
+    $("helt").textContent = "Vis hele " + (dage ? MDR[K.md] + " " : "") + K.aar;
+    maerk();
+  }
+
+  // Prikker på de dage, hvor der er lavet clips. Hver måned hentes kun én gang.
+  const prikker = new Map();
+  async function hentPrikker(aar, md) {
+    const k = kanal, navn = k.id + "-" + aar + "-" + md, antal = new Date(aar, md + 1, 0).getDate();
+    const vis = () => {
+      if (kanal !== k || K.aar !== aar || K.md !== md) return;
+      for (const b of $("gitter").children) if (b.dag) b.classList.toggle("prik", prikker.get(navn).has(b.dag.getDate()));
+    };
+    if (prikker.has(navn)) { vis(); return; }
+    const dage = new Set();
+    prikker.set(navn, dage);
+    try {
+      let efter = "";
+      for (let i = 0; i < 12 && dage.size < antal; i++) {
+        const r = await helix("clips?first=100&broadcaster_id=" + k.id + tidsrum(new Date(aar, md, 1), Math.min(Date.now() + MIN, new Date(aar, md + 1, 1))) + (efter && "&after=" + encodeURIComponent(efter)));
+        for (const c of r.data) { const d = new Date(c.created_at); if (d.getMonth() === md) dage.add(d.getDate()); }
+        vis();
+        efter = r.pagination?.cursor || "";
+        if (!efter) break;
+      }
+    } catch { prikker.delete(navn); }
+  }
+
+  // Første klik vælger en dag, andet klik gør det til et tidsrum
+  function klikDag(d) {
+    if (!K.a || K.b) { K.a = d; K.b = null; }
+    else if (d < K.a) { K.b = K.a; K.a = d; }
+    else K.b = d;
+    maerk();
+  }
+
+  function maerk(over) {
+    let a = K.a, b = K.b || over || K.a;
+    if (a && b < a) [a, b] = [b, a];
+    for (const k of $("gitter").children) if (k.dag) {
+      const v = !!a && (+k.dag === +K.a || +k.dag === +K.b);
+      k.classList.toggle("valgt", v);
+      k.classList.toggle("start", +a !== +b && +k.dag === +a);
+      k.classList.toggle("slut", +a !== +b && +k.dag === +b);
+      k.classList.toggle("imellem", !v && !!a && k.dag > a && k.dag < b);
+      k.setAttribute("aria-pressed", v);
+    }
+    $("brug").disabled = !K.a;
+    $("valgt").textContent = !K.a ? "Vælg en dag, eller to dage for et tidsrum" : K.b ? periodeTekst(K.a, K.b) : dato(K.a) + ". Vælg en dag mere for et tidsrum";
+  }
+
+  $("periode").onclick = () => $("kalender").hidden ? aabnKalender() : lukKalender();
+  $("brug").onclick = () => vaelg({ a: K.a, b: K.b || K.a });
+  $("helt").onclick = () => {
+    const d = K.vis === "dage", slut = d ? new Date(K.aar, K.md + 1, 0) : new Date(K.aar, 11, 31);
+    vaelg({ a: new Date(K.aar, d ? K.md : 0, 1), b: slut > iDag() ? iDag() : slut });
+  };
+  $("gitter").onmouseover = e => { if (K.a && !K.b && e.target.dag && !e.target.disabled) maerk(e.target.dag); };
+  $("gitter").onmouseleave = () => { if (K.vis === "dage") maerk(); };
+  $("gitter").onkeydown = e => {
+    const n = { ArrowLeft: -1, ArrowRight: 1, ArrowUp: -7, ArrowDown: 7 }[e.key], d = e.target.dag;
+    if (!n || !d) return;
+    e.preventDefault();
+    const til = new Date(d.getFullYear(), d.getMonth(), d.getDate() + n);
+    if (til > iDag() || til.getFullYear() < foersteAar()) return;
+    if (til.getMonth() !== K.md) { K.aar = til.getFullYear(); K.md = til.getMonth(); tegnKalender(); }
+    [...$("gitter").children].find(k => k.dag && +k.dag === +til)?.focus();
+  };
+  $("periodeboks").onkeydown = e => { if (e.key === "Escape") lukKalender(true); };
+  addEventListener("pointerdown", e => { if (!$("periodeboks").contains(e.target)) lukKalender(); });
 
   function nyVisning() {
     S?.stop.abort();
-    const p = $("periode").value, nu = Math.ceil(Date.now() / MIN) * MIN;
+    const nu = Math.ceil(Date.now() / MIN) * MIN;
     const start = Math.max(new Date(kanal.created_at).getTime(), Date.UTC(2016, 0, 1));
     let fra = start, til = nu;
-    if (p.startsWith("aar")) {
-      const aar = +p.slice(3);
-      fra = new Date(aar, 0, 1).getTime();
-      til = Math.min(nu, new Date(aar + 1, 0, 1).getTime());
-    } else if (p !== "alt") fra = nu - p * DAG;
+    if (P.a) {
+      fra = P.a.getTime();
+      til = Math.min(nu, new Date(P.b.getFullYear(), P.b.getMonth(), P.b.getDate() + 1).getTime());
+    } else if (P.dage) fra = nu - P.dage * DAG;
     fra = Math.floor(Math.max(fra, start) / MIN) * MIN;
     S = {
-      stop: new AbortController(), clips: new Map(), fra, til, hele: p === "alt",
+      stop: new AbortController(), clips: new Map(), fra, til, hele: !P.a && !P.dage,
       top: { efter: "", slut: false, ids: new Set() },
       bag: { kant: til, spring: 3 * DAG }, frem: { kant: fra, spring: 30 * DAG },
       antal: 60, arbejder: false, henterAlt: false, pause: false, fejl: ""
@@ -413,7 +750,7 @@
 
   async function side(s, ekstra, efter) {
     const svar = await helix("clips?first=100&broadcaster_id=" + kanal.id + ekstra + (efter ? "&after=" + encodeURIComponent(efter) : ""), s.stop.signal);
-    for (const c of svar.data) { c.tid = Date.parse(c.created_at); s.clips.set(c.id, c); }
+    for (const c of svar.data) { c.tid = Date.parse(c.created_at); if (c.tid < s.til) s.clips.set(c.id, c); }
     hentSpil(svar.data);
     return { data: svar.data, efter: svar.pagination?.cursor || "" };
   }
@@ -502,8 +839,10 @@
   function tegnKort(l) {
     vist = l;
     const ud = $("liste"), gamle = new Map([...ud.children].map(k => [k.dataset.id, k]));
+    let ny = 0;
     l.forEach((c, i) => {
       const k = gamle.get(c.id) || lavKort(c);
+      if (!gamle.has(c.id)) k.style.animationDelay = Math.min(ny++, 12) * 22 + "ms";
       if (ud.children[i] !== k) ud.insertBefore(k, ud.children[i] || null);
     });
     while (ud.children.length > l.length) ud.lastChild.remove();
@@ -511,13 +850,23 @@
 
   function visStatus(t, fejl) { $("status").textContent = t; $("status").classList.toggle("fejl", !!fejl); }
 
+  // Den mørke pille glider hen til den valgte sortering
+  function flytPille() {
+    const b = $("sorter").querySelector("[aria-pressed=true]");
+    if (!b?.offsetWidth) return;
+    $("sorter").style.setProperty("--x", b.offsetLeft + "px");
+    $("sorter").style.setProperty("--b", b.offsetWidth + "px");
+  }
+
   let sidst = [];
   function tegn() {
     if (!S) return;
     for (const b of $("sorter").children) b.setAttribute("aria-pressed", b.dataset.sort === sort);
+    flytPille();
     sidst = synlige();
     tegnKort(sidst.slice(0, S.antal));
     const klar = iOrden(S), n = sidst.length, q = $("filter").value.trim();
+    skelet(S.arbejder && !n && !S.fejl && !klar);
     const antal = tal(n) + (n === 1 ? " clip" : " clips");
     if (S.fejl) visStatus(S.fejl, true);
     else if (S.henterAlt) visStatus(antal + ", henter alle. Nået tilbage til " + dato(S.bag.kant));
@@ -532,13 +881,14 @@
     b.textContent = S.fejl ? "Prøv igen" : S.henterAlt ? "Stop" : "Hent alle clips";
   }
 
-  const taetPaa = () => $("mere").getBoundingClientRect().top < innerHeight + 900;
+  const taetPaa = () => !sidst.length || $("mere").getBoundingClientRect().top < innerHeight + 900;
 
   // Fylder siden op, efterhånden som man scroller
   async function fyld(alt) {
     const s = S;
     if (!s || s.arbejder) return;
     s.arbejder = true; s.henterAlt = !!alt; s.fejl = ""; s.pause = false;
+    if (!sidst.length) tegn();
     let tomme = 0;
     try {
       while (s === S && !iOrden(s)) {
@@ -617,37 +967,54 @@
     return b;
   }
 
-  function visSeneste() {
+  // Bruges både på forsiden og når man trykker på kanalnavnet
+  function soegeboks(form, felt, ud, tomt) {
+    let n = 0, ur;
+    const vis = l => { ud.replaceChildren(...l); ud.hidden = !l.length; };
+    const nulstil = () => { n++; clearTimeout(ur); felt.value = ""; vis(tomt()); };
+    felt.oninput = () => {
+      const min = ++n, q = rens(felt.value);
+      clearTimeout(ur);
+      if (!q) { vis(tomt()); return; }
+      if (!token) return;
+      ur = setTimeout(async () => {
+        let l;
+        try {
+          l = (await helix("search/channels?first=12&query=" + encodeURIComponent(q))).data;
+          l.sort((a, b) => (b.broadcaster_login === q) - (a.broadcaster_login === q));      // præcist match først
+          l = l.map(k => kanalRaekke({ login: k.broadcaster_login, navn: k.display_name, billede: k.thumbnail_url, spil: k.game_name, live: k.is_live }));
+          if (!l.length) l = [lav("p", "", "Ingen kanaler fundet.")];
+        } catch { l = [lav("p", "", "Søgningen fejlede. Tryk Vis clips for at åbne kanalen direkte.")]; }
+        if (min === n) vis(l);
+      }, 220);
+    };
+    form.onsubmit = e => {
+      e.preventDefault();
+      if (!rens(felt.value)) { felt.focus(); return; }
+      n++; clearTimeout(ur);
+      skiftKanal(felt.value);
+    };
+    // Pil op og ned går gennem forslagene
+    form.parentElement.addEventListener("keydown", e => {
+      if (e.key !== "ArrowDown" && e.key !== "ArrowUp") return;
+      const l = [felt, ...ud.querySelectorAll("button")], i = l.indexOf(document.activeElement);
+      if (i < 0 || l.length < 2) return;
+      e.preventDefault();
+      l[Math.max(0, Math.min(l.length - 1, i + (e.key === "ArrowDown" ? 1 : -1)))].focus();
+    });
+    return nulstil;
+  }
+
+  const nulstilSoeg = soegeboks($("soegform"), $("soegefelt"), $("forslag"), () => {
     const l = seneste();
-    $("forslag").replaceChildren(...l.length ? l.map(kanalRaekke) : [lav("p", "", token ? "Skriv et navn for at søge i alle Twitch-kanaler." : "Skriv kanalens navn, og tryk Vis clips.")]);
-  }
+    return l.length ? l.map(kanalRaekke) : [lav("p", "", token ? "Skriv et navn for at søge i alle Twitch-kanaler." : "Skriv kanalens navn, og tryk Vis clips.")];
+  });
+  const nulstilHjem = soegeboks($("hjemform"), $("hjemfelt"), $("hjemforslag"), () => []);
+  $("hjem").addEventListener("keydown", e => { if (e.key === "Escape") { nulstilHjem(); $("hjemfelt").focus(); } });
+  addEventListener("pointerdown", e => { if (!e.target.closest(".soegning")) $("hjemforslag").hidden = true; });
+  $("hjemfelt").onfocus = () => { if ($("hjemfelt").value && $("hjemforslag").children.length) $("hjemforslag").hidden = false; };
 
-  function aabnSoeg() {
-    $("soegefelt").value = "";
-    visSeneste();
-    $("soeg").showModal();
-    $("soegefelt").focus();
-  }
-
-  let soegNr = 0, ur;
-  $("soegefelt").oninput = () => {
-    const min = ++soegNr, q = rens($("soegefelt").value);
-    clearTimeout(ur);
-    if (!q) { visSeneste(); return; }
-    if (!token) return;
-    ur = setTimeout(async () => {
-      let ud;
-      try {
-        const l = (await helix("search/channels?first=12&query=" + encodeURIComponent(q))).data;
-        l.sort((a, b) => (b.broadcaster_login === q) - (a.broadcaster_login === q));      // præcist match først
-        ud = l.map(k => kanalRaekke({ login: k.broadcaster_login, navn: k.display_name, billede: k.thumbnail_url, spil: k.game_name, live: k.is_live }));
-        if (!ud.length) ud = [lav("p", "", "Ingen kanaler fundet.")];
-      } catch { ud = [lav("p", "", "Søgningen fejlede. Tryk Vis clips for at åbne kanalen direkte.")]; }
-      if (min === soegNr) $("forslag").replaceChildren(...ud);
-    }, 250);
-  };
-  $("soegform").onsubmit = e => { e.preventDefault(); skiftKanal($("soegefelt").value); };
-  $("soeg").onclose = () => { soegNr++; clearTimeout(ur); };
+  function aabnSoeg() { nulstilSoeg(); $("soeg").showModal(); $("soegefelt").focus(); }
   $("soeg").onclick = e => { if (e.target === $("soeg")) $("soeg").close(); };
   $("navn").onclick = aabnSoeg;
 
@@ -659,7 +1026,9 @@
     $("liste").replaceChildren();
     tegn(); fyld();
   };
-  $("periode").onchange = nyVisning;
+  $("hjemknap").onclick = () => gaaTil("");
+  addEventListener("resize", flytPille);
+  document.fonts?.ready.then(flytPille);
   $("filter").oninput = () => { if (S) { S.antal = 60; tegn(); fyld(); } };
   $("tilfaeldig").onclick = () => { if (sidst.length) afspil(sidst[Math.floor(Math.random() * sidst.length)]); };
   $("alle").onclick = () => {
@@ -671,11 +1040,11 @@
     if (S.antal < sidst.length) { S.antal += 60; tegnKort(sidst.slice(0, S.antal)); }
     else if (!S.fejl && !S.pause) fyld();
   }, { passive: true });
-  addEventListener("popstate", () => aabnKanal(kanalIAdressen()));
+  addEventListener("popstate", () => { $("soeg").close(); $("afspil").close(); glid(rute); });
 
   laesSvar();
   visLogin();
-  aabnKanal(kanalIAdressen());
+  rute();
   valider();
   setInterval(valider, 3600000);
 })();
