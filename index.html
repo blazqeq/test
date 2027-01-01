@@ -70,8 +70,14 @@
   #hjemforslag :focus-visible { outline-color: var(--tekst); }
   #forside h2 { font-size: 1.45rem; letter-spacing: -.015em; line-height: 1.2; margin-bottom: 14px; }
 
-  .bjaelke nav { display: flex; gap: 2px; margin-left: -14px; }
-  .bjaelke nav [aria-current] { background: rgb(4 18 28 / .14); }
+  #tal { display: flex; flex-wrap: wrap; justify-content: center; gap: 2px 4px; font-weight: 600; font-variant-numeric: tabular-nums; }
+  #tal > * { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 14px; border: 0; border-radius: 22px; background: none; color: inherit; }
+  #tal button:hover { background: rgb(4 18 28 / .12); }
+  #tal > *::before { content: ""; width: 9px; height: 9px; border-radius: 50%; background: var(--paa-blaa); }
+  #tal #livetal::before { background: #c4001a; animation: puls 2s ease-in-out infinite; }
+  .bjaelke nav { display: flex; align-items: center; gap: 6px; }
+  #onlinetal { display: inline-flex; align-items: center; gap: 9px; min-height: 34px; padding: 0 14px; border-radius: 17px; background: var(--paa-blaa); color: #fff; font-size: .95rem; font-weight: 500; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  #onlinetal::after { content: ""; width: 9px; height: 9px; border-radius: 50%; background: #6fcf7c; }
   /* ---- Live ---- */
   .livetop { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 12px; }
   #forside .livetop h2 { flex: 1 1 auto; margin: 0 14px 0 0; }
@@ -215,8 +221,14 @@
   .styr :disabled { opacity: .4; cursor: default; }
 
   @media (max-width: 640px) {
-    .bjaelke .knap { padding-inline: 12px; }
-    .bjaelke nav { margin-left: -10px; }
+    .bjaelke { flex-wrap: wrap; }
+    #tal { order: 3; width: 100%; }
+    #tal > * { padding: 0 8px; }
+    .bjaelke { gap: 4px; }
+    .bjaelke nav { gap: 2px; }
+    .bjaelke .knap { padding-inline: 10px; }
+    #hjemknap svg { display: none; }
+    #onlinetal { padding: 0 12px; }
     .linje { position: static; }
     #livefilter { flex: 1 1 100%; }
     .sorter { width: 100%; }
@@ -231,7 +243,10 @@
 <header>
   <div class="ramme">
     <div class="bjaelke">
-      <nav aria-label="Sider"><button class="knap stille" type="button" id="hjemknap"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11 12 4l8 7v9h-5v-6H9v6H4z"/></svg>Forside</button></nav>
+      <nav aria-label="Sider"><span id="onlinetal" hidden></span><button class="knap stille" type="button" id="hjemknap"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11 12 4l8 7v9h-5v-6H9v6H4z"/></svg>Forside</button></nav>
+      <div id="tal">
+        <button type="button" id="livetal" title="Se, hvem der er live" hidden></button>
+      </div>
       <div id="login"></div>
     </div>
     <div id="hjem" hidden>
@@ -378,6 +393,7 @@
   const tal = n => n.toLocaleString("da-DK");
   const spilletid = s => { s = Math.round(s); return Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0"); };
   const dato = d => new Date(d).toLocaleDateString("da-DK", { day: "numeric", month: "short", year: "numeric" });
+  const ONLINE_SERVER = "wss://broker.emqx.io:8084/mqtt";   // gratis, offentlig server, der tæller hvem der er på siden
   const MIN = 60000, DAG = 86400000;
 
   // ===== Login =====
@@ -480,9 +496,11 @@
     const login = kanalIAdressen();
     $("hjem").hidden = $("forside").hidden = !!login;
     $("kanaltop").hidden = !login;
-    $("hjemknap").style.visibility = login ? "" : "hidden";
+    $("hjemknap").hidden = !login;
     lukKalender();
     if (login) aabnKanal(login); else visForside();
+    if (!token) $("livetal").hidden = true;
+    else if (login && Date.now() - liveTid > 2 * MIN) opdaterLive();
   }
 
   // ===== Forside =====
@@ -522,6 +540,8 @@
       }
     } catch { return; }      // forsiden virker fint uden listen
     liveListe = [...l.values()];
+    $("livetal").hidden = !token;
+    $("livetal").textContent = tal(liveListe.length) + (liveListe.length === 1 ? " dansk streamer live nu" : " danske streamere live nu");
     if (min === nr && !$("forside").hidden) tegnLive();
   }
 
@@ -574,9 +594,14 @@
   }
   $("livefilter").oninput = () => { liveKategori = ""; tegnLive(); };
   $("livesort").onchange = tegnLive;
-  setInterval(() => {      // frisk liste hvert andet minut, når forsiden er fremme
-    if (token && !document.hidden && !$("forside").hidden && !$("livevindue").open && Date.now() - liveTid > 2 * MIN) opdaterLive();
+  setInterval(() => {      // frisk liste hvert andet minut
+    if (token && !document.hidden && !$("livevindue").open && Date.now() - liveTid > 2 * MIN) opdaterLive();
   }, 15000);
+
+  $("livetal").onclick = () => {
+    if (kanalIAdressen()) gaaTil(location.pathname);
+    setTimeout(() => $("livedel").scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" }), 450);
+  };
 
   // Pop op med streamen og chatten
   let set = null, chat = hent("localStorage", "clips_chat") !== "fra";
@@ -1224,11 +1249,89 @@
   addEventListener("popstate", () => { $("soeg").close(); $("afspil").close(); $("livevindue").close(); glid(rute); });
 
   for (const k of ["clips_danmark", "clips_skjulte", "clips_egne"]) gem("localStorage", k, null);      // rester fra en tidligere udgave
+  // ===== Online på siden =====
+  // Alle, der har siden åben, siger "her" hvert 30. sekund på en fælles kanal, og hver browser tæller, hvem den hører.
+  // Der sendes kun et tilfældigt id, intet om hvem man er, eller hvad man ser.
+  function taelOnline() {
+    if (!location.protocol.startsWith("http")) return;
+    const nytId = () => Array.from(crypto.getRandomValues(new Uint8Array(8)), b => b.toString(16).padStart(2, "0")).join("");
+    let mig = hent("localStorage", "clips_id");
+    if (!/^[0-9a-f]{16}$/.test(mig || "")) { mig = nytId(); gem("localStorage", "clips_id", mig); }
+    const rum = "twitch-clips-online/" + (location.host + location.pathname).replace(/[^a-z0-9.-]/gi, "_") + "/";
+    const set = new Map();      // id -> sidst hørt
+    const ind = new TextEncoder(), ud = new TextDecoder();
+    let ws, klar = false, vent = 2000, rest = new Uint8Array(0), svarer = false;
+
+    // MQTT 3.1.1, kun det, der er brug for
+    const felt = t => { const b = ind.encode(t); return [b.length >> 8, b.length & 255, ...b]; };
+    const pakke = (type, krop) => {
+      const l = [type];
+      let n = krop.length;
+      do { l.push((n & 127) | (n > 127 ? 128 : 0)); n >>= 7; } while (n);
+      if (ws.readyState === 1) ws.send(new Uint8Array([...l, ...krop]));
+    };
+    const sig = ord => pakke(0x30, [...felt(rum + mig), ...ind.encode(ord)]);
+
+    function vis() {
+      const nu = Date.now();
+      for (const [id, t] of set) if (nu - t > 100000) set.delete(id);
+      set.set(mig, nu);
+      $("onlinetal").hidden = !klar;
+      $("onlinetal").textContent = tal(set.size) + " på siden lige nu";
+    }
+
+    function modtag(type, d) {
+      if (type === 2) {      // forbundet
+        if (d[1] !== 0) { ws.close(); return; }
+        vent = 2000;
+        pakke(0x82, [0, 1, ...felt(rum + "+"), 0]);
+      } else if (type === 9) {      // lytter nu
+        sig("hej");
+        setTimeout(() => { if (ws.readyState === 1) { klar = true; vis(); } }, 2500);      // giv de andre tid til at svare
+      } else if (type === 3) {
+        const n = d[0] * 256 + d[1], id = ud.decode(d.subarray(2, 2 + n)).slice(rum.length), ord = ud.decode(d.subarray(2 + n));
+        if (!/^[0-9a-f]{16}$/.test(id) || id === mig && ord !== "farvel") return;
+        if (ord === "farvel") { set.delete(id); if (id === mig) sig("her"); }      // en anden fane med samme id blev lukket
+        else if (set.size < 5000) set.set(id, Date.now());
+        if (ord === "hej" && !svarer) { svarer = true; setTimeout(() => { svarer = false; sig("her"); }, Math.random() * 1800); }
+        if (klar) vis();
+      }
+    }
+
+    function forbind() {
+      try { ws = new WebSocket(ONLINE_SERVER, "mqtt"); } catch { return; }
+      ws.binaryType = "arraybuffer";
+      // Går forbindelsen ned, siger serveren selv "farvel" for os
+      ws.onopen = () => pakke(0x10, [...felt("MQTT"), 4, 0x06, 0, 100, ...felt("clips-" + nytId()), ...felt(rum + mig), ...felt("farvel")]);
+      ws.onmessage = e => {
+        const ny = new Uint8Array(e.data), b = new Uint8Array(rest.length + ny.length);
+        b.set(rest); b.set(ny, rest.length);
+        let i = 0;
+        while (i + 1 < b.length) {
+          let n = 0, skift = 0, j = i + 1, x;
+          do { x = b[j++]; n += (x & 127) * 2 ** skift; skift += 7; } while (x & 128 && j < b.length);
+          if (x & 128 || j + n > b.length) break;      // resten af beskeden er ikke kommet endnu
+          modtag(b[i] >> 4, b.subarray(j, j + n));
+          i = j + n;
+        }
+        rest = b.slice(i);
+      };
+      ws.onclose = () => {
+        klar = false; rest = new Uint8Array(0); set.clear();
+        $("onlinetal").hidden = true;
+        setTimeout(forbind, vent); vent = Math.min(vent * 2, 5 * MIN);
+      };
+    }
+    setInterval(() => { if (klar) { sig("her"); vis(); } }, 30000);
+    forbind();
+  }
+
   laesSvar();
   visLogin();
   rute();
   valider();
   setInterval(valider, 3600000);
+  taelOnline();
 })();
 </script>
 </body>
