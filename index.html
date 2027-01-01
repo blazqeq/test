@@ -47,7 +47,6 @@
   header .stille { background: none; color: inherit; padding-inline: 14px; }
   header .stille:hover { background: rgb(4 18 28 / .12); opacity: 1; }
   .bjaelke .knap { display: inline-flex; align-items: center; gap: 8px; }
-  #hjemknap { margin-left: -14px; }
   .kanal { display: flex; align-items: center; gap: clamp(14px, 2vw, 24px); padding-block: 6px 26px; }
   .kanal > img { width: clamp(60px, 8vw, 96px); aspect-ratio: 1; border-radius: 50%; flex: none; }
   .kanal > div { flex: 1; min-width: 0; }
@@ -76,6 +75,60 @@
   #senesteliste button:hover { background: var(--kant); }
   #senesteliste img { width: 42px; height: 42px; border-radius: 50%; }
   #senesteliste button:not(:has(img)) { padding-left: 20px; }
+
+  .bjaelke nav { display: flex; gap: 2px; margin-left: -14px; }
+  .bjaelke nav [aria-current] { background: rgb(4 18 28 / .14); }
+  #dkkort { display: flex; flex-wrap: wrap; align-items: center; gap: 18px 28px; width: 100%; padding: clamp(20px, 3vw, 34px); border: 0; border-radius: 28px; background: var(--tekst); color: var(--bund); text-align: left; }
+  #dkkort:hover { transform: translateY(-2px); }
+  #dkkort > span:first-child { flex: 1 1 300px; }
+  #dkkort b { display: block; font-size: clamp(1.5rem, 3.2vw, 2.3rem); line-height: 1.08; letter-spacing: -.025em; font-weight: 700; margin-bottom: 6px; }
+  #dkhoveder { display: flex; padding-left: 14px; }
+  #dkhoveder img { width: clamp(46px, 5vw, 64px); aspect-ratio: 1; border-radius: 50%; margin-left: -14px; border: 3px solid var(--tekst); }
+
+  /* ---- Live ---- */
+  .livetop { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 12px; }
+  #forside .livetop h2 { flex: 1 1 auto; margin: 0 14px 0 0; }
+  #livefilter { flex: 0 1 340px; min-width: 0; }
+  #livesort { appearance: none; padding-right: 44px; font-weight: 500; cursor: pointer; background: var(--flade) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%237f95a1' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m5 9 7 7 7-7'/%3E%3C/svg%3E") no-repeat right 18px center / 15px; }
+  #livekat { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 22px; }
+  #livekat button { min-height: 44px; padding: 0 16px; border: 0; border-radius: 22px; background: var(--flade); font-weight: 500; }
+  #livekat button:hover { background: var(--kant); }
+  #livekat button small { margin-left: 7px; font-size: .9em; color: var(--svag); font-variant-numeric: tabular-nums; }
+  #livekat [aria-pressed=true], #livekat [aria-pressed=true]:hover { background: var(--tekst); color: var(--bund); }
+  #livekat [aria-pressed=true] small { color: inherit; }
+  #livekat .flere { background: none; text-decoration: underline; text-underline-offset: 3px; }
+  #livetomt { color: var(--svag); }
+
+  #livevindue { width: min(1560px, calc(100vw - 24px)); max-width: none; overflow: hidden; }
+  #livevindue:not(.medchat) { width: min(1560px, calc(100vw - 24px), calc((100dvh - 120px) * 16 / 9)); }
+  #skaerm { display: grid; }
+  .medchat #skaerm { grid-template-columns: minmax(0, 1fr) 340px; }
+  #livevideo { aspect-ratio: 16/9; background: #000; max-height: calc(100dvh - 120px); width: 100%; }
+  #livechat { position: relative; background: #18181b; }
+  #skaerm iframe { width: 100%; height: 100%; border: 0; display: block; }
+  #livechat iframe { position: absolute; inset: 0; }
+  @media (max-width: 900px) {
+    .medchat #skaerm { grid-template-columns: 1fr; }
+    #livechat { height: max(220px, calc(100dvh - 56vw - 230px)); }
+  }
+
+  /* ---- Danmark ---- */
+  #visning { display: inline-flex; gap: 4px; margin-top: 14px; padding: 4px; border-radius: 26px; background: rgb(4 18 28 / .14); }
+  #visning button { min-height: 44px; padding: 0 18px; border: 0; border-radius: 22px; background: none; color: inherit; font-weight: 600; }
+  #visning [aria-pressed=true] { background: var(--paa-blaa); color: #fff; }
+  #streamere { padding-top: 14px; }
+  #streamere .felt { width: 100%; max-width: 560px; display: block; }
+  #streamere > p { margin-block: 14px 18px; color: var(--svag); }
+  #tilfoej { margin-bottom: 20px; }
+  #folk { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 230px), 1fr)); gap: 10px; }
+  .person { display: flex; align-items: center; border-radius: 30px; background: var(--flade); animation: op .3s ease-out backwards; }
+  .person:hover { background: var(--kant); }
+  .person button { border: 0; background: none; min-height: 60px; }
+  .person button:first-child { flex: 1; min-width: 0; display: flex; align-items: center; gap: 12px; padding: 6px 0 6px 7px; border-radius: 30px; text-align: left; font-weight: 600; }
+  .person span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .person img { width: 46px; height: 46px; border-radius: 50%; flex: none; }
+  .person button:last-child { width: 46px; border-radius: 30px; color: var(--svag); font-size: 1.3rem; line-height: 1; }
+  .person button:last-child:hover { color: var(--tekst); }
 
   /* ---- Værktøjslinje ---- */
   .linje { position: sticky; top: 0; z-index: 2; background: var(--bund); }
@@ -193,7 +246,10 @@
   .styr :disabled { opacity: .4; cursor: default; }
 
   @media (max-width: 640px) {
+    .bjaelke .knap { padding-inline: 12px; }
+    .bjaelke nav { margin-left: -10px; }
     .linje { position: static; }
+    #livefilter { flex: 1 1 100%; }
     .sorter { width: 100%; }
     .periode, #periode { width: 100%; }
     #kalender { width: 100%; flex-direction: column; }
@@ -206,7 +262,7 @@
 <header>
   <div class="ramme">
     <div class="bjaelke">
-      <button class="knap stille" type="button" id="hjemknap"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11 12 4l8 7v9h-5v-6H9v6H4z"/></svg>Forside</button>
+      <nav aria-label="Sider"><button class="knap stille" type="button" id="hjemknap"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11 12 4l8 7v9h-5v-6H9v6H4z"/></svg>Forside</button><button class="knap stille" type="button" id="dkknap">Danmark</button></nav>
       <div id="login"></div>
     </div>
     <div id="hjem" hidden>
@@ -225,6 +281,7 @@
         <h1><button id="navn" type="button" aria-haspopup="dialog" title="Skift kanal"><span></span>
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><circle cx="10" cy="10" r="6.5"/><path d="m15 15 6 6"/></svg></button></h1>
         <p id="under">Tryk på navnet for at finde en anden kanal</p>
+        <div id="visning" role="group" aria-label="Vis" hidden><button type="button" data-vis="clips">Clips</button><button type="button" data-vis="streamere">Streamere</button></div>
       </div>
     </div>
   </div>
@@ -260,8 +317,24 @@
   <div id="besked" hidden></div>
   <p id="status" role="status"></p>
   <div id="forside" hidden>
+    <section><button type="button" id="dkkort"><span><b>Clips fra hele Danmark</b>De bedste clips fra alle de danske streamere, samlet ét sted</span><span id="dkhoveder"></span></button></section>
     <section id="senestedel"><h2>Hop tilbage til</h2><div id="senesteliste"></div></section>
-    <section id="livedel" hidden><h2>Danske kanaler, der er live nu</h2><div class="net" id="live"></div></section>
+    <section id="livedel" hidden>
+      <div class="livetop">
+        <h2>Danske kanaler, der er live nu</h2>
+        <input class="felt" id="livefilter" type="search" placeholder="Søg efter streamer eller kategori" aria-label="Søg i livekanaler">
+        <select class="felt" id="livesort" aria-label="Sortér livekanaler"><option value="seere">Flest seere</option><option value="ny">Lige gået live</option><option value="navn">Navn, A til Å</option></select>
+      </div>
+      <div id="livekat" role="group" aria-label="Kategorier"></div>
+      <div class="net" id="live"></div>
+      <p id="livetomt" role="status"></p>
+    </section>
+  </div>
+  <div id="streamere" hidden>
+    <input class="felt" id="folkfilter" type="search" placeholder="Find eller tilføj en streamer" aria-label="Find eller tilføj en streamer" autocomplete="off" autocapitalize="none" spellcheck="false">
+    <p id="folkstatus" role="status"></p>
+    <button class="knap" type="button" id="tilfoej" hidden></button>
+    <div id="folk"></div>
   </div>
   <div class="net" id="liste"></div>
   <div class="net" id="skelet" hidden></div>
@@ -276,6 +349,19 @@
   <div id="forslag" class="forslag"></div>
 </dialog>
 
+<dialog id="livevindue" aria-labelledby="livenavn">
+  <div id="skaerm"><div id="livevideo"></div><div id="livechat" hidden></div></div>
+  <div class="info">
+    <div><h2 id="livenavn"></h2><p id="liveinfo"></p></div>
+    <div class="styr">
+      <button type="button" id="liveclips"></button>
+      <button type="button" id="chatknap"></button>
+      <a id="livetwitch" target="_blank" rel="noopener">Twitch</a>
+      <button type="button" id="liveluk">Luk</button>
+    </div>
+  </div>
+</dialog>
+
 <dialog id="afspil" aria-labelledby="titel">
   <div id="video"></div>
   <div class="info">
@@ -283,6 +369,7 @@
     <div class="styr">
       <button type="button" id="forrige">Forrige</button>
       <button type="button" id="naeste">Næste</button>
+      <button type="button" id="flerefra" hidden></button>
       <button type="button" id="kopier">Kopiér link</button>
       <a id="paatwitch" target="_blank" rel="noopener">Twitch</a>
       <button type="button" id="luk">Luk</button>
@@ -296,6 +383,16 @@
   const FORSLAG = "jaxstyle";                                // vises på forsiden, til man selv har besøgt en kanal
   const CLIENT_ID = "57dijgorv9rygiyxumu9669vacmocl";        // samme Twitch-app som på blazqeq.github.io/test
   const REDIRECT = location.origin + location.pathname;      // skal stå i Twitch-konsollen under "OAuth Redirect URLs"
+
+  // Danmark: disse er altid med. Resten finder siden selv på Twitch ud fra sproget dansk.
+  const DANSKE = `jaxstyle sondergaardlol marckozhd mariuscow refsgaarddk bendsen jewski05 lokelundd bantex__ jkfifa kian26xx
+    viggomagiccc lykkeograsmus connieheinz gram roastedtoast haugestein_ lassebaekkelund_ danielmerrild bimsefifa wendelbolol
+    klausjensen9000 fedesvinsejer ellahdk retake coachdp gexyt zeeth nadjapedersen andreashaugedk icebergcsgo dolkovich merns
+    dinschullefar kennenlegend brosboel anizuq missdk djvejnaa djskoge hiea brianbenny_ mariewatson mat_ theslowcss bruhliver
+    jaxmedcaps palle19oo zopapefro beami wonderbai mexidk rh_original westreamprime hawanimedia danskespilpoker itsmidat
+    tudikovin xbiggie slackmusic frygten turnupdkogfemila lalle21cs iamboppie onlyhjort zooda amageresport malenehb
+    gamergrannydk julie_danish dyee_twitch mkiq_cs kz246 heyimzero_ jackstermc007 wipspeed unbit frkblueeyes patr662e`.trim().split(/\s+/);
+  const MAKS_KANALER = 500;      // så mange danske kanaler hentes der clips fra (Twitch tillader ca. 800 kald i minuttet)
 
   // Vises på jaxstyle, når man ikke er logget ind: [id, titel, klippet af, ca. visninger, sekunder]
   const UDPLUK = [
@@ -342,7 +439,7 @@
   function logInd() {
     const state = Array.from(crypto.getRandomValues(new Uint8Array(16)), b => b.toString(16).padStart(2, "0")).join("");
     gem("sessionStorage", "twitch_state", state);
-    gem("sessionStorage", "clips_kanal", kanalIAdressen());
+    gem("sessionStorage", "clips_side", location.search);
     location.href = "https://id.twitch.tv/oauth2/authorize?" + new URLSearchParams({
       response_type: "token", client_id: CLIENT_ID, redirect_uri: REDIRECT, scope: "", state
     });
@@ -367,9 +464,9 @@
     const svar = new URLSearchParams(location.hash.slice(1)), q = new URLSearchParams(location.search);
     const nyt = svar.get("access_token");
     if (!nyt && !q.has("error")) return;
-    const forventet = hent("sessionStorage", "twitch_state"), kanal = hent("sessionStorage", "clips_kanal") || "";
+    const forventet = hent("sessionStorage", "twitch_state"), side = hent("sessionStorage", "clips_side") || "";
     gem("sessionStorage", "twitch_state", null);
-    history.replaceState(null, "", adresse(kanal));      // fjerner token fra adresselinjen
+    history.replaceState(null, "", location.pathname + side);      // fjerner token fra adresselinjen
     if (!nyt) loginFejl = "Login blev afbrudt.";
     else if (!forventet || svar.get("state") !== forventet) loginFejl = "Login kunne ikke bekræftes. Prøv igen.";
     else { token = nyt; gem("localStorage", "twitch_token", nyt); }
@@ -394,7 +491,7 @@
       const r = await fetch("https://api.twitch.tv/helix/" + sti, { signal, headers: { Authorization: "Bearer " + token, "Client-Id": CLIENT_ID } });
       if (r.ok) return r.json();
       if (r.status === 401) { if (token) glem("Dit login er udløbet. Log ind igen."); throw new DOMException("", "AbortError"); }
-      if ((r.status === 429 || r.status >= 500) && forsoeg < 5) {      // for mange kald: vent og prøv igen
+      if ((r.status === 429 || r.status >= 500) && forsoeg < 9) {      // for mange kald: vent og prøv igen
         await new Promise(ok => setTimeout(ok, 2000 * (forsoeg + 1)));
         signal?.throwIfAborted();
         continue;
@@ -408,19 +505,21 @@
   const kanalIAdressen = () => rens(new URLSearchParams(location.search).get("kanal") || "") .trim();
   const adresse = k => location.pathname + (k ? "?kanal=" + encodeURIComponent(k) : "");
 
-  let kanal = null;                 // kanalen fra Twitch
+  const DK = "?land=dk", erDanmark = () => new URLSearchParams(location.search).get("land") === "dk";
+
+  let kanal = null;                 // kanalen fra Twitch, eller Danmark
   let S = null;                     // alt om den aktuelle visning
   let sort = "sete", nr = 0;
 
   function skiftKanal(login) {
     login = rens(login);
     if (!login) return;
-    $("soeg").close();
-    gaaTil(login);
+    $("soeg").close(); $("afspil").close(); $("livevindue").close();
+    gaaTil(adresse(login));
   }
 
-  function gaaTil(login) {
-    if (login !== kanalIAdressen()) history.pushState(null, "", adresse(login));
+  function gaaTil(url) {
+    if (url !== location.pathname + location.search) history.pushState(null, "", url);
     glid(() => { rute(); scrollTo(0, 0); });
   }
 
@@ -432,12 +531,14 @@
   }
 
   function rute() {
-    const login = kanalIAdressen();
-    $("hjem").hidden = $("forside").hidden = !!login;
-    $("kanaltop").hidden = !login;
-    $("hjemknap").style.visibility = login ? "" : "hidden";
+    const dk = erDanmark(), login = dk ? "" : kanalIAdressen(), hjem = !dk && !login;
+    $("hjem").hidden = $("forside").hidden = !hjem;
+    $("kanaltop").hidden = hjem;
+    hjem ? $("hjemknap").setAttribute("aria-current", "page") : $("hjemknap").removeAttribute("aria-current");
+    dk ? $("dkknap").setAttribute("aria-current", "page") : $("dkknap").removeAttribute("aria-current");
+    $("streamere").hidden = $("visning").hidden = true;
     lukKalender();
-    if (login) aabnKanal(login); else visForside();
+    if (dk) visDanmark(); else if (login) aabnKanal(login); else visForside();
   }
 
   // ===== Forside =====
@@ -447,10 +548,11 @@
     S = null; kanal = null;
     document.title = "Twitch clips";
     $("linje").hidden = $("alle").hidden = $("besked").hidden = true;
-    $("livedel").hidden = !$("live").children.length || !token;
+    if (token && liveListe.length) tegnLive(); else $("livedel").hidden = true;
     $("liste").replaceChildren();
     skelet(false); visStatus("");
     nulstilHjem();
+    $("dkhoveder").replaceChildren(...danmark.slice(0, 7).filter(k => k.billede.startsWith("https://")).map(k => { const i = lav("img"); i.src = k.billede; i.alt = ""; return i; }));
     const l = seneste();
     $("senestedel").firstElementChild.textContent = l.length ? "Hop tilbage til" : "Prøv med";
     $("senesteliste").replaceChildren(...(l.length ? l : [{ login: FORSLAG, navn: FORSLAG }]).map(k => {
@@ -466,21 +568,263 @@
       return;
     }
     if (matchMedia("(hover: hover)").matches) $("hjemfelt").focus({ preventScroll: true });
-    try {
-      const d = (await helix("streams?language=da&first=12")).data;
-      if (min !== nr) return;
-      $("live").replaceChildren(...d.map((k, i) => {
-        const b = knap(undefined, "clip", () => skiftKanal(k.user_login)), ramme = lav("span", "billede"), img = lav("img");
-        b.style.animationDelay = i * 25 + "ms";
-        img.alt = ""; img.loading = "lazy"; img.src = k.thumbnail_url.replace("{width}", "640").replace("{height}", "360");
-        img.onerror = () => img.remove();
-        ramme.append(img, lav("span", "tid", tal(k.viewer_count) + (k.viewer_count === 1 ? " seer" : " seere")));
-        b.append(ramme, lav("b", "", k.user_name), lav("small", "", k.game_name || "Live"));
-        return b;
-      }));
-      $("livedel").hidden = !d.length;
-    } catch {}      // forsiden virker fint uden listen
+    opdaterLive();
   }
+
+  // ===== Live lige nu =====
+  let liveListe = [], liveKategori = "", alleKat = false, liveTid = 0;
+
+  async function opdaterLive() {
+    const min = nr, l = new Map();
+    liveTid = Date.now();
+    try {
+      let efter = "";
+      for (let i = 0; i < 8; i++) {
+        const r = await helix("streams?language=da&first=100" + (efter && "&after=" + encodeURIComponent(efter)));
+        for (const k of r.data) l.set(k.user_id, k);
+        efter = r.pagination?.cursor;
+        if (!efter || !r.data.length) break;
+      }
+    } catch { return; }      // forsiden virker fint uden listen
+    liveListe = [...l.values()];
+    if (min === nr && !$("forside").hidden) tegnLive();
+  }
+
+  function tegnLive() {
+    $("livedel").hidden = !liveListe.length;
+    const q = $("livefilter").value.trim().toLowerCase(), navn = k => k.game_name || "Uden kategori";
+    const fundet = liveListe.filter(k => !q || (k.user_name + " " + k.user_login + " " + navn(k) + " " + k.title).toLowerCase().includes(q));
+
+    const antal = new Map();
+    for (const k of fundet) antal.set(navn(k), (antal.get(navn(k)) || 0) + 1);
+    if (liveKategori && !antal.has(liveKategori)) antal.set(liveKategori, 0);
+    const kat = [...antal].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0], "da"));
+    const vis = alleKat ? kat : kat.filter((k, i) => i < 10 || k[0] === liveKategori);
+    const pille = (v, tekst, n) => {
+      const b = knap(tekst, "", () => { liveKategori = v; tegnLive(); [...$("livekat").children].find(x => x.kat === v)?.focus(); });
+      b.kat = v; b.append(lav("small", "", tal(n)));
+      b.setAttribute("aria-pressed", liveKategori === v);
+      return b;
+    };
+    $("livekat").replaceChildren(pille("", "Alle", fundet.length), ...vis.map(([k, n]) => pille(k, k, n)));
+    if (kat.length > 10) $("livekat").append(knap(alleKat ? "Vis færre" : "Vis alle " + kat.length + " kategorier", "flere", () => { alleKat = !alleKat; tegnLive(); $("livekat").lastChild.focus(); }));
+
+    const l = fundet.filter(k => !liveKategori || navn(k) === liveKategori).sort({
+      seere: (a, b) => b.viewer_count - a.viewer_count,
+      ny: (a, b) => Date.parse(b.started_at) - Date.parse(a.started_at),
+      navn: (a, b) => a.user_name.localeCompare(b.user_name, "da")
+    }[$("livesort").value]);
+    const gamle = new Map([...$("live").children].map(k => [k.dataset.id, k]));
+    $("live").replaceChildren(...l.map((k, i) => {
+      let b = gamle.get(k.user_id);
+      if (!b) {
+        b = knap(undefined, "clip"); b.dataset.id = k.user_id;
+        b.style.animationDelay = Math.min(i, 12) * 22 + "ms";
+        const ramme = lav("span", "billede"), img = lav("img");
+        img.alt = ""; img.loading = "lazy";
+        img.onerror = () => { img.hidden = true; }; img.onload = () => { img.hidden = false; };
+        ramme.append(img, lav("span", "tid"));
+        b.append(ramme, lav("b"), lav("small"));
+      } else b.style.animation = "none";
+      const url = k.thumbnail_url.replace("{width}", "640").replace("{height}", "360") + "?t=" + Math.floor(liveTid / 60000), img = b.querySelector("img");
+      if (url.startsWith("https://") && img.src !== url) img.src = url;
+      b.onclick = () => visLive(k);
+      b.querySelector(".tid").textContent = tal(k.viewer_count) + (k.viewer_count === 1 ? " seer" : " seere");
+      b.querySelector("b").textContent = k.user_name;
+      b.querySelector("small").textContent = navn(k);
+      b.title = k.title;
+      return b;
+    }));
+    $("livetomt").textContent = l.length ? "" : "Ingen, der er live, passer til søgningen";
+  }
+  $("livefilter").oninput = () => { liveKategori = ""; tegnLive(); };
+  $("livesort").onchange = tegnLive;
+  setInterval(() => {      // frisk liste hvert andet minut, når forsiden er fremme
+    if (token && !document.hidden && !$("forside").hidden && !$("livevindue").open && Date.now() - liveTid > 2 * MIN) opdaterLive();
+  }, 15000);
+
+  // Pop op med streamen og chatten
+  let set = null, chat = hent("localStorage", "clips_chat") !== "fra";
+  function ramme(src, titel) {
+    const f = lav("iframe");
+    f.src = src; f.title = titel; f.allow = "autoplay; fullscreen"; f.allowFullscreen = true;
+    return f;
+  }
+  function visLive(k) {
+    const host = location.hostname;
+    if (location.protocol !== "https:" && host !== "localhost") { open("https://www.twitch.tv/" + k.user_login, "_blank", "noopener"); return; }
+    set = k;
+    $("livenavn").textContent = k.user_name + (k.title ? ": " + k.title : "");
+    $("liveinfo").textContent = (k.game_name ? k.game_name + ", " : "") + tal(k.viewer_count) + (k.viewer_count === 1 ? " seer" : " seere");
+    $("liveclips").textContent = "Se clips";
+    $("livetwitch").href = "https://www.twitch.tv/" + k.user_login;
+    visChat();
+    $("livevindue").showModal();
+    $("liveluk").focus();
+    // Afspilleren lægges først ind, når vinduet er åbent, ellers nægter Twitch at starte den selv
+    $("livevideo").replaceChildren(ramme("https://player.twitch.tv/?" + new URLSearchParams({ channel: k.user_login, parent: host, autoplay: "true", muted: "false" }), k.user_name + " live"));
+  }
+  function visChat() {
+    $("livechat").hidden = !chat;
+    $("livevindue").classList.toggle("medchat", chat);
+    $("chatknap").textContent = chat ? "Skjul chat" : "Vis chat";
+    if (!chat) $("livechat").replaceChildren();
+    else if (!$("livechat").children.length) $("livechat").append(ramme("https://www.twitch.tv/embed/" + set.user_login + "/chat?darkpopout&parent=" + location.hostname, "Chat hos " + set.user_name));
+  }
+  $("chatknap").onclick = () => { chat = !chat; gem("localStorage", "clips_chat", chat ? "til" : "fra"); visChat(); };
+  $("liveclips").onclick = () => skiftKanal(set.user_login);
+  $("liveluk").onclick = () => $("livevindue").close();
+  $("livevindue").onclick = e => { if (e.target === $("livevindue")) $("livevindue").close(); };
+  $("livevindue").onclose = () => { $("livevideo").replaceChildren(); $("livechat").replaceChildren(); };
+
+  // ===== Danmark =====
+  const laes = (k, tom) => { try { return JSON.parse(hent("localStorage", k)) ?? tom; } catch { return tom; } };
+  let danmark = laes("clips_danmark", {}).l || [];      // [{ id, login, navn, billede }], de vigtigste først
+  const skjulte = new Set(laes("clips_skjulte", [])), egne = new Set(laes("clips_egne", []));
+  const danske = () => danmark.filter(k => !skjulte.has(k.id));
+
+  // Kører fn på alle, men højst 10 ad gangen
+  async function samtidig(l, fn) {
+    let i = 0;
+    await Promise.all(Array.from({ length: Math.min(10, l.length) }, async () => { while (i < l.length) await fn(l[i++]); }));
+  }
+
+  async function hentBrugere(felt, l) {
+    const ud = [], bidder = [];
+    for (let i = 0; i < l.length; i += 100) bidder.push(l.slice(i, i + 100));
+    await samtidig(bidder, async b => {
+      for (const u of (await helix("users?" + b.map(x => felt + "=" + x).join("&"))).data)
+        ud.push({ id: u.id, login: u.login, navn: u.display_name, billede: u.profile_image_url || "" });
+    });
+    return ud;
+  }
+
+  // Twitch har ingen liste over danske streamere. Den laves ud fra, hvem der streamer på dansk
+  // lige nu, og hvem der har danske videoer fra den seneste måned i de største kategorier.
+  async function findDanske(fremskridt) {
+    const point = new Map(danmark.map((k, i) => [k.id, 1 / (i + 1)]));      // dem, vi allerede kender, bliver på listen
+    const giv = (id, p) => point.set(id, (point.get(id) || 0) + p);
+    const blidt = async fn => { try { await fn(); } catch (e) { if (e.name === "AbortError") throw e; } };
+
+    await blidt(async () => {
+      let efter = "";
+      for (let i = 0; i < 10; i++) {
+        const r = await helix("streams?language=da&first=100" + (efter && "&after=" + encodeURIComponent(efter)));
+        for (const k of r.data) giv(k.user_id, k.viewer_count * 5);
+        efter = r.pagination?.cursor;
+        if (!efter) break;
+      }
+    });
+
+    const kategorier = new Set();
+    const faste = ["Just Chatting", "I'm Only Sleeping", "IRL", "Music", "DJs", "Art", "Sports", "Special Events", "Talk Shows & Podcasts", "Food & Drink", "Poker", "Counter-Strike", "League of Legends", "Minecraft", "Fortnite", "Grand Theft Auto V", "Grand Theft Auto VI", "Rust", "Hearthstone", "World of Warcraft", "Retro"];
+    await blidt(async () => { for (const g of (await helix("games/top?first=100")).data) kategorier.add(g.id); });
+    await blidt(async () => { for (const g of (await helix("games?" + faste.map(n => "name=" + encodeURIComponent(n)).join("&"))).data) kategorier.add(g.id); });
+    let faerdige = 0;
+    await samtidig([...kategorier], g => blidt(async () => {
+      let efter = "";
+      for (let i = 0; i < 5; i++) {
+        const r = await helix("videos?language=da&period=month&sort=views&first=100&game_id=" + g + (efter && "&after=" + encodeURIComponent(efter)));
+        for (const v of r.data) giv(v.user_id, v.view_count);
+        efter = r.data.length === 100 && r.pagination?.cursor;
+        if (!efter) break;
+      }
+      fremskridt(++faerdige, kategorier.size);
+    }));
+
+    const faste2 = await hentBrugere("login", [...new Set([...DANSKE, ...egne])].filter(l => /^\w{1,25}$/.test(l)));
+    const kendt = new Set(faste2.map(k => k.id));
+    const nye = await hentBrugere("id", [...point.keys()].filter(id => !kendt.has(id)));
+    const vaegt = k => (point.get(k.id) || 0) + (egne.has(k.login) ? 1e12 : kendt.has(k.id) ? 1e9 : 0);
+    danmark = [...faste2, ...nye].sort((a, b) => vaegt(b) - vaegt(a)).slice(0, 2000);
+    gemDanmark(Date.now());
+  }
+  const gemDanmark = t => gem("localStorage", "clips_danmark", JSON.stringify({ t, l: danmark }));
+
+  let soeger = null;      // så listen kun laves én gang ad gangen
+  const opdaterDanmark = f => soeger ||= findDanske(f).finally(() => { soeger = null; });
+
+  async function visDanmark() {
+    const min = nulstilSide("Danmark");
+    document.title = "Clips fra hele Danmark";
+    $("under").textContent = "Clips fra alle de danske streamere";
+    if (!token) { visUdenLogin("hele Danmark"); return; }
+    const gammel = Date.now() - (laes("clips_danmark", {}).t || 0) > DAG;
+    try {
+      if (!danmark.length) await opdaterDanmark((n, af) => { if (min === nr) visStatus("Finder danske streamere. " + n + " af " + af + " kategorier"); });
+      else if (gammel) opdaterDanmark(() => {}).then(() => { if (min === nr) { dkUnder(); tegnFolk(); } }, () => {});
+    } catch (e) {
+      if (min !== nr || e.name === "AbortError") return;
+      visStatus(""); skelet(false);
+      visBesked("Kunne ikke finde de danske streamere", lav("p", "", "Twitch svarede ikke. Vent et øjeblik, og prøv igen."), knap("Prøv igen", "knap", rute));
+      return;
+    }
+    if (min !== nr) return;
+    kanal = { dk: true, id: "dk", display_name: "Danmark", created_at: "2016-01-01T00:00:00Z" };
+    dkUnder();
+    nulstilKalender(7);
+    $("filter").placeholder = "Søg i titel, streamer eller spil";
+    $("visning").hidden = false;
+    $("folkfilter").value = "";
+    visDel("clips");
+    nyVisning();
+  }
+
+  const dkUnder = () => { $("under").textContent = "Clips fra " + tal(Math.min(danske().length, MAKS_KANALER)) + " danske streamere"; };
+
+  let dkAendret = false;      // en streamer er tilføjet eller skjult, så clips skal hentes igen
+  function visDel(del) {
+    const folk = del === "streamere";
+    for (const b of $("visning").children) b.setAttribute("aria-pressed", b.dataset.vis === del);
+    $("streamere").hidden = !folk;
+    for (const x of ["linje", "liste", "status", "mere"]) $(x).hidden = folk;
+    if (folk) { skelet(false); tegnFolk(); return; }
+    if (dkAendret) { dkAendret = false; nyVisning(); } else if (S) { tegn(); fyld(); }
+  }
+  $("visning").onclick = e => { if (e.target.dataset.vis) glid(() => visDel(e.target.dataset.vis)); };
+
+  function tegnFolk() {
+    if ($("streamere").hidden) return;
+    const q = rens($("folkfilter").value), alle = danske();
+    const l = q ? alle.filter(k => (k.login + " " + k.navn.toLowerCase()).includes(q)) : alle;
+    $("folkstatus").textContent = tal(l.length) + (l.length === 1 ? " streamer" : " streamere") + (q ? " passer" : ", de mest sete først");
+    $("folk").replaceChildren(...l.slice(0, 300).map((k, i) => {
+      const p = lav("div", "person"), b = knap(undefined, "", () => skiftKanal(k.login)), x = knap("×", "", () => {
+        skjulte.add(k.id); gemFolk();
+      });
+      p.style.animationDelay = Math.min(i, 20) * 12 + "ms";
+      if (k.billede.startsWith("https://")) { const img = lav("img"); img.loading = "lazy"; img.alt = ""; img.src = k.billede; b.append(img); }
+      b.append(lav("span", "", k.navn));
+      x.title = "Skjul fra Danmark"; x.setAttribute("aria-label", "Skjul " + k.navn + " fra Danmark");
+      p.append(b, x);
+      return p;
+    }));
+    if (l.length > 300) $("folkstatus").textContent += ". Viser de første 300, søg for at finde resten";
+    const t = $("tilfoej");
+    t.hidden = !(q && !alle.some(k => k.login === q)) && !(skjulte.size && !q);
+    t.textContent = q ? "Tilføj " + q + " til Danmark" : "Vis " + skjulte.size + (skjulte.size === 1 ? " skjult igen" : " skjulte igen");
+  }
+
+  function gemFolk() {
+    gem("localStorage", "clips_skjulte", JSON.stringify([...skjulte]));
+    gem("localStorage", "clips_egne", JSON.stringify([...egne]));
+    gemDanmark(laes("clips_danmark", {}).t || Date.now());
+    dkAendret = true;
+    dkUnder(); tegnFolk();
+  }
+
+  $("folkfilter").oninput = tegnFolk;
+  $("tilfoej").onclick = async () => {
+    const q = rens($("folkfilter").value);
+    if (!q) { skjulte.clear(); gemFolk(); return; }
+    let k;
+    try { if (/^\w{1,25}$/.test(q)) k = (await hentBrugere("login", [q]))[0]; }
+    catch { $("folkstatus").textContent = "Twitch svarede ikke. Prøv igen."; return; }
+    if (!k) { $("folkstatus").textContent = "Kanalen " + q + " findes ikke på Twitch"; return; }
+    skjulte.delete(k.id); egne.add(k.login);
+    danmark = [k, ...danmark.filter(x => x.id !== k.id)];
+    gemFolk();
+  };
 
   for (let i = 0; i < 12; i++) $("skelet").append(lav("div", "skelet"));
   const skelet = paa => { $("skelet").hidden = !paa; };
@@ -490,8 +834,7 @@
     $("besked").hidden = false;
   }
 
-  async function aabnKanal(login) {
-    const min = ++nr;
+  function nulstilSide(login) {
     S?.stop.abort();
     S = null; kanal = null;
     document.title = login + " clips";
@@ -505,7 +848,11 @@
     $("alle").hidden = true;
     $("linje").hidden = true;
     visStatus("");
+    return ++nr;
+  }
 
+  async function aabnKanal(login) {
+    const min = nulstilSide(login);
     if (!token) { visUdenLogin(login); return; }
 
     visStatus("Henter kanalen");
@@ -526,7 +873,8 @@
     $("navn").firstElementChild.textContent = kanal.display_name;
     if ((kanal.profile_image_url || "").startsWith("https://")) { $("billede").src = kanal.profile_image_url; $("billede").hidden = false; }
     huskKanal();
-    nulstilKalender();
+    nulstilKalender(0);
+    $("filter").placeholder = "Søg i titel, spil eller klipper";
     $("linje").hidden = false;
     nyVisning();
   }
@@ -573,7 +921,7 @@
     return dato(a) + " til " + dato(b);
   }
 
-  function nulstilKalender() { P = { dage: 0 }; $("periode").lastChild.textContent = "Altid"; }
+  function nulstilKalender(dage) { P = { dage }; $("periode").lastChild.textContent = HURTIG.find(h => h[0] === dage)[1]; }
 
   function vaelg(p) {
     P = p;
@@ -661,6 +1009,7 @@
   // Prikker på de dage, hvor der er lavet clips. Hver måned hentes kun én gang.
   const prikker = new Map();
   async function hentPrikker(aar, md) {
+    if (kanal.dk) return;      // ét opslag pr. kanal ville være alt for mange
     const k = kanal, navn = k.id + "-" + aar + "-" + md, antal = new Date(aar, md + 1, 0).getDate();
     const vis = () => {
       if (kanal !== k || K.aar !== aar || K.md !== md) return;
@@ -736,8 +1085,8 @@
     fra = Math.floor(Math.max(fra, start) / MIN) * MIN;
     S = {
       stop: new AbortController(), clips: new Map(), fra, til, hele: !P.a && !P.dage,
-      top: { efter: "", slut: false, ids: new Set() },
-      bag: { kant: til, spring: 3 * DAG }, frem: { kant: fra, spring: 30 * DAG },
+      kanaler: (kanal.dk ? danske().slice(0, MAKS_KANALER) : [kanal]).map(k => ({ id: k.id, login: k.login, efter: "", slut: false, bund: Infinity, ids: new Set() })),
+      bag: { kant: til, spring: (kanal.dk ? 1 : 3) * DAG }, frem: { kant: fra, spring: 30 * DAG },
       antal: 60, arbejder: false, henterAlt: false, pause: false, fejl: ""
     };
     $("liste").replaceChildren();
@@ -746,42 +1095,73 @@
   }
 
   const tidsrum = (a, b) => "&started_at=" + new Date(a).toISOString().slice(0, 19) + "Z&ended_at=" + new Date(b).toISOString().slice(0, 19) + "Z";
-  const iOrden = s => s.bag.kant <= s.frem.kant || (s.top.slut && s.top.ids.size < LOFT);
+  const topSlut = s => s.kanaler.every(k => k.slut);
+  const iOrden = s => s.bag.kant <= s.frem.kant || s.kanaler.every(k => k.slut && k.ids.size < LOFT);
+  const mange = s => s.kanaler.length > 1;
 
-  async function side(s, ekstra, efter) {
-    const svar = await helix("clips?first=100&broadcaster_id=" + kanal.id + ekstra + (efter ? "&after=" + encodeURIComponent(efter) : ""), s.stop.signal);
+  async function side(s, id, ekstra, efter) {
+    const svar = await helix("clips?first=100&broadcaster_id=" + id + ekstra + (efter ? "&after=" + encodeURIComponent(efter) : ""), s.stop.signal);
     for (const c of svar.data) { c.tid = Date.parse(c.created_at); if (c.tid < s.til) s.clips.set(c.id, c); }
     hentSpil(svar.data);
     return { data: svar.data, efter: svar.pagination?.cursor || "" };
   }
 
-  async function hentTop(s) {
-    const r = await side(s, s.hele ? "" : tidsrum(s.fra, s.til), s.top.efter);
-    const foer = s.top.ids.size;
-    for (const c of r.data) s.top.ids.add(c.id);
-    s.top.efter = r.efter;
-    if (!r.efter || (r.data.length && s.top.ids.size === foer)) s.top.slut = true;
+  // Mest sete: én side clips pr. kanal først. Derefter hentes der mere fra de kanaler,
+  // hvis næste clips kan nå højest op på listen.
+  async function hentTop(s, antal = 10) {
+    let l = s.kanaler.filter(k => !k.slut);
+    const nye = l.filter(k => k.bund === Infinity);
+    l = nye.length ? nye : l.sort((a, b) => b.bund - a.bund).slice(0, antal);
+    await samtidig(l, async k => {
+      const r = await side(s, k.id, s.hele ? "" : tidsrum(s.fra, s.til), k.efter), foer = k.ids.size;
+      for (const c of r.data) { k.ids.add(c.id); k.bund = Math.min(k.bund, c.view_count); }
+      if (!r.data.length) k.bund = Math.min(k.bund, r.efter ? 1e12 : 0);
+      k.efter = r.efter;
+      if (!r.efter || (r.data.length && k.ids.size === foer)) k.slut = true;
+      if (mange(s)) tegnSnart(s);
+    });
+  }
+
+  let tegnet = 0;
+  function tegnSnart(s) { if (s === S && Date.now() - tegnet > 500) { tegnet = Date.now(); tegn(); } }
+
+  // Alle clips fra én kanal i et tidsrum. Returnerer antal, eller -1 hvis der er for mange.
+  async function helt(s, id, a, b) {
+    const set = new Set();
+    let efter = "";
+    do {
+      const r = await side(s, id, tidsrum(a, b), efter), foer = set.size;
+      for (const c of r.data) set.add(c.id);
+      efter = r.efter;
+      if (r.data.length && set.size === foer) break;
+      if (set.size >= LOFT && b - a > 30 * MIN) return -1;
+    } while (efter);
+    return set.size;
+  }
+  async function delt(s, id, a, b) {
+    const n = await helt(s, id, a, b);
+    if (n >= 0) return n;
+    const midt = Math.floor((a + b) / 2 / MIN) * MIN;
+    return await delt(s, id, midt, b) + await delt(s, id, a, midt);
   }
 
   // Henter ét tidsrum færdigt. Er der for mange clips i det, prøves et kortere.
   async function hentTidsrum(s, bagud) {
-    const v = bagud ? s.bag : s.frem;
+    const v = bagud ? s.bag : s.frem, f = mange(s) ? 5 : 1;
     for (;;) {
       const a = bagud ? Math.max(s.frem.kant, v.kant - v.spring) : v.kant;
       const b = bagud ? v.kant : Math.min(s.bag.kant, v.kant + v.spring);
-      let efter = "", set = new Set(), fuld = false;
-      do {
-        const r = await side(s, tidsrum(a, b), efter), foer = set.size;
-        for (const c of r.data) set.add(c.id);
-        efter = r.efter;
-        if (r.data.length && set.size === foer) break;
-        if (set.size >= LOFT && b - a > 30 * MIN) { fuld = true; break; }
-      } while (efter);
-      if (fuld) { v.spring = Math.max(10 * MIN, Math.floor((b - a) / 4 / MIN) * MIN); continue; }
+      let n = 0;
+      if (f === 1) n = await helt(s, s.kanaler[0].id, a, b);
+      else {
+        s.naaet = 0;
+        await samtidig(s.kanaler, async k => { n += await delt(s, k.id, a, b); s.naaet++; tegnSnart(s); });
+      }
+      if (n < 0) { v.spring = Math.max(10 * MIN, Math.floor((b - a) / 4 / MIN) * MIN); continue; }
       v.kant = bagud ? a : b;
-      if (set.size < 20) v.spring = Math.min(v.spring * 4, 400 * DAG);
-      else if (set.size < 150) v.spring = Math.min(v.spring * 2, 400 * DAG);
-      else if (set.size > 600) v.spring = Math.max(10 * MIN, Math.floor(v.spring / 2 / MIN) * MIN);
+      if (n < 20 * f) v.spring = Math.min(v.spring * 4, 400 * DAG);
+      else if (n < 150 * f) v.spring = Math.min(v.spring * 2, 400 * DAG);
+      else if (n > 600 * f) v.spring = Math.max(10 * MIN, Math.floor(v.spring / 2 / MIN) * MIN);
       return;
     }
   }
@@ -793,7 +1173,7 @@
     for (const g of nye) spil.set(g, "");
     try {
       for (const g of (await helix("games?" + nye.map(g => "id=" + g).join("&"))).data) spil.set(g.id, g.name);
-      for (const k of $("liste").children) if (k.clip) k.lastChild.textContent = linje(k.clip);
+      for (const k of $("liste").children) if (k.clip) k.lastChild.textContent = linje(k.clip, true);
     } catch {}
   }
 
@@ -801,12 +1181,16 @@
   function synlige() {
     let l = [...S.clips.values()];
     if (!iOrden(S)) {      // vis kun det, hvor rækkefølgen er sikker
-      if (sort === "sete" && !S.top.slut) l = l.filter(c => S.top.ids.has(c.id));
+      if (sort === "sete" && !mange(S) && S.kanaler[0].bund === Infinity) l = [];
+      if (sort === "sete" && S.kanaler.every(k => k.bund < Infinity)) {
+        const graense = Math.max(0, ...S.kanaler.filter(k => !k.slut).map(k => k.bund));
+        l = l.filter(c => c.view_count >= graense);
+      }
       if (sort === "nyeste") l = l.filter(c => c.tid >= S.bag.kant);
       if (sort === "aeldste") l = l.filter(c => c.tid < S.frem.kant);
     }
     const q = $("filter").value.trim().toLowerCase();
-    if (q) l = l.filter(c => (c.title + " " + c.creator_name + " " + (spil.get(c.game_id) || "")).toLowerCase().includes(q));
+    if (q) l = l.filter(c => (c.title + " " + (kanal.dk ? c.broadcaster_name : c.creator_name) + " " + (spil.get(c.game_id) || "")).toLowerCase().includes(q));
     return l.sort({
       sete: (a, b) => b.view_count - a.view_count,
       nyeste: (a, b) => b.tid - a.tid,
@@ -816,9 +1200,10 @@
     }[sort]);
   }
 
-  const linje = c => [
+  const linje = (c, kort) => [
+    kanal?.dk && c.broadcaster_name,
     (c.ca ? "ca. " : "") + tal(c.view_count) + (c.view_count === 1 ? " visning" : " visninger"),
-    c.created_at && dato(c.created_at), spil.get(c.game_id), c.creator_name && "klippet af " + c.creator_name
+    c.created_at && dato(c.created_at), spil.get(c.game_id), !(kort && kanal?.dk) && c.creator_name && "klippet af " + c.creator_name
   ].filter(Boolean).join(", ");
 
   function lavKort(c) {
@@ -831,7 +1216,7 @@
       b.append(img);
     } else k.classList.add("uden");
     b.append(lav("span", "tid", spilletid(c.duration)));
-    k.append(b, lav("b", "", c.title), lav("small", "", linje(c)));
+    k.append(b, lav("b", "", c.title), lav("small", "", linje(c, true)));
     return k;
   }
 
@@ -860,7 +1245,7 @@
 
   let sidst = [];
   function tegn() {
-    if (!S) return;
+    if (!S || !$("streamere").hidden) return;
     for (const b of $("sorter").children) b.setAttribute("aria-pressed", b.dataset.sort === sort);
     flytPille();
     sidst = synlige();
@@ -869,15 +1254,19 @@
     skelet(S.arbejder && !n && !S.fejl && !klar);
     const antal = tal(n) + (n === 1 ? " clip" : " clips");
     if (S.fejl) visStatus(S.fejl, true);
+    else if (kanal.dk && S.arbejder && (S.henterAlt || !n || S.kanaler.some(k => k.bund === Infinity))) {
+      const tid = sort === "nyeste" || sort === "aeldste", klarK = S.henterAlt ? S.kanaler.filter(k => k.slut).length : tid ? S.naaet || 0 : S.kanaler.filter(k => k.bund < Infinity).length;
+      visStatus((n ? antal + ". " : "") + "Henter fra de danske streamere, " + tal(klarK) + " af " + tal(S.kanaler.length) + " er klar");
+    }
     else if (S.henterAlt) visStatus(antal + ", henter alle. Nået tilbage til " + dato(S.bag.kant));
     else if (S.arbejder && !n) visStatus("Henter clips");
     else if (klar) visStatus(n ? antal : q ? "Ingen clips passer til søgningen" : "Ingen clips i denne periode");
     else if (sort === "nyeste" || sort === "aeldste") visStatus(antal + " indtil nu. Scroll ned for flere");
-    else visStatus(antal + (S.top.slut ? " blandt de hentede. Der er flere på Twitch" : " indtil nu. Scroll ned for flere"));
+    else visStatus(antal + (topSlut(S) ? " blandt de hentede. Der er flere på Twitch" : " indtil nu. Scroll ned for flere"));
     $("tilfaeldig").disabled = !n;
 
     const b = $("alle");
-    b.hidden = klar && !S.fejl || S.arbejder && !S.henterAlt || !S.fejl && !S.henterAlt && !S.pause && !S.top.slut && !q;
+    b.hidden = klar && !S.fejl || S.arbejder && !S.henterAlt || !S.fejl && !S.henterAlt && !S.pause && !topSlut(S) && !q || kanal.dk && topSlut(S) && !S.fejl;
     b.textContent = S.fejl ? "Prøv igen" : S.henterAlt ? "Stop" : "Hent alle clips";
   }
 
@@ -892,14 +1281,20 @@
     let tomme = 0;
     try {
       while (s === S && !iOrden(s)) {
-        if (s.henterAlt) { await hentTidsrum(s, true); if (s === S) tegn(); continue; }
+        if (s.henterAlt) { 
+          if (mange(s)) { if (topSlut(s)) break; await hentTop(s, 40); } else await hentTidsrum(s, true);
+          if (s === S) tegn();
+          continue;
+        }
+        // Rækkefølgen passer først, når hver kanals mest sete clips er hentet
+        if (sort !== "nyeste" && sort !== "aeldste" && s.kanaler.some(k => k.bund === Infinity && !k.slut)) { await hentTop(s); if (s === S) tegn(); continue; }
         const foer = sidst.length, laengde = sort === "laengste" || sort === "korteste";
         if (s.antal < sidst.length && taetPaa()) { s.antal += 60; tegn(); continue; }
         if (alt) break;      // der blev trykket Stop
-        if (!taetPaa() && !(laengde && !s.top.slut)) break;
+        if (!taetPaa() && !(laengde && !topSlut(s) && !mange(s))) break;
         if (sort === "nyeste") await hentTidsrum(s, true);
         else if (sort === "aeldste") await hentTidsrum(s, false);
-        else if (!s.top.slut) await hentTop(s);
+        else if (!topSlut(s)) await hentTop(s);
         else break;
         if (s !== S) return;
         tegn();
@@ -928,6 +1323,9 @@
     $("titel").textContent = c.title;
     $("detaljer").textContent = linje(c);
     $("paatwitch").href = c.url;
+    const fra = kanal?.dk && S?.kanaler.find(k => k.id === c.broadcaster_id);
+    $("flerefra").hidden = !fra;
+    if (fra) { $("flerefra").textContent = "Mere fra " + c.broadcaster_name; $("flerefra").onclick = () => skiftKanal(fra.login); }
     $("kopier").textContent = "Kopiér link";
     const l = S ? sidst : vist, i = l.findIndex(x => x.id === c.id);
     $("forrige").disabled = i <= 0;
@@ -951,7 +1349,7 @@
   };
 
   // ===== Find kanal =====
-  const seneste = () => { try { const l = JSON.parse(hent("localStorage", "clips_seneste")); return Array.isArray(l) ? l : []; } catch { return []; } };
+  const seneste = () => { const l = laes("clips_seneste", []); return Array.isArray(l) ? l : []; };
   function huskKanal() {
     const k = { login: kanal.login, navn: kanal.display_name, billede: kanal.profile_image_url };
     gem("localStorage", "clips_seneste", JSON.stringify([k, ...seneste().filter(x => x.login !== k.login)].slice(0, 8)));
@@ -1026,7 +1424,8 @@
     $("liste").replaceChildren();
     tegn(); fyld();
   };
-  $("hjemknap").onclick = () => gaaTil("");
+  $("hjemknap").onclick = () => gaaTil(location.pathname);
+  $("dkknap").onclick = $("dkkort").onclick = () => gaaTil(location.pathname + DK);
   addEventListener("resize", flytPille);
   document.fonts?.ready.then(flytPille);
   $("filter").oninput = () => { if (S) { S.antal = 60; tegn(); fyld(); } };
@@ -1040,7 +1439,7 @@
     if (S.antal < sidst.length) { S.antal += 60; tegnKort(sidst.slice(0, S.antal)); }
     else if (!S.fejl && !S.pause) fyld();
   }, { passive: true });
-  addEventListener("popstate", () => { $("soeg").close(); $("afspil").close(); glid(rute); });
+  addEventListener("popstate", () => { $("soeg").close(); $("afspil").close(); $("livevindue").close(); glid(rute); });
 
   laesSvar();
   visLogin();
